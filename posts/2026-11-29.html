@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>2026-11-29｜政峰AI學習站 Daily AI Learning Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script type="module">
+    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+    window.mermaid = mermaid;
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: document.documentElement.getAttribute('data-theme') === 'light' ? 'default' : 'dark',
+      securityLevel: 'loose',
+      fontFamily: '"Noto Sans TC", "Inter", sans-serif'
+    });
+  </script>
+  <style>
+    :root[data-theme="dark"] {
+      --bg-primary: #0b0f19;
+      --bg-secondary: #111827;
+      --bg-card: #161f33;
+      --bg-card-hover: #1e2942;
+      --bg-code: #090d16;
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --border-color: #1e293b;
+      --accent-primary: #38bdf8;
+      --accent-secondary: #818cf8;
+      --accent-emerald: #34d399;
+      --accent-amber: #fbbf24;
+      --accent-rose: #fb7185;
+      --badge-bg: rgba(56, 189, 248, 0.12);
+      --shadow-card: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+    }
+
+    :root[data-theme="light"] {
+      --bg-primary: #f8fafc;
+      --bg-secondary: #ffffff;
+      --bg-card: #ffffff;
+      --bg-card-hover: #f1f5f9;
+      --bg-code: #0f172a;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --border-color: #e2e8f0;
+      --accent-primary: #0284c7;
+      --accent-secondary: #4f46e5;
+      --accent-emerald: #059669;
+      --accent-amber: #d97706;
+      --accent-rose: #e11d48;
+      --badge-bg: rgba(2, 132, 199, 0.1);
+      --shadow-card: 0 8px 24px -6px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Noto Sans TC', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.75;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* Top Navigation */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--bg-secondary);
+      border-bottom: 1px solid var(--border-color);
+      padding: 0.85rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      backdrop-filter: blur(12px);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: var(--text-primary);
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      padding: 0.45rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: all 0.2s ease;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent-primary);
+      color: var(--accent-primary);
+      background: var(--badge-bg);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 2.2rem 1.5rem 4rem;
+    }
+
+    /* Hero Banner */
+    .hero {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.12), rgba(129, 140, 248, 0.12));
+      border: 1px solid var(--border-color);
+      border-radius: 18px;
+      padding: 2rem 2.2rem;
+      margin-bottom: 2.2rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .badge {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.28rem 0.75rem;
+      border-radius: 999px;
+      background: var(--badge-bg);
+      color: var(--accent-primary);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+    }
+
+    .badge.level {
+      background: rgba(52, 211, 153, 0.14);
+      color: var(--accent-emerald);
+      border-color: rgba(52, 211, 153, 0.3);
+    }
+
+    .badge.topic {
+      background: rgba(129, 140, 248, 0.14);
+      color: var(--accent-secondary);
+      border-color: rgba(129, 140, 248, 0.3);
+    }
+
+    .hero h1 {
+      font-size: 1.85rem;
+      line-height: 1.35;
+      margin-bottom: 0.75rem;
+      letter-spacing: -0.01em;
+    }
+
+    .hero p {
+      color: var(--text-secondary);
+      font-size: 1.02rem;
+    }
+
+    /* Quick Summary Cards */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .kpi-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 1.2rem 1.35rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .kpi-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.35rem;
+    }
+
+    .kpi-value {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 0.25rem;
+    }
+
+    .kpi-sub {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    /* Section Styling */
+    .section {
+      margin-bottom: 2.8rem;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .section-header h2 {
+      font-size: 1.38rem;
+      font-weight: 700;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 1.65rem 1.85rem;
+      margin-bottom: 1.35rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.65rem;
+      color: var(--accent-primary);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .pain-point {
+      background: rgba(251, 191, 36, 0.1);
+      border-left: 4px solid var(--accent-amber);
+      padding: 0.85rem 1.1rem;
+      border-radius: 0 10px 10px 0;
+      margin: 0.9rem 0 1.2rem;
+      font-size: 0.95rem;
+    }
+
+    .pain-point strong {
+      color: var(--accent-amber);
+    }
+
+    .pro-tip {
+      background: rgba(52, 211, 153, 0.08);
+      border-left: 4px solid var(--accent-emerald);
+      padding: 0.9rem 1.15rem;
+      border-radius: 0 10px 10px 0;
+      margin-top: 1.25rem;
+      font-size: 0.94rem;
+    }
+
+    .pro-tip strong {
+      color: var(--accent-emerald);
+    }
+
+    .step-list {
+      list-style: none;
+      display: grid;
+      gap: 0.85rem;
+      margin-top: 1rem;
+    }
+
+    .step-item {
+      display: flex;
+      gap: 0.9rem;
+      align-items: flex-start;
+      background: var(--bg-secondary);
+      padding: 0.95rem 1.15rem;
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+    }
+
+    .step-num {
+      background: var(--accent-primary);
+      color: #0b0f19;
+      font-weight: 700;
+      font-size: 0.82rem;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 0.15rem;
+    }
+
+    /* Comparison Table */
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 1rem;
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+      background: var(--bg-secondary);
+    }
+
+    th, td {
+      padding: 0.85rem 1rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    th {
+      background: rgba(56, 189, 248, 0.08);
+      color: var(--accent-primary);
+      font-weight: 600;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Diagram Container */
+    .diagram-box {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 1.5rem;
+      margin: 1.1rem 0;
+      overflow-x: auto;
+      text-align: center;
+    }
+
+    .diagram-caption {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-top: 0.65rem;
+      text-align: center;
+    }
+
+    /* Code / Prompt Box */
+    .code-wrapper {
+      position: relative;
+      margin-top: 1rem;
+    }
+
+    pre {
+      background: var(--bg-code);
+      color: #e2e8f0;
+      padding: 1.25rem 1.35rem;
+      border-radius: 12px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.88rem;
+      line-height: 1.65;
+      overflow-x: auto;
+      border: 1px solid var(--border-color);
+      white-space: pre-wrap;
+    }
+
+    code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.86em;
+      background: rgba(56, 189, 248, 0.1);
+      color: var(--accent-primary);
+      padding: 0.1rem 0.35rem;
+      border-radius: 5px;
+    }
+
+    .copy-btn {
+      position: absolute;
+      top: 0.75rem;
+      right: 0.75rem;
+      background: rgba(255, 255, 255, 0.1);
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 0.35rem 0.75rem;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .copy-btn:hover {
+      background: var(--accent-primary);
+      color: #0b0f19;
+      border-color: var(--accent-primary);
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+      border-top: 1px solid var(--border-color);
+      margin-top: 3rem;
+    }
+
+    @media (max-width: 640px) {
+      .hero h1 {
+        font-size: 1.45rem;
+      }
+      .card {
+        padding: 1.25rem;
+      }
+    }
+
+    /* Mobile & Device Viewport Override Support (iPhone 15: 393px, iPhone 15 Pro Max: 430px) */
+    html[data-view-mode="mobile"] body {
+      font-size: 15px;
+      line-height: 1.68;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    html[data-view-mode="mobile"] .navbar {
+      padding: 0.65rem 0.95rem;
+      padding-top: max(0.65rem, env(safe-area-inset-top));
+    }
+
+    html[data-view-mode="mobile"] .brand {
+      font-size: 0.96rem;
+      gap: 0.5rem;
+    }
+
+    html[data-view-mode="mobile"] .brand-icon {
+      width: 28px;
+      height: 28px;
+      font-size: 0.8rem;
+    }
+
+    html[data-view-mode="mobile"] .btn-outline {
+      padding: 0.35rem 0.65rem;
+      font-size: 0.78rem;
+    }
+
+    html[data-view-mode="mobile"] .container {
+      padding: 1.1rem 0.95rem 3.5rem;
+    }
+
+    html[data-view-mode="mobile"] .hero {
+      padding: 1.25rem 1.15rem;
+      border-radius: 14px;
+      margin-bottom: 1.35rem;
+    }
+
+    html[data-view-mode="mobile"] .hero h1 {
+      font-size: 1.32rem;
+      line-height: 1.4;
+    }
+
+    html[data-view-mode="mobile"] .hero p {
+      font-size: 0.92rem;
+    }
+
+    html[data-view-mode="mobile"] .kpi-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.65rem;
+      margin-bottom: 1.65rem;
+    }
+
+    html[data-view-mode="mobile"] .kpi-card {
+      padding: 0.85rem 0.9rem;
+      border-radius: 12px;
+    }
+
+    html[data-view-mode="mobile"] .kpi-value {
+      font-size: 0.96rem;
+    }
+
+    html[data-view-mode="mobile"] .kpi-sub {
+      font-size: 0.76rem;
+      line-height: 1.4;
+    }
+
+    html[data-view-mode="mobile"] .section-header h2 {
+      font-size: 1.15rem;
+      line-height: 1.38;
+    }
+
+    html[data-view-mode="mobile"] .card {
+      padding: 1.15rem 1.05rem;
+      border-radius: 14px;
+    }
+
+    html[data-view-mode="mobile"] .card h3 {
+      font-size: 1.05rem;
+    }
+
+    html[data-view-mode="mobile"] .step-item {
+      padding: 0.8rem 0.9rem;
+      gap: 0.7rem;
+      font-size: 0.9rem;
+    }
+
+    html[data-view-mode="mobile"] .diagram-box {
+      padding: 0.85rem 0.5rem;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    html[data-view-mode="mobile"] pre {
+      font-size: 0.8rem;
+      padding: 2.3rem 0.9rem 1rem;
+    }
+
+    @media (max-width: 640px) {
+      .navbar {
+        padding: 0.65rem 0.95rem;
+        padding-top: max(0.65rem, env(safe-area-inset-top));
+      }
+      .container {
+        padding: 1.1rem 0.95rem 3.5rem;
+      }
+      .hero {
+        padding: 1.25rem 1.15rem;
+      }
+      .hero h1 {
+        font-size: 1.32rem;
+      }
+      .kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.65rem;
+      }
+      .card {
+        padding: 1.15rem 1.05rem;
+      }
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation (Automatically hidden when embedded inside index.html iframe) -->
+  <nav class="navbar" id="postNavbar">
+    <a href="../index.html" target="_top" class="brand">
+      <div class="brand-icon">AI</div>
+      <span>政峰AI學習站</span>
+    </a>
+    <div class="nav-actions">
+      <a href="../index.html" target="_top" class="btn-outline" id="backToHubBtn">📚 歷史學習入口</a>
+      <button class="btn-outline" id="themeToggle" onclick="toggleTheme()">☀️ 切換淺色</button>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- Hero Header -->
+    <header class="hero">
+      <div class="hero-meta">
+        <span class="badge">📅 2026-11-29（週日）</span>
+        <span class="badge level">🎯 入門至進階：實戰工作流 ＆ 命令列自動化</span>
+        <span class="badge topic">🔎 語意差異審計 × Headless AI 管線化</span>
+      </div>
+      <h1>別再肉眼找碴或複製貼上！AI 語意差異審計矩陣（Semantic Diff）＆「Headless AI CLI × Unix 管線化」自動化實戰指南</h1>
+      <p>
+        日常工作與開發中，有兩個最隱形的「時間黑洞」：第一，比對兩版改寫後的文件、合約或三家廠商報價單時，傳統逐字比對只看得出「字變了」，卻看不出對方在哪裡「偷換計價單位」或「悄悄刪掉關鍵保障」；第二，很多人把 AI 當成必須打開網頁才能對話的聊天框，每天重複「打開檔案 ➔ 全選複製 ➔ 貼進網頁 ➔ 複製結果 ➔ 存檔」的體力活。今天帶你把 AI 升級成<strong>「語意顯微鏡」</strong>與<strong>「終端機管線零件」</strong>，徹底釋放雙手與注意力！
+      </p>
+    </header>
+
+    <!-- Quick KPI Overview -->
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">今日核心觀念</div>
+        <div class="kpi-value">語意審計 × 管線化</div>
+        <div class="kpi-sub">用「結構化對齊」抓出文字陷阱，用「Pipe 管線」消除複製貼上</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">焦點技巧一（Prompt／辦公）</div>
+        <div class="kpi-value">Semantic Diff Matrix</div>
+        <div class="kpi-sub">Schema 正規化 ➔ 語意對齊 ➔ Risk Delta 紅黃綠風險表</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">焦點技巧二（Coding／自動化）</div>
+        <div class="kpi-value">Headless CLI × Pipe</div>
+        <div class="kpi-sub">前置確定性過濾 | AI <code>-p</code> 無頭模式 | 標準輸出存檔</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">預估閱讀與實作</div>
+        <div class="kpi-value">11 分鐘閱讀 + 5 分鐘練習</div>
+        <div class="kpi-sub">內含 2 張流程圖 + 2 張對照表 + 雙模式萬用模板</div>
+      </div>
+    </section>
+
+    <!-- Section 1: Deep Dive 1 -->
+    <section class="section">
+      <div class="section-header">
+        <span>🔎</span>
+        <h2>今日實戰主題一：別再逐字對照找碴！AI 語意差異審計矩陣（Semantic Diff &amp; Conflict Audit）</h2>
+      </div>
+
+      <div class="card">
+        <h3>為什麼傳統「文件比對」與一句「幫我看有哪裡不一樣」都不夠用？</h3>
+        <p>
+          當你收到廠商寄來的新版報價單、法務修改後的 V2 合作條款、或跨部門更新的 API 規格書時，用 Word「追蹤修訂」或程式碼 <code>diff</code> 工具，常常看到滿螢幕紅紅綠綠的標記——很多只是調整語氣或移動段落順序，真正致命的改動卻藏在字裡行間：例如把「30 日內無條件退款」改成「依已投入工時比例核銷後退還餘額」，或是乾脆在附錄裡<strong>「隻字不提原本約定的 SLA 賠償標準（Silent Omission）」</strong>。
+        </p>
+        <p style="margin-top: 0.75rem;">
+          如果你直接把兩份文件丟給 AI 問「這兩份有什麼差別？」，AI 往往只會挑前面看得到的表面差異列 5 點給你，漏掉散落在不同章節的矛盾。真正專業的做法是<strong>「語意差異審計矩陣（Semantic Diff Matrix）」</strong>：強迫 AI 先把兩份文件抽成「相同欄位的結構化卡片」，再逐欄做語意對齊，最後標記風險升降級（Risk Delta）！
+        </p>
+
+        <div class="pain-point">
+          <strong>💡 一句話痛點破解：</strong> 不要讓 AI「直接比較兩段文章」，而要先要求它<strong>「依同一張檢查清單各自抽取關鍵規格 ➔ 橫向並排對齊 ➔ 專門獵殺『偷換單位、悄悄刪除、前後矛盾』三大陷阱」</strong>！
+        </div>
+
+        <!-- Mermaid Diagram 1 -->
+        <div class="diagram-box">
+          <pre class="mermaid">
+flowchart LR
+    Docs["📄 輸入多份待比對文本\nV1 vs V2 合約 / A·B 廠商報價單 / 新舊規格書"] --> Norm["🧩 步驟一：Schema 正規化抽取\n依統一維度各自抽成條款原子卡\n(計價單位 · 交付範圍 · 時效 · 責任邊界)"]
+    Norm --> Align["🔍 步驟二：語意對齊與三類獵殺\n1. Silent Shift 偷換條件\n2. Silent Omission 悄悄刪減\n3. Conflict 跨章節前後打架"]
+    Align --> Delta{"⚖️ 步驟三：Risk Delta 分級表"}
+    Delta -- "🔴 風險升高 / 對我方不利" --> Action["✉️ 自動產出：待釐清反制問句與談判底線"]
+    Delta -- "🟡 定義模糊 / 需補件" --> Clarify["📝 標註：缺漏之量化指標或書面確認項"]
+    Delta -- "⚪ 純語氣潤飾無實質變動" --> Fold["🙈 折疊歸檔，不干擾核心決策視線"]
+          </pre>
+          <div class="diagram-caption">圖 1：「Schema 正規化 ➔ 語意對齊獵殺 ➔ Risk Delta 決策表」AI 語意差異審計工作流</div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>比對方法</th>
+                <th>偵測機制</th>
+                <th>最常漏掉的隱患</th>
+                <th>決策效率</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>傳統字元 / Word 比對</strong><br>（Text Diff）</td>
+                <td>逐行比對文字增刪與位置移動</td>
+                <td>無法判斷「改了兩個字但法律／商業風險暴增」，純排版調整會製造大量雜訊</td>
+                <td>低（看懂紅字背後的意圖全靠人腦重讀）</td>
+              </tr>
+              <tr>
+                <td><strong>直接問 AI 哪裡不同</strong><br>（Naive Comparison）</td>
+                <td>依閱讀印象條列摘要</td>
+                <td>容易被長文注意力稀釋，經常遺漏「B 版直接刪掉沒寫」的隱性缺漏</td>
+                <td>中（看似有整理，實則不敢直接簽名放行）</td>
+              </tr>
+              <tr>
+                <td><strong>AI 語意差異審計矩陣</strong><br>（Semantic Diff Matrix）</td>
+                <td>固定維度抽取 ＋ 語意對齊 ＋ 風險升降評級</td>
+                <td>需人工定義最在意的 5～8 個審計維度（一次定義可永久複用）</td>
+                <td>極高（直接產出紅黃綠決策表 ＋ 回信確認話術）</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 style="margin-top: 1.3rem;">Step-by-step 四步驟建立你的「文件顯微鏡」</h3>
+        <ul class="step-list">
+          <li class="step-item">
+            <div class="step-num">1</div>
+            <div>
+              <strong>第一步：先定「審計維度清單（Audit Schema）」，別讓 AI 自由發揮：</strong>
+              在投餵文件前，先列出這類文件你最怕出事的 6 個欄位。例如比對報價單時固定看：<code>計價基準與單位</code>、<code>授權人數／用量上限</code>、<code>額外加購與隱藏費用</code>、<code>導入與維護 SLA</code>、<code>續約漲幅限制</code>、<code>解約退場條款</code>。
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">2</div>
+            <div>
+              <strong>第二步：強制要求「原文引述 ＋ 位置錨點」才能入表：</strong>
+              規定表格裡每個欄位都必須附上 <code>[舊版 §3.2 原文]</code> 與 <code>[新版 §4.1 原文]</code> 的短句摘錄，如果某一方完全沒寫到，必須明確填入 <strong>「⚠️ 未提及（Silent Omission）」</strong>，避免 AI 腦補幫對方圓場。
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">3</div>
+            <div>
+              <strong>第三步：掃描「單位偷換」與「附錄反咬主文」：</strong>
+              特別提醒 AI 檢查所有數字與邊界條件是否發生「單位切換」（例如「每月 10,000 次」變成「每年 120,000 次」看似一樣，卻失去單月彈性；或「工作日」偷換成「日曆日」），以及主約承諾的事情是否被附錄免責條款架空。
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">4</div>
+            <div>
+              <strong>第四步：一鍵把 🔴 項目轉成「禮貌但精準的回信確認清單」：</strong>
+              審計完畢後，請 AI 直接針對所有 🔴 與 🟡 項目，生成一段可直接寄給對方窗口或廠商的確認清單，寫清楚「請確認此處是否維持原意，或補充量化上限」，讓對齊效率提升 5 倍。
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Section 2: Deep Dive 2 -->
+    <section class="section">
+      <div class="section-header">
+        <span>⚡</span>
+        <h2>今日實戰主題二：終結網頁複製貼上地獄！Headless AI CLI × Unix 管線化（Pipe）自動化實戰</h2>
+      </div>
+
+      <div class="card">
+        <h3>為什麼你應該把 AI 從「聊天視窗」拆下來，接進系統管線裡？</h3>
+        <p>
+          大多數人用 AI 處理日常檔案時，動作流程長這樣：打開終端機或資料夾 ➔ 打開檔案全選複製 ➔ 切換到瀏覽器網頁 ➔ 貼上輸入提示詞 ➔ 等它跑完點擊複製 ➔ 切回編輯器貼上存檔。處理 1 個檔案還好，一旦你有 20 份錯誤日誌（Log）、50 則客訴文字檔，或想每天自動整理一次 Git 提交週報，這種「人肉搬運工」流程立刻讓你崩潰。
+        </p>
+        <p style="margin-top: 0.75rem;">
+          其實主流 AI 命令列工具（如 <code>claude -p</code>、<code>gemini -p</code>、本機離線的 <code>ollama run</code> 或輕量工具 <code>llm</code>）都支援<strong>「Headless 無頭非互動模式」</strong>：它不開互動式聊天界面，而是像 Unix 的 <code>grep</code> 或 <code>sort</code> 一樣，從<strong>標準輸入（stdin）</strong>接過資料、執行一次任務、把結果吐到<strong>標準輸出（stdout）</strong>就立刻結束！透過一條簡單的管線符號 <code>|</code>，AI 就變成了你電腦裡的「可編程智慧濾鏡」。
+        </p>
+
+        <div class="pain-point">
+          <strong>💡 一句話痛點破解：</strong> 別再用滑鼠當資料搬運工！遵守<strong>「傳統程式先篩掉 85% 雜訊 ➔ 管線 <code>|</code> 交給 Headless AI 處理語意 ➔ <code>&gt;</code> 安全存成新檔」</strong>，三行指令就能讓 AI 在背景自動跑完批次任務！
+        </div>
+
+        <!-- Mermaid Diagram 2 -->
+        <div class="diagram-box">
+          <pre class="mermaid">
+flowchart TD
+    Src["📥 階段一：本機資料來源 (stdin)\ngit log · error.log · 會議筆記資料夾 · curl 抓取"] --> Pre["🧹 階段二：確定性前置過濾 (省 Token 關鍵)\ngrep 篩出 ERROR / tail 擷取近 200 行 / 砍掉空白與雜訊"]
+    Pre --> Pipe["🤖 階段三：Headless AI CLI (-p 非互動管線)\n接收 stdin ➔ 套用單一清晰任務指令 ➔ 禁止廢話開場白"]
+    Pipe --> Out{"📤 階段四：下游標準輸出 (stdout)"}
+    Out -- "存成成果檔" --> File["💾 > weekly_report.md (安全寫入新檔，不覆蓋原檔)"]
+    Out -- "結構化串接" --> JQ["🔧 | jq 解析純 JSON 欄位 ➔ 接續其他自動化腳本"]
+    Out -- "定時排程推播" --> Cron["⏰ Cron / 排程器 ➔ 自動發送每日巡檢摘要"]
+          </pre>
+          <div class="diagram-caption">圖 2：「確定性前處理 ➔ Headless AI 無頭處理 ➔ 下游標準輸出」Unix Pipe 管線自動化架構</div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>使用形態</th>
+                <th>互動節奏</th>
+                <th>適合場景</th>
+                <th>自動化整合能力</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>瀏覽器網頁對話</strong><br>（ChatGPT / Claude / Gemini Web）</td>
+                <td>人工複製貼上、多輪來回微調</td>
+                <td>腦力激盪、一次性長文問答、需要反覆追問的探索任務</td>
+                <td>低（極度依賴人工切換視窗操作）</td>
+              </tr>
+              <tr>
+                <td><strong>互動式 CLI Agent</strong><br>（直接執行 <code>claude</code> / <code>gemini</code>）</td>
+                <td>在資料夾內持續對話與審核修改</td>
+                <td>跨多檔案軟體開發、大型重構、需要邊看邊確認的工程任務</td>
+                <td>中（適合人機協同作業，不適合無人排程）</td>
+              </tr>
+              <tr>
+                <td><strong>Headless 管線化 CLI</strong><br>（<code>資料 | claude -p "..." &gt; 結果</code>）</td>
+                <td>單次輸入、無頭執行、吐出純淨結果即結束</td>
+                <td>批次摘要、日誌異常分類、Git 週報生成、Cron 定時自動巡檢</td>
+                <td>極高（可與 <code>grep</code>、<code>jq</code>、<code>for</code> 迴圈無縫串接）</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 style="margin-top: 1.3rem;">Step-by-step 四步驟打造你的第一條 AI 終端機管線</h3>
+        <ul class="step-list">
+          <li class="step-item">
+            <div class="step-num">1</div>
+            <div>
+              <strong>第一步：先用確定性指令「瘦身」資料，別把生肉整塊丟進管線：</strong>
+              管線最忌諱把 5 萬行毫無篩選的 Log 直接灌給 AI。先用 <code>grep -iE "error|fail|timeout" app.log | tail -n 120</code> 留下真正關鍵的 120 行，Token 花費立省 85%，AI 判斷也更準確。
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">2</div>
+            <div>
+              <strong>第二步：加上「無廢話輸出契約（Raw Output Contract）」：</strong>
+              如果在管線中 AI 回你一句「好的！以下為您整理的結果：」，下游的存檔或 <code>jq</code> 解析就會當場失敗！在 <code>-p</code> 指令結尾固定補上一句：<code>「只輸出純 Markdown（或純 JSON），嚴禁任何開場白、結語或 Markdown 圍欄符號。」</code>
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">3</div>
+            <div>
+              <strong>第三步：套用三個超實用的「一行流」日常範例：</strong>
+              <br>• <strong>週五 3 秒產出本週開發週報：</strong> <code>git log --since="7 days ago" --oneline | claude -p "依功能、修復與優化分類整理成給主管看的繁中週報" &gt; weekly.md</code>
+              <br>• <strong>伺服器錯誤日誌秒級診斷：</strong> <code>tail -n 100 server.log | gemini -p "歸納前 3 大重複錯誤原因與對應修復指令"</code>
+              <br>• <strong>本機隱私資料免費批次摘要：</strong> <code>cat meeting_notes.txt | ollama run llama3.2 "提煉決策事項與 Action Items 表格" &gt; summary.md</code>
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">4</div>
+            <div>
+              <strong>第四步：牢記「唯讀輸入、另存新檔」安全護欄：</strong>
+              在批次處理資料夾（<code>for f in *.md; do ...</code>）時，永遠把結果輸出到獨立的輸出資料夾（例如 <code>out/"$f"</code>），絕對不要用管線直接覆寫原始檔案（避免檔案在寫入瞬間被截斷清空），並先用 1～2 個測試檔試跑（Dry Run）確認格式完美後再全量執行！
+            </div>
+          </li>
+        </ul>
+
+        <div class="pro-tip">
+          <strong>📌 進階小秘訣：用 <code>xargs</code> 或 Shell 函數把常用管線變成「個人 AI 快捷指令」！</strong><br>
+          一旦某條管線每週都會用到（例如把英文技術文件翻譯成繁中並保留術語），只要在 <code>~/.zshrc</code> 寫一個 3 行的小函數（如 <code>ai-tldr() { cat "$1" | claude -p "用 5 個條列重點總結這份文件"; }</code>），以後在終端機輸入 <code>ai-tldr report.md</code>，連提示詞都不用再打一次！
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Micro-Action & Prompt -->
+    <section class="section">
+      <div class="section-header">
+        <span>💡</span>
+        <h2>今日 5 分鐘實戰練習（Micro-Action）：雙模式「語意審計 ＆ 管線生成器」萬用模板</h2>
+      </div>
+
+      <div class="card">
+        <h3>二選一立刻試跑：把兩份文件丟進語意顯微鏡，或讓 AI 幫你寫好專屬終端機管線！</h3>
+        <p>
+          請複製下方模板，依照你今天手邊的需求保留 <strong>模式 A（AI 語意差異審計矩陣）</strong> 或 <strong>模式 B（Headless AI 管線指令生成器）</strong>，貼入你常用的 AI 工具中實測一次，馬上把今天學到的工作流落地：
+        </p>
+
+        <div class="code-wrapper">
+          <button class="copy-btn" onclick="copyPrompt(this)">📋 複製 Prompt</button>
+          <pre id="dailyPrompt">【任務模式選擇】（請依實際需求保留「模式 A」或「模式 B」）
+
+=== 模式 A：Semantic Diff「AI 語意差異審計矩陣」===
+你是一位極度細心且重視風險控管的「商業合約與規格審計專家」。請幫我對比以下兩份文件（或方案），嚴禁只做表面摘要，必須先「正規化抽取」再做「語意對齊與風險變動分析」。
+
+&lt;audit_schema&gt;
+本次審計重點維度（請依序逐項比對）：
+1. 核心交付範圍與驗收標準
+2. 計價基準、單位與隱藏費用
+3. 時效承諾（SLA / 交期 / 付款或退款天數）
+4. 責任歸屬、違約賠償與退場條件
+5. 單方保留條款與免責限制
+&lt;/audit_schema&gt;
+
+&lt;documents&gt;
+【基準版本 / 方案 A】：
+[在此貼上舊版文件、原合約或 A 廠商報價單]
+
+【對照版本 / 方案 B】：
+[在此貼上新版文件、修訂合約或 B 廠商報價單]
+&lt;/documents&gt;
+
+【強制審計規則】
+1. 每個欄位必須同時附上 A 與 B 的「簡短原文引述與所在章節」，若其中一方未提及，必須明確標記為 `⚠️ 未提及 (Silent Omission)`，嚴禁自行腦補填補。
+2. 特別檢查「單位偷換」（如：每月 vs 每年、工作日 vs 日曆日）與「附錄反咬主文」的內部矛盾。
+3. 請使用 Markdown 表格輸出《Risk Delta 語意差異矩陣》，包含欄位：
+   `| 審計維度 | A 版核心條款 | B 版核心條款 | 語意實質變動 | 風險評級 (🔴不利/🟡模糊/🟢優化/⚪無實質變動) |`
+4. 表格最後，請針對所有 🔴 與 🟡 項目，直接幫我草擬一段「禮貌、專業且精準的逐點書面確認清單」，方便我直接複製寄給對方窗口。
+
+--------------------------------------------------
+
+=== 模式 B：Headless CLI × Unix Pipe「自動化管線指令生成器」===
+你是一位精通 macOS/Linux Shell、資料清洗與 Headless AI CLI（如 claude -p、gemini -p、ollama run）的自動化工程師。我想擺脫「手動複製貼上」，把一個重複性任務改造成安全的終端機管線。
+
+&lt;task_spec&gt;
+- 我的作業系統與目前有安裝的 AI CLI：[例如：macOS (zsh)，已安裝 claude CLI / 或本機 ollama]
+- 輸入資料來源：[例如：某資料夾內的 .log 檔 / 近期 git log / 多個 .md 會議筆記]
+- 我想讓 AI 完成的處理與最終輸出檔案：[例如：篩出重複錯誤原因，存成今日巡檢報告 report.md]
+&lt;/task_spec&gt;
+
+【請依序輸出以下 4 項成果】
+1. **前置確定性過濾指令**：先教我用 `grep` / `tail` / `awk` 等傳統指令砍掉 80% 雜訊（說明這樣做省了哪些無效 Token）。
+2. **完整可執行的管線腳本**：結合前置過濾、`stdin | AI -p "..."` 與安全存檔（必須輸出到新檔案或獨立 `output/` 資料夾，嚴禁直接覆蓋原檔）。
+3. **無廢話輸出契約**：在 `-p` 的提示詞裡內建嚴格格式限制，確保下游不混入客套開場白。
+4. **安全試跑步驟（Dry Run）**：告訴我如何先拿 1 個測試檔驗證輸出無誤，再對整個資料夾批次執行，並提供一個可加入 `~/.zshrc` 的一鍵快捷函數。請使用繁體中文回答。</pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>政峰AI學習站 Daily AI Learning Hub • 為您量身打造的專屬知識庫</p>
+  </footer>
+
+  <script>
+    // Theme toggle with localStorage persistence
+
+    function applyPostViewMode(mode) {
+      const effective = (mode === 'auto')
+        ? (window.innerWidth <= 820 ? 'mobile' : 'desktop')
+        : mode;
+      document.documentElement.setAttribute('data-view-mode', effective);
+      const vBtn = document.getElementById('viewModeToggle');
+      if (vBtn) {
+        vBtn.innerHTML = effective === 'mobile' ? '💻 電腦版' : '📱 手機版';
+      }
+    }
+
+    function togglePostViewMode() {
+      const cur = document.documentElement.getAttribute('data-view-mode') || 'desktop';
+      const next = cur === 'mobile' ? 'desktop' : 'mobile';
+      localStorage.setItem('ai-hub-view-mode', next);
+      applyPostViewMode(next);
+    }
+
+    function applyTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      localStorage.setItem('ai-hub-theme', theme);
+      const btn = document.getElementById('themeToggle');
+      if (btn) {
+        btn.innerHTML = theme === 'dark' ? '☀️ 切換淺色' : '🌙 切換深色';
+      }
+    }
+
+    function toggleTheme() {
+      const current = document.documentElement.getAttribute('data-theme') || 'dark';
+      const next = current === 'dark' ? 'light' : 'dark';
+      applyTheme(next);
+    }
+
+    // Initialize saved theme (default dark) & detect if inside index.html iframe
+    (function () {
+      const saved = localStorage.getItem('ai-hub-theme') || 'dark';
+      applyTheme(saved);
+      applyPostViewMode('auto');
+      window.addEventListener('resize', () => applyPostViewMode('auto'));
+      if (window.self !== window.top) {
+        const nav = document.getElementById('postNavbar');
+        if (nav) nav.style.display = 'none';
+      }
+      window.addEventListener('storage', (e) => {
+        if (e.key === 'ai-hub-theme' && e.newValue) {
+          applyTheme(e.newValue);
+        }
+        if (e.key === 'ai-hub-view-mode' && e.newValue) {
+          applyPostViewMode(e.newValue);
+        }
+      });
+    })();
+
+    // Copy Prompt helper
+    function copyPrompt(btn) {
+      const text = document.getElementById('dailyPrompt').innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        const original = btn.innerHTML;
+        btn.innerHTML = '✅ 已複製！';
+        setTimeout(() => { btn.innerHTML = original; }, 2000);
+      });
+    }
+  </script>
+</body>
+</html>
