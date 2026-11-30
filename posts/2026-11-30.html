@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>2026-11-30｜政峰AI學習站 Daily AI Learning Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script type="module">
+    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+    window.mermaid = mermaid;
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: document.documentElement.getAttribute('data-theme') === 'light' ? 'default' : 'dark',
+      securityLevel: 'loose',
+      fontFamily: '"Noto Sans TC", "Inter", sans-serif'
+    });
+  </script>
+  <style>
+    :root[data-theme="dark"] {
+      --bg-primary: #0b0f19;
+      --bg-secondary: #111827;
+      --bg-card: #161f33;
+      --bg-card-hover: #1e2942;
+      --bg-code: #090d16;
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --border-color: #1e293b;
+      --accent-primary: #38bdf8;
+      --accent-secondary: #818cf8;
+      --accent-emerald: #34d399;
+      --accent-amber: #fbbf24;
+      --accent-rose: #fb7185;
+      --badge-bg: rgba(56, 189, 248, 0.12);
+      --shadow-card: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+    }
+
+    :root[data-theme="light"] {
+      --bg-primary: #f8fafc;
+      --bg-secondary: #ffffff;
+      --bg-card: #ffffff;
+      --bg-card-hover: #f1f5f9;
+      --bg-code: #0f172a;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --border-color: #e2e8f0;
+      --accent-primary: #0284c7;
+      --accent-secondary: #4f46e5;
+      --accent-emerald: #059669;
+      --accent-amber: #d97706;
+      --accent-rose: #e11d48;
+      --badge-bg: rgba(2, 132, 199, 0.1);
+      --shadow-card: 0 8px 24px -6px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Noto Sans TC', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.75;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* Top Navigation */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--bg-secondary);
+      border-bottom: 1px solid var(--border-color);
+      padding: 0.85rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      backdrop-filter: blur(12px);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: var(--text-primary);
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      padding: 0.45rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: all 0.2s ease;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent-primary);
+      color: var(--accent-primary);
+      background: var(--badge-bg);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 2.2rem 1.5rem 4rem;
+    }
+
+    /* Hero Banner */
+    .hero {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.12), rgba(129, 140, 248, 0.12));
+      border: 1px solid var(--border-color);
+      border-radius: 18px;
+      padding: 2rem 2.2rem;
+      margin-bottom: 2.2rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .badge {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.28rem 0.75rem;
+      border-radius: 999px;
+      background: var(--badge-bg);
+      color: var(--accent-primary);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+    }
+
+    .badge.level {
+      background: rgba(52, 211, 153, 0.14);
+      color: var(--accent-emerald);
+      border-color: rgba(52, 211, 153, 0.3);
+    }
+
+    .badge.topic {
+      background: rgba(129, 140, 248, 0.14);
+      color: var(--accent-secondary);
+      border-color: rgba(129, 140, 248, 0.3);
+    }
+
+    .hero h1 {
+      font-size: 1.85rem;
+      line-height: 1.35;
+      margin-bottom: 0.75rem;
+      letter-spacing: -0.01em;
+    }
+
+    .hero p {
+      color: var(--text-secondary);
+      font-size: 1.02rem;
+    }
+
+    /* Quick Summary Cards */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .kpi-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 1.2rem 1.35rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .kpi-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.35rem;
+    }
+
+    .kpi-value {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 0.25rem;
+    }
+
+    .kpi-sub {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    /* Section Styling */
+    .section {
+      margin-bottom: 2.8rem;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .section-header h2 {
+      font-size: 1.38rem;
+      font-weight: 700;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 1.65rem 1.85rem;
+      margin-bottom: 1.35rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.65rem;
+      color: var(--accent-primary);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .pain-point {
+      background: rgba(251, 191, 36, 0.1);
+      border-left: 4px solid var(--accent-amber);
+      padding: 0.85rem 1.1rem;
+      border-radius: 0 10px 10px 0;
+      margin: 0.9rem 0 1.2rem;
+      font-size: 0.95rem;
+    }
+
+    .pain-point strong {
+      color: var(--accent-amber);
+    }
+
+    .pro-tip {
+      background: rgba(52, 211, 153, 0.08);
+      border-left: 4px solid var(--accent-emerald);
+      padding: 0.9rem 1.15rem;
+      border-radius: 0 10px 10px 0;
+      margin-top: 1.25rem;
+      font-size: 0.94rem;
+    }
+
+    .pro-tip strong {
+      color: var(--accent-emerald);
+    }
+
+    .step-list {
+      list-style: none;
+      display: grid;
+      gap: 0.85rem;
+      margin-top: 1rem;
+    }
+
+    .step-item {
+      display: flex;
+      gap: 0.9rem;
+      align-items: flex-start;
+      background: var(--bg-secondary);
+      padding: 0.95rem 1.15rem;
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+    }
+
+    .step-num {
+      background: var(--accent-primary);
+      color: #0b0f19;
+      font-weight: 700;
+      font-size: 0.82rem;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 0.15rem;
+    }
+
+    /* Comparison Table */
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 1rem;
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+      background: var(--bg-secondary);
+    }
+
+    th, td {
+      padding: 0.85rem 1rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    th {
+      background: rgba(56, 189, 248, 0.08);
+      color: var(--accent-primary);
+      font-weight: 600;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Diagram Container */
+    .diagram-box {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 1.5rem;
+      margin: 1.1rem 0;
+      overflow-x: auto;
+      text-align: center;
+    }
+
+    .diagram-caption {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-top: 0.65rem;
+      text-align: center;
+    }
+
+    /* Code / Prompt Box */
+    .code-wrapper {
+      position: relative;
+      margin-top: 1rem;
+    }
+
+    pre {
+      background: var(--bg-code);
+      color: #e2e8f0;
+      padding: 1.25rem 1.35rem;
+      border-radius: 12px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.88rem;
+      line-height: 1.65;
+      overflow-x: auto;
+      border: 1px solid var(--border-color);
+      white-space: pre-wrap;
+    }
+
+    code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.86em;
+      background: rgba(56, 189, 248, 0.1);
+      color: var(--accent-primary);
+      padding: 0.1rem 0.35rem;
+      border-radius: 5px;
+    }
+
+    .copy-btn {
+      position: absolute;
+      top: 0.75rem;
+      right: 0.75rem;
+      background: rgba(255, 255, 255, 0.1);
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 0.35rem 0.75rem;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .copy-btn:hover {
+      background: var(--accent-primary);
+      color: #0b0f19;
+      border-color: var(--accent-primary);
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+      border-top: 1px solid var(--border-color);
+      margin-top: 3rem;
+    }
+
+    @media (max-width: 640px) {
+      .hero h1 {
+        font-size: 1.45rem;
+      }
+      .card {
+        padding: 1.25rem;
+      }
+    }
+
+    /* Mobile & Device Viewport Override Support (iPhone 15: 393px, iPhone 15 Pro Max: 430px) */
+    html[data-view-mode="mobile"] body {
+      font-size: 15px;
+      line-height: 1.68;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    html[data-view-mode="mobile"] .navbar {
+      padding: 0.65rem 0.95rem;
+      padding-top: max(0.65rem, env(safe-area-inset-top));
+    }
+
+    html[data-view-mode="mobile"] .brand {
+      font-size: 0.96rem;
+      gap: 0.5rem;
+    }
+
+    html[data-view-mode="mobile"] .brand-icon {
+      width: 28px;
+      height: 28px;
+      font-size: 0.8rem;
+    }
+
+    html[data-view-mode="mobile"] .btn-outline {
+      padding: 0.35rem 0.65rem;
+      font-size: 0.78rem;
+    }
+
+    html[data-view-mode="mobile"] .container {
+      padding: 1.1rem 0.95rem 3.5rem;
+    }
+
+    html[data-view-mode="mobile"] .hero {
+      padding: 1.25rem 1.15rem;
+      border-radius: 14px;
+      margin-bottom: 1.35rem;
+    }
+
+    html[data-view-mode="mobile"] .hero h1 {
+      font-size: 1.32rem;
+      line-height: 1.4;
+    }
+
+    html[data-view-mode="mobile"] .hero p {
+      font-size: 0.92rem;
+    }
+
+    html[data-view-mode="mobile"] .kpi-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.65rem;
+      margin-bottom: 1.65rem;
+    }
+
+    html[data-view-mode="mobile"] .kpi-card {
+      padding: 0.85rem 0.9rem;
+      border-radius: 12px;
+    }
+
+    html[data-view-mode="mobile"] .kpi-value {
+      font-size: 0.96rem;
+    }
+
+    html[data-view-mode="mobile"] .kpi-sub {
+      font-size: 0.76rem;
+      line-height: 1.4;
+    }
+
+    html[data-view-mode="mobile"] .section-header h2 {
+      font-size: 1.15rem;
+      line-height: 1.38;
+    }
+
+    html[data-view-mode="mobile"] .card {
+      padding: 1.15rem 1.05rem;
+      border-radius: 14px;
+    }
+
+    html[data-view-mode="mobile"] .card h3 {
+      font-size: 1.05rem;
+    }
+
+    html[data-view-mode="mobile"] .step-item {
+      padding: 0.8rem 0.9rem;
+      gap: 0.7rem;
+      font-size: 0.9rem;
+    }
+
+    html[data-view-mode="mobile"] .diagram-box {
+      padding: 0.85rem 0.5rem;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    html[data-view-mode="mobile"] pre {
+      font-size: 0.8rem;
+      padding: 2.3rem 0.9rem 1rem;
+    }
+
+    @media (max-width: 640px) {
+      .navbar {
+        padding: 0.65rem 0.95rem;
+        padding-top: max(0.65rem, env(safe-area-inset-top));
+      }
+      .container {
+        padding: 1.1rem 0.95rem 3.5rem;
+      }
+      .hero {
+        padding: 1.25rem 1.15rem;
+      }
+      .hero h1 {
+        font-size: 1.32rem;
+      }
+      .kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.65rem;
+      }
+      .card {
+        padding: 1.15rem 1.05rem;
+      }
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation (Automatically hidden when embedded inside index.html iframe) -->
+  <nav class="navbar" id="postNavbar">
+    <a href="../index.html" target="_top" class="brand">
+      <div class="brand-icon">AI</div>
+      <span>政峰AI學習站</span>
+    </a>
+    <div class="nav-actions">
+      <a href="../index.html" target="_top" class="btn-outline" id="backToHubBtn">📚 歷史學習入口</a>
+      <button class="btn-outline" id="themeToggle" onclick="toggleTheme()">☀️ 切換淺色</button>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- Hero Header -->
+    <header class="hero">
+      <div class="hero-meta">
+        <span class="badge">📅 2026-11-30（週一）</span>
+        <span class="badge level">🎯 入門至進階：Prompt 調校 ＆ 瀏覽器實戰工具</span>
+        <span class="badge topic">🧬 Meta-Prompting × Chrome MV3 擴充功能</span>
+      </div>
+      <h1>別再像算命一樣猜字改 Prompt！Meta-Prompting 黃金對照組進化術 ＆ 零打包「AI 手搓專屬 Chrome 擴充功能」實戰指南</h1>
+      <p>
+        週一開工整理兩大能立即幫你省下數小時的實戰武器：第一，當 AI 輸出總是差一點點時，別再自己胡亂加「請更專業一點」，教你用<strong>「Meta-Prompting ＋ 黃金對照組（Golden Pair）」</strong>讓高階推理模型擔任「提示詞醫生」，自動找出模糊病灶並改寫出高命中率指令；第二，教你完全不裝 Node.js 或複雜打包工具，用 AI 在 30 分鐘內做出一個遵守 <strong>Manifest V3 三權分立架構</strong>的個人 Chrome 擴充功能，把每天在網頁上重複點選與整理的瑣事，變成瀏覽器右上角的一顆一鍵按鈕！
+      </p>
+    </header>
+
+    <!-- Quick KPI Overview -->
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">今日核心觀念</div>
+        <div class="kpi-value">差分診斷 × 輕量外掛</div>
+        <div class="kpi-sub">用「對照組」精準修 Prompt，用「MV3 擴充」把自動化釘在瀏覽器</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">焦點技巧一（Prompt 進化）</div>
+        <div class="kpi-value">Meta-Prompting</div>
+        <div class="kpi-sub">舊 Prompt ＋ 翻車輸出 ＋ 理想範例 ➔ 結構化重構</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">焦點技巧二（Coding 生產力）</div>
+        <div class="kpi-value">No-Build Chrome MV3</div>
+        <div class="kpi-sub">3 個純文字檔 + <code>activeTab</code> 最小權限，載入即用</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">預估閱讀與實作</div>
+        <div class="kpi-value">11 分鐘閱讀 + 5 分鐘練習</div>
+        <div class="kpi-sub">內含 2 張架構圖 + 2 張對照表 + 雙模式萬用模板</div>
+      </div>
+    </section>
+
+    <!-- Section 1: Deep Dive 1 -->
+    <section class="section">
+      <div class="section-header">
+        <span>🧬</span>
+        <h2>今日實戰主題一：告別「算命式調參」！Meta-Prompting × 黃金對照組（Golden Pair）Prompt 自動進化術</h2>
+      </div>
+
+      <div class="card">
+        <h3>為什麼自己手動改 Prompt 常常「改好東邊、壞了西邊」？</h3>
+        <p>
+          大多數人調整 Prompt 的過程像在黑暗裡射飛鏢：AI 寫出來的報告太囉嗦，就在結尾加上「請簡潔有力」；下次發現漏掉重點，又硬塞一句「不要漏掉任何數據」；改到第五版時，Prompt 變成一坨互相矛盾的補丁（例如一邊寫「控制在 300 字內」，一邊寫「詳細分析六個維度」），模型根本無所適從，有時還會把原本好不容易對的格式弄壞。
+        </p>
+        <p style="margin-top: 0.75rem;">
+          在專業 AI 工程中，這個問題的解法叫做 <strong>Meta-Prompting（元提示詞工程）</strong>——簡單講，就是「請一個邏輯最強的模型來幫你寫、幫你修給模型看的指令」。但光說「幫我優化這段 Prompt」是不夠的，真正有效的心法必須搭配<strong>「黃金對照組（Golden Pair）」</strong>：把你的「原版 Prompt」、AI 的「實際翻車輸出（Actual Bad Output）」，以及你自己修改過覺得滿意的「理想輸出範例（Expected Golden Output）」同時交給提示詞醫生，讓它做<strong>病因診斷（Failure Analysis）</strong>與<strong>無衝突重構</strong>！
+        </p>
+
+        <div class="pain-point">
+          <strong>💡 一句話痛點破解：</strong> 不要只對 AI 抱怨「寫得不夠好」，而是把<strong>「原指令 ＋ 壞結果 ＋ 你想要的好結果」</strong>三件套排在一起，讓 AI 精準算出兩者之間的落差並反推出無歧義的新版 Prompt！
+        </div>
+
+        <!-- Mermaid Diagram 1 -->
+        <div class="diagram-box">
+          <pre class="mermaid">
+flowchart LR
+    In["📦 準備診斷三件套\n1. 舊版 Prompt\n2. 翻車實測輸出 (Bad)\n3. 理想黃金範例 (Good)"] --> Diag["🩺 階段一：Failure Mode 病灶診斷\n找出模糊形容詞 · 規則打架\n與缺少負面約束的位置"]
+    Diag --> Refactor["🧬 階段二：Meta-Prompting 結構重構\n改用正面可驗證指標 ＋ XML 邊界\n並保留原本正確的部分 (不回退)"]
+    Refactor --> Diff["📋 階段三：產出修改對照說明\n解釋每段改動是為了解決哪個錯誤"]
+    Diff --> Test{"🧪 拿 2 筆新資料實測\n命中率是否達標？"}
+    Test -- "仍有邊角案例失準" --> In
+    Test -- "穩定過關" --> Save["💾 存為 V2.0 正式版指令庫"]
+          </pre>
+          <div class="diagram-caption">圖 1：「黃金對照組診斷 ➔ 結構化重構 ➔ 回歸驗證」Meta-Prompting 自動進化閉環</div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>調整方式</th>
+                <th>核心做法</th>
+                <th>常見盲點與風險</th>
+                <th>穩定度與複用性</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>直覺補丁法</strong><br>（手動猜字微調）</td>
+                <td>覺得哪裡怪就隨手加一句「請更專業／詳細／不要瞎編」</td>
+                <td>容易堆疊互相衝突的指令，且不知道是哪個詞造成波動</td>
+                <td>低（換一筆資料就可能破功）</td>
+              </tr>
+              <tr>
+                <td><strong>盲套萬用範本</strong><br>（網路複製貼上）</td>
+                <td>直接套用別人分享的「角色＋任務＋格式」固定骨架</td>
+                <td>別人家的約束條件未必符合你的真實資料陷阱與語氣要求</td>
+                <td>中（起步快，但很難打磨到 90 分以上）</td>
+              </tr>
+              <tr>
+                <td><strong>Meta-Prompting ＋ 黃金對照組</strong></td>
+                <td>提供 Bad vs. Good 真實對照，讓推理模型診斷並重構指令</td>
+                <td>需花 2 分鐘親手準備 1 份「你理想中的好範例」當作靶心</td>
+                <td>極高（精準消滅特定失誤，且具備可解釋的改版紀錄）</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 style="margin-top: 1.3rem;">Step-by-step 四步驟用「提示詞醫生」升級你的常用指令</h3>
+        <ul class="step-list">
+          <li class="step-item">
+            <div class="step-num">1</div>
+            <div>
+              <strong>第一步：收集「翻車現場」與親手改出 1 份「黃金範例」：</strong>
+              挑一個你每週都會用、但總是得自己手動修很久的 Prompt。把 AI 上次產出的「讓你皺眉的草稿（Bad）」存下來，花 2 分鐘親手把它改成「你心目中 95 分的樣子（Good）」。這一步是整個流程準不準的靈魂！
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">2</div>
+            <div>
+              <strong>第二步：呼叫高階推理模型擔任「Prompt 架構師」做病因分類：</strong>
+              把三件套餵給推理能力強的模型（如 Claude、ChatGPT 推理模式或 Gemini），要求它先列出「三大失準病因」，常見例如：<em>指標太抽象</em>（「簡潔」沒寫幾字）、<em>步驟順序錯</em>（沒先抽欄位就直接下結論）、或<em>未明確禁止</em>（沒說不准加開場白）。
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">3</div>
+            <div>
+              <strong>第三步：把模糊形容詞換成「可數、可驗證的硬規格」：</strong>
+              要求 Meta-Prompt 改寫時遵守「可測性原則」：把「語氣專業」改成「禁用驚嘆號與行銷空話，每點結論須附 1 個具體數字或動作動詞」；把「格式清楚」改成「固定輸出 3 欄 Markdown 表格」。
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">4</div>
+            <div>
+              <strong>第四步：用「沒看過的第 2 筆資料」做回歸測試（Regression Check）：</strong>
+              拿到新版 Prompt 後，千萬別只拿原本那筆資料測試（那叫作弊過關），而是換一份全新的輸入資料實跑一次，確認既修好了舊毛病，原本做得好的地方也沒有退步（No Regression），才算正式定版！
+            </div>
+          </li>
+        </ul>
+
+        <div class="pro-tip">
+          <strong>📌 進階小秘訣：善用「反例保護鎖（Do-Not-Break Constraint）」！</strong><br>
+          每次請 AI 重構你的舊 Prompt 時，務必多加一句：「<em>舊版輸出中已經符合預期的優點（例如：表格欄位命名、繁體中文術語），在新版 Prompt 中必須完整保留，不得無故改寫。</em>」這能避免 AI 過度熱心把整套系統改到面目全非。
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Deep Dive 2 -->
+    <section class="section">
+      <div class="section-header">
+        <span>🧩</span>
+        <h2>今日實戰主題二：零環境門檻！用 AI 一小時手搓「專屬 Chrome 擴充功能（Manifest V3）」</h2>
+      </div>
+
+      <div class="card">
+        <h3>為什麼你該試著把日常網頁瑣事做成「Chrome 小外掛」，而不是只靠網頁聊天？</h3>
+        <p>
+          想一想你每天在瀏覽器裡做過幾次這種重複動作：看到一篇長文章想轉成乾淨的「標題＋網址＋重點摘要 Markdown」貼回 Notion 或 Obsidian；在後台系統看到一張超長的資料表想一鍵匯出成 CSV；或想把網頁上密密麻麻的價錢自動換算成台幣並高亮標註。如果每次都要開開發者工具貼程式碼，或者全選複製丟給 AI 聊天框，實在太麻煩了。
+        </p>
+        <p style="margin-top: 0.75rem;">
+          很多人以為寫 Chrome 擴充功能（Extension）一定要會 React、安裝 Node.js 與 Webpack 打包工具。其實完全不需要！只要用純 HTML + 純 JavaScript（<strong>No-Build 零打包架構</strong>），整套外掛只需要 <strong>3 個純文字檔案</strong>（<code>manifest.json</code>、<code>popup.html</code>、<code>popup.js / content.js</code>），就能在 Chrome／Edge／Arc 的「開發人員模式」中一秒載入使用，而且完全不用上架商店！
+        </p>
+
+        <div class="pain-point">
+          <strong>💡 一句話痛點破解：</strong> 叫 AI 寫 Chrome 外掛最常失敗的原因有三個：<strong>1. 混用已淘汰的 Manifest V2 語法；2. 把讀取網頁內容的程式錯寫在彈窗裡；3. 亂要高風險全面權限。</strong>只要先在 Prompt 裡鎖死 <strong>Manifest V3 ＋ activeTab 權限 ＋ 訊息傳遞分工</strong>，幾乎一次就能跑通！
+        </div>
+
+        <!-- Mermaid Diagram 2 -->
+        <div class="diagram-box">
+          <pre class="mermaid">
+flowchart TD
+    User["🖱️ 使用者點擊瀏覽器右上角外掛圖示"] --> Popup["🎛️ 1. 遙控器面板 (popup.html / popup.js)\n只負責顯示按鈕與介面，摸不到網頁內部 DOM"]
+    Popup -- "chrome.scripting / sendMessage\n(需點擊才授權 activeTab)" --> Content["🕵️ 2. 現場特派員 (content.js)\n被注入目前分頁，可讀取網頁文字、表格、連結"]
+    Content -- "回傳整理好的乾淨資料" --> Popup
+    Popup --> Action{"📤 3. 一鍵交付成果"}
+    Action -- "寫入剪貼簿" --> Clip["📋 自動複製 Markdown / CSV，直接貼進筆記"]
+    Action -- "呼叫 AI API (選配)" --> BG["⚙️ 4. 背景中樞 (service_worker.js)\n統一處理 API 請求與跨分頁排程 (無畫面)"]
+          </pre>
+          <div class="diagram-caption">圖 2：Chrome Extension Manifest V3「遙控器 × 現場特派員 × 背景中樞」三權分立白話架構圖</div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>瀏覽器自動化方案</th>
+                <th>技術門檻與安裝成本</th>
+                <th>權限與隱私安全性</th>
+                <th>最適合的日常場景</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>書籤小工具</strong><br>（Bookmarklet）</td>
+                <td>極低（一行 JS 存書籤）</td>
+                <td>常被現代網站 CSP 安全策略擋掉，UI 簡陋</td>
+                <td>極簡的單行網址轉換或快速反白文字</td>
+              </tr>
+              <tr>
+                <td><strong>單一離線 HTML 工具</strong><br>（Single-File App）</td>
+                <td>零安裝（雙擊即開）</td>
+                <td>高，但無法直接讀取「你正在看的其他分頁」</td>
+                <td>把貼進來的 CSV／文字變成互動儀表板或計算機</td>
+              </tr>
+              <tr>
+                <td><strong>No-Build Chrome 擴充功能</strong><br>（Manifest V3 純 JS）</td>
+                <td>低（只需 1 個資料夾 ＋ 3 個純文字檔）</td>
+                <td>高（搭配 <code>activeTab</code> 僅在你點擊時才存取當前分頁）</td>
+                <td>一鍵抓網頁轉 Markdown、表單預填、網頁表格轉 CSV、頁面專注濾鏡</td>
+              </tr>
+              <tr>
+                <td><strong>自主瀏覽器 Agent</strong><br>（Browser-Use / Playwright）</td>
+                <td>中高（需執行環境與 API 費用）</td>
+                <td>需嚴格隔離登入憑證與沙盒權限</td>
+                <td>跨多網站連續點擊、自動比價或排程巡檢任務</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 style="margin-top: 1.3rem;">Step-by-step 四步驟用 AI 生出你的第一個無打包 Chrome 外掛</h3>
+        <ul class="step-list">
+          <li class="step-item">
+            <div class="step-num">1</div>
+            <div>
+              <strong>第一步：先定義「1 顆按鈕做完 1 件事」的最小規格，並鎖死 Manifest V3：</strong>
+              在向 AI 許願前，先選一個極度明確的小需求（例如：「點擊按鈕後，擷取當前網頁標題、網址與所有 <code>&lt;h2&gt;</code>、<code>&lt;p&gt;</code> 正文，排除導覽列雜訊，整理成 Obsidian 卡片格式複製到剪貼簿」），並強制註明<strong>「使用 Chrome Manifest V3、純原生 Vanilla JS、零 npm 建置步驟」</strong>。
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">2</div>
+            <div>
+              <strong>第二步：加上「最小權限安全鎖（Least Privilege）」防止 AI 亂開後門：</strong>
+              要求 <code>manifest.json</code> 只申請必要的 <code>"permissions": ["activeTab", "scripting"]</code>，<strong>嚴禁使用</strong>過度寬泛的 <code>"&lt;all_urls&gt;"</code> 常駐監聽權限。這樣只有當你親手按下工具列按鈕的當下，外掛才能讀取目前這一個分頁，平常完全不背景偷窺你的瀏覽紀錄！
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">3</div>
+            <div>
+              <strong>第三步：30 秒「載入未封裝項目（Load Unpacked）」本地掛載上線：</strong>
+              把 AI 生成的檔案放進電腦同一個資料夾（例如 <code>my-web-clipper/</code>）➔ 在 Chrome 網址列輸入 <code>chrome://extensions/</code> ➔ 開啟右上角<strong>「開發人員模式」</strong> ➔ 點擊左上角<strong>「載入未封裝項目」</strong>並選取該資料夾，你的專屬按鈕就立刻出現在瀏覽器工具列了！
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">4</div>
+            <div>
+              <strong>第四步：遇到報錯別瞎猜，用「兩層除錯口訣」直接丟給 AI 秒修：</strong>
+              Chrome 外掛的錯誤訊息分兩處看：按鈕面板打不開或沒反應，就在外掛圖示按右鍵選<strong>「檢查彈出式視窗」</strong>看 Console；抓不到網頁文字，就在網頁本身按 <code>F12</code> 看 Console，並到 <code>chrome://extensions/</code> 點擊「錯誤」按鈕與「重新載入（↻）」圖示。把這三處紅字截圖或複製給 AI，一輪內就能修好！
+            </div>
+          </li>
+        </ul>
+
+        <div class="pro-tip">
+          <strong>📌 進階小秘訣：如何安全地讓擴充功能串接大模型 API？</strong><br>
+          如果你希望外掛按下去後自動把網頁送給 Gemini / OpenAI 翻譯或摘要，切記<strong>不要把 API Key 寫死在 <code>content.js</code> 或 <code>popup.js</code> 裡</strong>！正確做法是在 <code>popup.html</code> 留一個設定欄，用 <code>chrome.storage.local</code> 把 Key 存在你本機瀏覽器的私有加密區，並只讓「使用者手動點擊」觸發請求，既安全又不會在截圖或分享程式碼時外洩金鑰。
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Micro-Action & Prompt -->
+    <section class="section">
+      <div class="section-header">
+        <span>💡</span>
+        <h2>今日 5 分鐘實戰練習（Micro-Action）：雙模式「Prompt 診斷醫生 ＆ Chrome 外掛生成器」萬用模板</h2>
+      </div>
+
+      <div class="card">
+        <h3>二選一立刻開工：幫你修好一個卡關已久的 Prompt，或直接做出第一顆專屬瀏覽器按鈕！</h3>
+        <p>
+          請點擊右上角複製下方模板，依你今天的需求保留 <strong>模式 A（Meta-Prompting 提示詞醫生）</strong> 或 <strong>模式 B（No-Build Chrome MV3 擴充功能生成器）</strong>，貼入 Claude、ChatGPT 或 Gemini 馬上試跑一次：
+        </p>
+
+        <div class="code-wrapper">
+          <button class="copy-btn" onclick="copyPrompt(this)">📋 複製 Prompt</button>
+          <pre id="dailyPrompt">【任務模式選擇】（請依實際需求保留「模式 A」或「模式 B」）
+
+=== 模式 A：Meta-Prompting「提示詞醫生 × 黃金對照組診斷器」===
+你是一位專精於「Prompt Engineering 與指令消歧義」的資深 AI 架構師。我手邊有一段常用的 Prompt，但實際輸出總是不夠穩定。請你根據我提供的「黃金對照組（壞輸出 vs. 理想輸出）」，進行病因診斷並為我重構出一版高命中率、零衝突的升級版 Prompt。
+
+&lt;diagnostic_input&gt;
+1. 【目前使用中的舊版 Prompt】：
+[在此貼上你原本的提示詞]
+
+2. 【實際翻車輸出（Actual Bad Output）】：
+[貼上最近一次 AI 讓你不滿意的回答片段]
+
+3. 【我心目中的理想黃金範例（Expected Golden Output）】：
+[貼上你希望 AI 產出的格式、語氣與精準度範例]
+
+4. 【絕對不能破壞的既有優點（Do-Not-Break）】：
+[例如：必須保留繁體中文、保留 Markdown 表格欄位命名]
+&lt;/diagnostic_input&gt;
+
+【請依序輸出以下 4 個區塊】
+1. **三大失準病因診斷（Failure Analysis）**：具體指出舊 Prompt 哪裡存在「抽象形容詞、步驟順序錯誤、規則打架或缺少負面約束」。
+2. **升級版 Prompt V2.0（可直接複製區塊）**：使用清晰的結構化區塊（如 XML 標籤或條列邊界），將所有模糊要求改寫為「可驗證的具體規則」，並完整保留 Do-Not-Break 優點。
+3. **改動對照表（Changelog）**：說明每一個新增或修改的句子，是為了消滅 Bad Output 中的哪個具體問題。
+4. **回歸測試檢查清單**：給我 2 個測試驗證題，教我如何用「沒看過的新資料」確認新版沒有退化。
+
+--------------------------------------------------
+
+=== 模式 B：No-Build「專屬 Chrome 擴充功能（Manifest V3）生成器」===
+你是一位精通 Chrome Extension Manifest V3 安全架構與原生 Vanilla JavaScript 的資深前端工程師。我想打造一個「零打包、免裝 Node.js、只要放進資料夾就能在 Chrome 載入使用」的輕量個人生產力外掛。
+
+&lt;extension_spec&gt;
+- 外掛名稱與核心功能：[例如：一鍵擷取當前網頁標題、網址與正文重點，轉成乾淨 Markdown 複製到剪貼簿]
+- 使用者操作流程：[例如：點擊右上角圖示 ➔ 顯示預覽文字與「複製 Markdown」按鈕 ➔ 點擊後顯示「已複製！」]
+- 介面風格偏好：[簡潔深色卡片風，寬度約 340px]
+&lt;/extension_spec&gt;
+
+【強制架構與安全規範】
+1. 必須嚴格遵守 **Manifest V3**（`"manifest_version": 3`），嚴禁使用已淘汰的 MV2 語法（如 `browser_action` 或 `executeScript` 舊版寫法）。
+2. **最小權限原則**：`permissions` 僅能申請完成任務所需的最低權限（例如 `activeTab`、`scripting`），嚴禁使用 `&lt;all_urls&gt;` 或非必要的常駐權限。
+3. **職責分離清楚**：明確切分 `manifest.json`、`popup.html`、`popup.js` 與（如有需要）`content.js` 或 `chrome.scripting.executeScript` 注入邏輯，不可將存取網頁 DOM 的程式錯寫在 `popup.js` 直接執行。
+4. **純原生無依賴**：只使用原生 HTML/CSS/JS，不依賴任何外部 CDN（符合 MV3 CSP 安全規範）或 npm 建置工具。
+5. 最後請附上「30 秒載入未封裝項目（`chrome://extensions/`）」的步驟與「如果沒反應時該看哪兩個 Console 除錯」的指南。請使用繁體中文回答。</pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>政峰AI學習站 Daily AI Learning Hub • 為您量身打造的專屬知識庫</p>
+  </footer>
+
+  <script>
+    // Theme toggle with localStorage persistence
+
+    function applyPostViewMode(mode) {
+      const effective = (mode === 'auto')
+        ? (window.innerWidth <= 820 ? 'mobile' : 'desktop')
+        : mode;
+      document.documentElement.setAttribute('data-view-mode', effective);
+      const vBtn = document.getElementById('viewModeToggle');
+      if (vBtn) {
+        vBtn.innerHTML = effective === 'mobile' ? '💻 電腦版' : '📱 手機版';
+      }
+    }
+
+    function togglePostViewMode() {
+      const cur = document.documentElement.getAttribute('data-view-mode') || 'desktop';
+      const next = cur === 'mobile' ? 'desktop' : 'mobile';
+      localStorage.setItem('ai-hub-view-mode', next);
+      applyPostViewMode(next);
+    }
+
+    function applyTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      localStorage.setItem('ai-hub-theme', theme);
+      const btn = document.getElementById('themeToggle');
+      if (btn) {
+        btn.innerHTML = theme === 'dark' ? '☀️ 切換淺色' : '🌙 切換深色';
+      }
+    }
+
+    function toggleTheme() {
+      const current = document.documentElement.getAttribute('data-theme') || 'dark';
+      const next = current === 'dark' ? 'light' : 'dark';
+      applyTheme(next);
+    }
+
+    // Initialize saved theme (default dark) & detect if inside index.html iframe
+    (function () {
+      const saved = localStorage.getItem('ai-hub-theme') || 'dark';
+      applyTheme(saved);
+      applyPostViewMode('auto');
+      window.addEventListener('resize', () => applyPostViewMode('auto'));
+      if (window.self !== window.top) {
+        const nav = document.getElementById('postNavbar');
+        if (nav) nav.style.display = 'none';
+      }
+      window.addEventListener('storage', (e) => {
+        if (e.key === 'ai-hub-theme' && e.newValue) {
+          applyTheme(e.newValue);
+        }
+        if (e.key === 'ai-hub-view-mode' && e.newValue) {
+          applyPostViewMode(e.newValue);
+        }
+      });
+    })();
+
+    // Copy Prompt helper
+    function copyPrompt(btn) {
+      const text = document.getElementById('dailyPrompt').innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        const original = btn.innerHTML;
+        btn.innerHTML = '✅ 已複製！';
+        setTimeout(() => { btn.innerHTML = original; }, 2000);
+      });
+    }
+  </script>
+</body>
+</html>

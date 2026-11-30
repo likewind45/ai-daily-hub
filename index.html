@@ -777,7 +777,7 @@
 
     <div class="topbar-right">
       <button class="action-btn qr-btn-desktop" onclick="toggleQrModal(true)" title="手機掃碼連線">📲 手機外網連線</button>
-      <a id="openNewTabLink" href="posts/2026-11-29.html" target="_blank" class="action-btn" title="在新分頁單獨開啟">↗ 單頁</a>
+      <a id="openNewTabLink" href="posts/2026-11-30.html" target="_blank" class="action-btn" title="在新分頁單獨開啟">↗ 單頁</a>
       <button class="action-btn" id="hubThemeBtn" onclick="toggleHubTheme()">☀️ 淺色</button>
     </div>
   </header>
@@ -847,18 +847,18 @@
 
         <div class="sidebar-footer">
           <span>🕗 每日 20:00 自動更新</span>
-          <span id="postCount">共 28 篇</span>
+          <span id="postCount">共 29 篇</span>
         </div>
       </aside>
 
       <!-- Right / Full Main Content Frame -->
       <section class="viewer">
         <div class="viewer-toolbar">
-          <span class="current-post-label" id="currentPostLabel">正在閱讀：2026-11-29（週日）｜別再肉眼找碴或複製貼上！AI 語意差異審計矩陣（Semantic Diff）＆「Headless AI CLI × Unix 管線化」自動化實戰指南</span>
+          <span class="current-post-label" id="currentPostLabel">正在閱讀：2026-11-30（週一）｜別再像算命一樣猜字改 Prompt！Meta-Prompting 黃金對照組進化術 ＆ 零打包「AI 手搓專屬 Chrome 擴充功能」實戰指南</span>
         </div>
 
         <div class="iframe-scroll-wrapper" id="iframeWrapper">
-          <iframe id="contentFrame" src="posts/2026-11-29.html" title="Daily AI Learning Content" scrolling="yes"></iframe>
+          <iframe id="contentFrame" src="posts/2026-11-30.html" title="Daily AI Learning Content" scrolling="yes"></iframe>
         </div>
 
         <!-- Mobile Bottom Navigation Bar (For iPhone 15 / 15 Pro Max Thumb Reach) -->
@@ -892,6 +892,14 @@
 
     // Daily posts manifest — updated automatically by the daily 20:00 automation
     const POSTS = [
+      {
+        date: "2026-11-30（週一）",
+        title: "別再像算命一樣猜字改 Prompt！Meta-Prompting 黃金對照組進化術 ＆ 零打包「AI 手搓專屬 Chrome 擴充功能」實戰指南",
+        summary: "破解手動微調 Prompt 越改越亂，以及想把瀏覽器重複動作做成按鈕卻被打包環境勸退的兩大痛點！深入拆解「舊 Prompt ＋ 翻車輸出 ＋ 理想黃金範例」三件套的 Meta-Prompting 差分診斷與無衝突重構閉環；並白話圖解 Chrome Extension Manifest V3「Popup 遙控器 ⇄ Content Script 現場特派員 ⇄ Service Worker 背景中樞」三權分立架構，教你用 activeTab 最小權限＋3 個純文字檔免打包快速落地。",
+        path: "posts/2026-11-30.html",
+        hasYoutube: false,
+        tags: ["Meta-Prompting", "黃金對照組", "Prompt調校", "Chrome擴充功能", "Manifest V3", "No-Build", "瀏覽器工具"]
+      },
       {
         date: "2026-11-29（週日）",
         title: "別再肉眼找碴或複製貼上！AI 語意差異審計矩陣（Semantic Diff）＆「Headless AI CLI × Unix 管線化」自動化實戰指南",
