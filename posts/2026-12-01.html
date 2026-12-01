@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>2026-12-01｜政峰AI學習站 Daily AI Learning Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script type="module">
+    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+    window.mermaid = mermaid;
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: document.documentElement.getAttribute('data-theme') === 'light' ? 'default' : 'dark',
+      securityLevel: 'loose',
+      fontFamily: '"Noto Sans TC", "Inter", sans-serif'
+    });
+  </script>
+  <style>
+    :root[data-theme="dark"] {
+      --bg-primary: #0b0f19;
+      --bg-secondary: #111827;
+      --bg-card: #161f33;
+      --bg-card-hover: #1e2942;
+      --bg-code: #090d16;
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --border-color: #1e293b;
+      --accent-primary: #38bdf8;
+      --accent-secondary: #818cf8;
+      --accent-emerald: #34d399;
+      --accent-amber: #fbbf24;
+      --accent-rose: #fb7185;
+      --badge-bg: rgba(56, 189, 248, 0.12);
+      --shadow-card: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+    }
+
+    :root[data-theme="light"] {
+      --bg-primary: #f8fafc;
+      --bg-secondary: #ffffff;
+      --bg-card: #ffffff;
+      --bg-card-hover: #f1f5f9;
+      --bg-code: #0f172a;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --border-color: #e2e8f0;
+      --accent-primary: #0284c7;
+      --accent-secondary: #4f46e5;
+      --accent-emerald: #059669;
+      --accent-amber: #d97706;
+      --accent-rose: #e11d48;
+      --badge-bg: rgba(2, 132, 199, 0.1);
+      --shadow-card: 0 8px 24px -6px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Noto Sans TC', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.75;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* Top Navigation */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--bg-secondary);
+      border-bottom: 1px solid var(--border-color);
+      padding: 0.85rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      backdrop-filter: blur(12px);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: var(--text-primary);
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      padding: 0.45rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: all 0.2s ease;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent-primary);
+      color: var(--accent-primary);
+      background: var(--badge-bg);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 2.2rem 1.5rem 4rem;
+    }
+
+    /* Hero Banner */
+    .hero {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.12), rgba(129, 140, 248, 0.12));
+      border: 1px solid var(--border-color);
+      border-radius: 18px;
+      padding: 2rem 2.2rem;
+      margin-bottom: 2.2rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .badge {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.28rem 0.75rem;
+      border-radius: 999px;
+      background: var(--badge-bg);
+      color: var(--accent-primary);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+    }
+
+    .badge.level {
+      background: rgba(52, 211, 153, 0.14);
+      color: var(--accent-emerald);
+      border-color: rgba(52, 211, 153, 0.3);
+    }
+
+    .badge.topic {
+      background: rgba(129, 140, 248, 0.14);
+      color: var(--accent-secondary);
+      border-color: rgba(129, 140, 248, 0.3);
+    }
+
+    .hero h1 {
+      font-size: 1.85rem;
+      line-height: 1.35;
+      margin-bottom: 0.75rem;
+      letter-spacing: -0.01em;
+    }
+
+    .hero p {
+      color: var(--text-secondary);
+      font-size: 1.02rem;
+    }
+
+    /* Quick Summary Cards */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .kpi-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 1.2rem 1.35rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .kpi-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.35rem;
+    }
+
+    .kpi-value {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 0.25rem;
+    }
+
+    .kpi-sub {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    /* Section Styling */
+    .section {
+      margin-bottom: 2.8rem;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .section-header h2 {
+      font-size: 1.38rem;
+      font-weight: 700;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 1.65rem 1.85rem;
+      margin-bottom: 1.35rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.65rem;
+      color: var(--accent-primary);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .pain-point {
+      background: rgba(251, 191, 36, 0.1);
+      border-left: 4px solid var(--accent-amber);
+      padding: 0.85rem 1.1rem;
+      border-radius: 0 10px 10px 0;
+      margin: 0.9rem 0 1.2rem;
+      font-size: 0.95rem;
+    }
+
+    .pain-point strong {
+      color: var(--accent-amber);
+    }
+
+    .pro-tip {
+      background: rgba(52, 211, 153, 0.08);
+      border-left: 4px solid var(--accent-emerald);
+      padding: 0.9rem 1.15rem;
+      border-radius: 0 10px 10px 0;
+      margin-top: 1.25rem;
+      font-size: 0.94rem;
+    }
+
+    .pro-tip strong {
+      color: var(--accent-emerald);
+    }
+
+    .step-list {
+      list-style: none;
+      display: grid;
+      gap: 0.85rem;
+      margin-top: 1rem;
+    }
+
+    .step-item {
+      display: flex;
+      gap: 0.9rem;
+      align-items: flex-start;
+      background: var(--bg-secondary);
+      padding: 0.95rem 1.15rem;
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+    }
+
+    .step-num {
+      background: var(--accent-primary);
+      color: #0b0f19;
+      font-weight: 700;
+      font-size: 0.82rem;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 0.15rem;
+    }
+
+    /* Comparison Table */
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 1rem;
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+      background: var(--bg-secondary);
+    }
+
+    th, td {
+      padding: 0.85rem 1rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    th {
+      background: rgba(56, 189, 248, 0.08);
+      color: var(--accent-primary);
+      font-weight: 600;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Diagram Container */
+    .diagram-box {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 1.5rem;
+      margin: 1.1rem 0;
+      overflow-x: auto;
+      text-align: center;
+    }
+
+    .diagram-caption {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-top: 0.65rem;
+      text-align: center;
+    }
+
+    /* Code / Prompt Box */
+    .code-wrapper {
+      position: relative;
+      margin-top: 1rem;
+    }
+
+    pre {
+      background: var(--bg-code);
+      color: #e2e8f0;
+      padding: 1.25rem 1.35rem;
+      border-radius: 12px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.88rem;
+      line-height: 1.65;
+      overflow-x: auto;
+      border: 1px solid var(--border-color);
+      white-space: pre-wrap;
+    }
+
+    code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.86em;
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--accent-primary);
+      padding: 0.12rem 0.38rem;
+      border-radius: 5px;
+    }
+
+    .copy-btn {
+      position: absolute;
+      top: 0.75rem;
+      right: 0.75rem;
+      background: rgba(255, 255, 255, 0.1);
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 0.35rem 0.75rem;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .copy-btn:hover {
+      background: var(--accent-primary);
+      color: #0b0f19;
+      border-color: var(--accent-primary);
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+      border-top: 1px solid var(--border-color);
+      margin-top: 3rem;
+    }
+
+    @media (max-width: 640px) {
+      .hero h1 {
+        font-size: 1.45rem;
+      }
+      .card {
+        padding: 1.25rem;
+      }
+    }
+
+    /* Mobile & Device Viewport Override Support (iPhone 15: 393px, iPhone 15 Pro Max: 430px) */
+    html[data-view-mode="mobile"] body {
+      font-size: 15px;
+      line-height: 1.68;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    html[data-view-mode="mobile"] .navbar {
+      padding: 0.65rem 0.95rem;
+      padding-top: max(0.65rem, env(safe-area-inset-top));
+    }
+
+    html[data-view-mode="mobile"] .brand {
+      font-size: 0.96rem;
+      gap: 0.5rem;
+    }
+
+    html[data-view-mode="mobile"] .brand-icon {
+      width: 28px;
+      height: 28px;
+      font-size: 0.8rem;
+    }
+
+    html[data-view-mode="mobile"] .btn-outline {
+      padding: 0.35rem 0.65rem;
+      font-size: 0.78rem;
+    }
+
+    html[data-view-mode="mobile"] .container {
+      padding: 1.1rem 0.95rem 3.5rem;
+    }
+
+    html[data-view-mode="mobile"] .hero {
+      padding: 1.25rem 1.15rem;
+      border-radius: 14px;
+      margin-bottom: 1.35rem;
+    }
+
+    html[data-view-mode="mobile"] .hero h1 {
+      font-size: 1.32rem;
+      line-height: 1.4;
+    }
+
+    html[data-view-mode="mobile"] .hero p {
+      font-size: 0.92rem;
+    }
+
+    html[data-view-mode="mobile"] .kpi-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.65rem;
+      margin-bottom: 1.65rem;
+    }
+
+    html[data-view-mode="mobile"] .kpi-card {
+      padding: 0.85rem 0.9rem;
+      border-radius: 12px;
+    }
+
+    html[data-view-mode="mobile"] .kpi-value {
+      font-size: 0.96rem;
+    }
+
+    html[data-view-mode="mobile"] .kpi-sub {
+      font-size: 0.76rem;
+      line-height: 1.4;
+    }
+
+    html[data-view-mode="mobile"] .section-header h2 {
+      font-size: 1.15rem;
+      line-height: 1.38;
+    }
+
+    html[data-view-mode="mobile"] .card {
+      padding: 1.15rem 1.05rem;
+      border-radius: 14px;
+    }
+
+    html[data-view-mode="mobile"] .card h3 {
+      font-size: 1.05rem;
+    }
+
+    html[data-view-mode="mobile"] .step-item {
+      padding: 0.8rem 0.9rem;
+      gap: 0.7rem;
+      font-size: 0.9rem;
+    }
+
+    html[data-view-mode="mobile"] .diagram-box {
+      padding: 0.85rem 0.5rem;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    html[data-view-mode="mobile"] pre {
+      font-size: 0.8rem;
+      padding: 2.3rem 0.9rem 1rem;
+    }
+
+    @media (max-width: 640px) {
+      .navbar {
+        padding: 0.65rem 0.95rem;
+        padding-top: max(0.65rem, env(safe-area-inset-top));
+      }
+      .container {
+        padding: 1.1rem 0.95rem 3.5rem;
+      }
+      .hero {
+        padding: 1.25rem 1.15rem;
+      }
+      .hero h1 {
+        font-size: 1.32rem;
+      }
+      .kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.65rem;
+      }
+      .card {
+        padding: 1.15rem 1.05rem;
+      }
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation (Automatically hidden when embedded inside index.html iframe) -->
+  <nav class="navbar" id="postNavbar">
+    <a href="../index.html" target="_top" class="brand">
+      <div class="brand-icon">AI</div>
+      <span>政峰AI學習站</span>
+    </a>
+    <div class="nav-actions">
+      <a href="../index.html" target="_top" class="btn-outline" id="backToHubBtn">📚 歷史學習入口</a>
+      <button class="btn-outline" id="themeToggle" onclick="toggleTheme()">☀️ 切換淺色</button>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- Hero Header -->
+    <header class="hero">
+      <div class="hero-meta">
+        <span class="badge">📅 2026-12-01（週二）</span>
+        <span class="badge level">🎯 入門至進階：長文骨架工程 ＆ 雲端自動化</span>
+        <span class="badge topic">🦴 Skeleton-of-Thought × Google Apps Script</span>
+      </div>
+      <h1>別再一次叫 AI 硬寫三千字！Skeleton-of-Thought 骨架先決擴寫術 ＆ 零伺服器「AI × Google Apps Script」試算表雲端自動化實戰指南</h1>
+      <p>
+        邁入 12 月的第一天，今天聚焦兩個立刻能把「輸出品質」與「日常執行效率」同時拉高的實戰武器：第一，當你需要寫長篇提案、作業 SOP 或教學手冊時，別再一次下令寫完，教你用 <strong>Skeleton-of-Thought（骨架先決）＋ 漸進式擴寫</strong>，先在 30 秒內對齊骨幹與字數配額再填血肉；第二，不必租伺服器、也不用裝 Python 或 Docker，只要用 Google 試算表內建的免費 <strong>Google Apps Script（GAS）</strong> 搭配 AI 生成「批次清洗＋自動通知腳本」，就能打造 24 小時全自動雲端小秘書！
+      </p>
+    </header>
+
+    <!-- Quick KPI Overview -->
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">今日核心觀念</div>
+        <div class="kpi-value">先定骨架，再雲端自動</div>
+        <div class="kpi-sub">用「骨幹配額」穩住長文密度，用「免費 GAS」接管試算表瑣事</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">焦點技巧一（Prompt 架構）</div>
+        <div class="kpi-value">Skeleton-of-Thought</div>
+        <div class="kpi-sub">10 行骨架藍圖審批 ➔ 分節鎖定擴寫 ➔ 去水縫合</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">焦點技巧二（雲端工具）</div>
+        <div class="kpi-value">Google Apps Script</div>
+        <div class="kpi-sub">零主機費用！<code>getValues()</code> 批次清洗 ＋ <code>DRY_RUN</code> 防呆寄信</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">預估閱讀與實作</div>
+        <div class="kpi-value">11 分鐘閱讀 + 5 分鐘練習</div>
+        <div class="kpi-sub">內含 2 張架構圖 + 2 張對照表 + 雙模式萬用模板</div>
+      </div>
+    </section>
+
+    <!-- Section 1: Deep Dive 1 -->
+    <section class="section">
+      <div class="section-header">
+        <span>🦴</span>
+        <h2>今日實戰主題一：告別「虎頭蛇尾水字數」！Skeleton-of-Thought（骨架先決）× 漸進式擴寫術</h2>
+      </div>
+
+      <div class="card">
+        <h3>為什麼一次叫 AI 寫 2,500 字長文，最後總像「開頭很猛、後面灌水」？</h3>
+        <p>
+          你一定遇過這種挫折：請 AI「幫我寫一份 2,500 字的數位轉型執行手冊（或課程講義、年度專案計畫）」。結果它前兩段寫得神采飛揚，到第三節開始變成空泛的口號條列，甚至中途突然偏離你最在意的重點。原因不在模型偷懶，而是大語言模型<strong>「由左到右逐字吐出（Autoregressive）」</strong>的天性——它在寫第一段時，其實還沒算好第四段要留多少空間，寫到一半注意力分散、篇幅見底，就只能靠「總而言之、值得注意」這類套話草草收尾。
+        </p>
+        <p style="margin-top: 0.75rem;">
+          專業寫作者與 AI 工程師在產出高密度長文時，採用的方法是 <strong>Skeleton-of-Thought（SoT，骨架思維法）＋ 漸進式擴寫（Progressive Expansion）</strong>。把「架構決策」和「文字潤飾」徹底分家：先逼模型交出極度精煉的<strong>「帶配額骨架藍圖」</strong>，人類只花 30 秒增刪調整方向，確認藍圖無誤後，再逐節填滿具體案例與表格，最後統一縫合語氣。
+        </p>
+
+        <div class="pain-point">
+          <strong>💡 一句話痛點破解：</strong> 永遠不要在「大綱還沒點頭」前讓 AI 開始寫正文！用<strong>「先審 10 行骨架 ➔ 鎖定節點字數配額 ➔ 逐節擴寫 ➔ 縫合去水」</strong>四步走，修改成本從重寫整篇降為改 1 行大綱！
+        </div>
+
+        <!-- Mermaid Diagram 1 -->
+        <div class="diagram-box">
+          <pre class="mermaid">
+flowchart LR
+    Goal["🎯 輸入目標與總字數\n對象 · 痛點 · 總篇幅預算"] --> Skel["🦴 階段一：產出骨架藍圖 (SoT)\n僅輸出 5~8 個章節節點\n含論點摘要與字數配額"]
+    Skel --> Gate{"👀 人類 30 秒審批\n結構方向對嗎？"}
+    Gate -- "刪廢節 · 補實戰節" --> Skel
+    Gate -- "藍圖定案" --> Expand["✍️ 階段二：分節鎖定擴寫\n帶入全文骨架＋前段結尾\n逐節填入案例與步驟"]
+    Expand --> Stitch["🧵 階段三：縫合與去水掃描\n刪除車軲轆重複句\n統一術語並加上過渡銜接"]
+    Stitch --> Final["📄 高密度長文成品\n結構嚴謹 · 零灌水"]
+          </pre>
+          <div class="diagram-caption">圖 1：「骨架藍圖審批 ➔ 分節鎖定擴寫 ➔ 縫合去水」Skeleton-of-Thought 長文產出閉環</div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>長文生成策略</th>
+                <th>結構完整度</th>
+                <th>修改與重工成本</th>
+                <th>資訊密度與可讀性</th>
+                <th>最適合的任務規模</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>一次硬寫到底</strong><br>（One-Shot 許願）</td>
+                <td>低（容易頭重腳輕、後半段失焦）</td>
+                <td>極高（方向錯就得整篇重生成）</td>
+                <td>偏低（常出現重複車軲轆話水字數）</td>
+                <td>600 字以內的短郵件、社群貼文</td>
+              </tr>
+              <tr>
+                <td><strong>邊寫邊接龍</strong><br>（單純說「繼續寫」）</td>
+                <td>中（前後章節常打架或忘記前面寫過）</td>
+                <td>中（越接越長後上下文開始稀釋）</td>
+                <td>中等（視中途提醒次數而定）</td>
+                <td>1,000 字左右的隨筆或故事接寫</td>
+              </tr>
+              <tr>
+                <td><strong>骨架先決擴寫</strong><br>（SoT + 分節擴寫）</td>
+                <td><strong>極高</strong>（開寫前已鎖死全局節奏與比例）</td>
+                <td><strong>極低</strong>（只需在 10 行骨架階段微調）</td>
+                <td><strong>極高</strong>（每節有明確配額與交付物規定）</td>
+                <td>2,000～8,000 字提案書、SOP 手冊、深度報告</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 style="margin-top: 1.3rem;">Step-by-step 四步驟落地「骨架先決」長文工作流</h3>
+        <ul class="step-list">
+          <li class="step-item">
+            <div class="step-num">1</div>
+            <div>
+              <strong>第一步：要求 AI 先交「帶配額的骨架卡」，嚴禁偷跑寫正文：</strong>
+              在第一輪 Prompt 明確下令：「<em>先不要寫正文！請為我規劃 6 個章節骨架，每一節只能寫 3 行：核心論點、目標字數配額（例如 400 字）、以及本節必附的具體載體（例如：流程表、反例、Step-by-step 清單）。</em>」
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">2</div>
+            <div>
+              <strong>第二步：人類在 30 秒內做「架構剪枝」：</strong>
+              掃視這 18 行左右的骨架，立刻把像「第一章：什麼是 AI 的重要性」這種沒營養的廢話節點砍掉，換成你真正需要的「第一線導入阻力與部門溝通話術」。在這裡改 1 行字，勝過正文寫完後重改 1,000 字！
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">3</div>
+            <div>
+              <strong>第三步：帶著「全文地圖 ＋ 上一節最後兩句」分節擴寫：</strong>
+              進入擴寫階段時，不要把 6 節全部丟進同一次回覆，而是分 2～3 批請 AI 展開（例如先寫第 1～2 節，再寫第 3～4 節）。要求它展開某一節時，「只寫這一節的血肉，不得搶先劇透後面章節的內容」，這能徹底消滅段落重複！
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">4</div>
+            <div>
+              <strong>第四步：執行最後一輪「縫合與去水掃描（Stitch &amp; Trim）」：</strong>
+              全部章節寫完後，下達最後指令：「<em>請扮演冷血總編，掃描全文並執行兩件事：1. 找出不同章節重複出現的觀點並合併刪除；2. 檢查每節交界處，補上一句自然過渡句，同時保持各節字數不超過原訂上限。</em>」
+            </div>
+          </li>
+        </ul>
+
+        <div class="pro-tip">
+          <strong>📌 進階小秘訣：加上「必含硬指標（Mandatory Artifact）」鎖死每節含金量！</strong><br>
+          AI 寫長文最怕只剩形容詞。你在骨架階段就幫每個節點綁定一個「硬交付物」——例如第 2 節綁定「1 張 3 欄對照表」、第 3 節綁定「1 個真實踩坑數字案例」、第 4 節綁定「3 條馬上能做的檢查清單」。有了這層鎖，AI 想灌水都灌不起來！
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Deep Dive 2 -->
+    <section class="section">
+      <div class="section-header">
+        <span>⚡</span>
+        <h2>今日實戰主題二：免架伺服器、免付費！「AI 髒資料清洗 × Google Apps Script（GAS）」雲端自動化</h2>
+      </div>
+
+      <div class="card">
+        <h3>為什麼你不需要自己架伺服器，也能擁有 24 小時待命的辦公自動化？</h3>
+        <p>
+          許多上班族或小型團隊每天都在重複同一套「試算表體力活」：從表單或系統匯出 CSV 後，裡面的手機號碼有的帶橫槓 <code>0912-345-678</code>、有的帶國碼 <code>+886</code>、有的還夾雜全形空白；日期一下寫 <code>2026/12/1</code>、一下寫 <code>12-01</code>；整理完後，還要手動挑出「狀態＝待審核」的那幾列，貼進信件通知負責人。
+        </p>
+        <p style="margin-top: 0.75rem;">
+          你不需要為了這種需求去租雲端主機、學 Docker，或每個月花錢買 Zapier 訂閱。只要你有 Google 帳號，在任何一份 Google 試算表上方點選<strong>「擴充功能 ➔ Apps Script」</strong>，裡面就內建了一座完全免費的 Google 雲端執行環境——<strong>Google Apps Script（簡稱 GAS）</strong>。它使用的是標準 JavaScript 語法（AI 寫這套語法的準確率極高），能直接操控你的<strong>試算表、Gmail、Google 日曆、雲端硬碟</strong>，而且還能設定「每天早上 9 點」或「表單一送出」自動在雲端執行，關掉電腦一樣照常上班！
+        </p>
+
+        <div class="pain-point">
+          <strong>💡 一句話痛點破解：</strong> 叫 AI 寫 Google Apps Script 最怕「逐格讀寫慢到逾時」與「沒測試直接狂寄信給全公司」！只要在 Prompt 裡鎖死<strong>「批次陣列讀寫（<code>getValues</code>/<code>setValues</code>）＋ <code>DRY_RUN</code> 預演模式 ＋ 狀態欄防呆鎖」</strong>，新手也能安全把自動化推上線！
+        </div>
+
+        <!-- Mermaid Diagram 2 -->
+        <div class="diagram-box">
+          <pre class="mermaid">
+flowchart TD
+    Trig["⏰ 雲端觸發層 (Triggers)\n每日定時排程 / 表單送出 onFormSubmit / 試算表自訂按鈕"] --> Lock["🔒 安全閘門一：LockService 併發鎖\n防止短時間兩筆表單同時進來互相蓋資料"]
+    Lock --> Batch["⚡ 記憶體批次處理 (getValues)\n一次把整張表讀進記憶體清洗\n(正規化手機/日期/去全形空白，僅耗 0.3 秒)"]
+    Batch --> Filter{"🔍 篩選待處理列\n狀態欄 != 已通知 ?"}
+    Filter -- "否 (已處理過)" --> Skip["⏭️ 略過，絕不重複寄信"]
+    Filter -- "是 (新待辦)" --> Dry{"🧪 安全閘門二：DRY_RUN == true ?"}
+    Dry -- "true (預演測試)" --> Log["📋 只印出 Logger.log 預覽名單與信件內容\n不實際寄信、不改寫原表"]
+    Dry -- "false (正式執行)" --> Send["📧 GmailApp 發信通知 ＋ setValues 寫回『已通知時間』"]
+          </pre>
+          <div class="diagram-caption">圖 2：Google Apps Script（GAS）零伺服器雲端自動化「批次清洗 ＋ 雙重安全閘門」架構圖</div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>自動化工具路線</th>
+                <th>費用與運行環境</th>
+                <th>AI 撰寫與除錯難度</th>
+                <th>最擅長的實戰場景</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>純試算表公式</strong><br>（<code>REGEXREPLACE</code> / <code>QUERY</code>）</td>
+                <td>免費・即時在儲存格運算</td>
+                <td>低（適合單表欄位清洗）</td>
+                <td>把混亂電話／Email／日期統一格式，即時跨表彙總統計</td>
+              </tr>
+              <tr>
+                <td><strong>Google Apps Script (GAS)</strong><br>（試算表內建雲端腳本）</td>
+                <td><strong>免費・Google 雲端免關電腦</strong></td>
+                <td>低～中（純 JS，且內建 <code>SpreadsheetApp</code> 等極易驗證）</td>
+                <td>表單進來自動清洗資料 ➔ 寄 Gmail 通知 ➔ 寫入行事曆 ➔ 產出 PDF 存 Drive</td>
+              </tr>
+              <tr>
+                <td><strong>本機 Python / Headless CLI</strong></td>
+                <td>免費・需自備電腦環境或排程器</td>
+                <td>中（需處理環境套件與憑證）</td>
+                <td>處理數十萬列超大 CSV、本地檔案批量處理、深度資料分析</td>
+              </tr>
+              <tr>
+                <td><strong>n8n / Zapier / Make</strong></td>
+                <td>SaaS 需月費或自架伺服器</td>
+                <td>低（拖拉節點，但跨企業 API 設定多）</td>
+                <td>跨出 Google 生態，串接 ERP、Salesforce、複雜多系統 Webhook</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 style="margin-top: 1.3rem;">Step-by-step 四步驟用 AI 安全上線你的第一個 GAS 雲端機器人</h3>
+        <ul class="step-list">
+          <li class="step-item">
+            <div class="step-num">1</div>
+            <div>
+              <strong>第一步：先給 AI「欄位座標地圖 ＋ 3 筆髒資料樣本對照」：</strong>
+              打開你的 Google 試算表，寫下正確的分頁名稱（例如 <code>客戶登記表</code>）與精確欄位順序（例如 <code>A欄:登記時間, B欄:姓名, C欄:手機, D欄:需求摘要, E欄:通知狀態</code>），並附上 3 筆混亂的真實樣本與你希望清洗後的樣子（例如把 <code>+886 912 345 678</code> 與 <code>０９１２－３４５６７８</code> 統一洗成 <code>0912-345-678</code>）。
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">2</div>
+            <div>
+              <strong>第二步：鎖定「批次陣列讀寫」效能規範，避開 6 分鐘逾時牆：</strong>
+              要求 AI <strong>禁止</strong>在迴圈內反覆呼叫 <code>sheet.getRange(i, j).getValue()</code>（那會讓每列都向 Google 伺服器請求一次，500 列就慢到卡死）。正確寫法是用 <code>sheet.getDataRange().getValues()</code> 一次整包抓進記憶體整理，最後再用 <code>setValues()</code> 一次寫回，速度直接快上百倍！
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">3</div>
+            <div>
+              <strong>第三步：務必開啟 <code>DRY_RUN = true</code> 先跑預演，再切換正式模式：</strong>
+              把 AI 生成的程式碼貼進「擴充功能 ➔ Apps Script」存檔後，先保留頂部的 <code>const DRY_RUN = true;</code>，按下上方「執行」按鈕並完成 Google 授權。此時程式只會在下方的「執行記錄」印出「<em>[預演] 預計將第 4 列的手機清洗為 0912-345-678，並寄信給 xxx@example.com</em>」，零風險確認 100% 正確後，再改成 <code>false</code> 正式上線。
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">4</div>
+            <div>
+              <strong>第四步：掛上「觸發條件（Triggers）」＋「已處理狀態欄」達成無人值守：</strong>
+              點擊 Apps Script 左側邊欄的「鬧鐘圖示（觸發條件）」➔ 新增觸發條件 ➔ 選擇你的主函式，事件來源選「時間驅動（例如每天上午 8–9 點）」或「來自主試算表：提交表單時」。同時確保腳本寄出通知後會在 <code>E欄</code> 寫入「<code>已通知 2026-12-01</code>」，下次排程啟動時就會自動跳過已處理的資料！
+            </div>
+          </li>
+        </ul>
+
+        <div class="pro-tip">
+          <strong>📌 進階小秘訣：把 AI 大模型直接接進你的 Google 試算表！</strong><br>
+          當你熟練 GAS 基本流程後，還能透過內建的 <code>UrlFetchApp.fetch()</code> 直接呼叫 Gemini API！只要把 API Key 藏在 Apps Script 左側「專案設定 ➔ 指令碼屬性（Script Properties）」中，就能做到「客人一填完 Google 表單 ➔ GAS 在雲端自動請 Gemini 分類客訴緊急程度並草擬回覆信 ➔ 存成 Gmail 草稿等你一鍵按送出」的企業級工作流！
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Micro-Action & Prompt -->
+    <section class="section">
+      <div class="section-header">
+        <span>💡</span>
+        <h2>今日 5 分鐘實戰練習（Micro-Action）：雙模式「SoT 長文骨架工程師 ＆ Google Apps Script 安全生成器」模板</h2>
+      </div>
+
+      <div class="card">
+        <h3>二選一立刻試跑：讓 AI 先交骨架再寫長文，或幫你寫好一支試算表雲端自動化腳本！</h3>
+        <p>
+          點擊右上角複製下方模板，依你今天的需求保留 <strong>模式 A（Skeleton-of-Thought 骨架先決長文寫作教練）</strong> 或 <strong>模式 B（Google Apps Script 零伺服器自動化安全生成器）</strong>，貼入 ChatGPT、Claude 或 Gemini 立即實戰：
+        </p>
+
+        <div class="code-wrapper">
+          <button class="copy-btn" onclick="copyPrompt(this)">📋 複製 Prompt</button>
+          <pre id="dailyPrompt">【任務模式選擇】（請依實際需求保留「模式 A」或「模式 B」）
+
+=== 模式 A：Skeleton-of-Thought（骨架先決 × 漸進式擴寫教練）===
+你是一位專精於「高密度結構化長文寫作」的資深內容架構師。我需要完成一份長篇文件，但為避免 AI 一次輸出造成虎頭蛇尾與灌水空話，請嚴格遵守「兩階段工作法」：
+
+&lt;document_brief&gt;
+- 主題名稱：[例如：公司導入 AI 辦公自動化的 90 天執行手冊]
+- 目標讀者：[例如：沒有技術背景的部門主管，最在意成本、資安與見效速度]
+- 預計總字數：[例如：約 2,500 字]
+- 語氣風格：[白話專業、重落地案例、禁止空泛口號]
+&lt;/document_brief&gt;
+
+【第一階段指令（現在只做這一步，嚴禁偷跑寫正文！）】
+1. 請先為我規劃 5～7 個互斥且層層遞進的章節骨架（Skeleton）。
+2. 每個章節骨架只能包含 3 行設定：
+   - 【核心論點】：一句話講清楚這一節要解決讀者的什麼疑問。
+   - 【字數配額】：分配本節佔用的字數預算（各節加總須符合預計總字數）。
+   - 【必附硬交付物】：指定本節必須包含 1 項具體載體（例如：3 欄對照表、Step-by-step 清單、真實踩坑案例或風險檢核表）。
+3. 輸出骨架後請停下來，問我：「請審閱這份骨架藍圖，有需要增刪章節或調整配額嗎？確認後我將分批進行高密度擴寫。」請使用繁體中文回答。
+
+--------------------------------------------------
+
+=== 模式 B：Google Apps Script（GAS）試算表清洗與自動化安全生成器 ===
+你是一位精通 Google Apps Script (V8 Runtime) 與資料正規化處理的資深自動化工程師。我想在「完全免費、不架設伺服器」的前提下，用 Google 試算表內建的 Apps Script 實現資料自動清洗與通知流程。
+
+&lt;sheet_spec&gt;
+- 工作表分頁名稱：[例如：客戶諮詢紀錄]
+- 欄位結構對照：[例如：A欄=時間戳記, B欄=姓名, C欄=手機號碼, D欄=需求描述, E欄=處理狀態]
+- 髒資料與清洗規則樣本：
+  * 輸入髒樣本：[例如："+886 912 345 678" 或 "０９１２－３４５６７８" 或前後帶空白]
+  * 期望洗成格式：[例如："0912-345-678"，並去除姓名與需求描述前後多餘空白]
+- 觸發與通知動作：[例如：每天定時檢查 E欄 為空白的列，完成電話清洗後，寄出摘要信給主管信箱，並在 E欄 寫入「已通知 YYYY-MM-DD」]
+&lt;/sheet_spec&gt;
+
+【強制架構與安全規範】
+1. **效能優先（批次讀寫）**：必須使用 `getDataRange().getValues()` 一次將資料讀進陣列處理，最後用 `setValues()` 寫回；嚴禁在 `for` 迴圈內逐格呼叫 `getRange().getValue()`。
+2. **雙重防呆機制**：
+   - 程式碼最頂端必須提供 `const DRY_RUN = true;` 開關。當 `DRY_RUN` 為 `true` 時，只能透過 `Logger.log` 印出預計清洗與預計寄信的明細，絕不實際修改試算表或寄出真實信件。
+   - 必須檢查「處理狀態欄（如 E欄）」是否已標記為已通知，搭配 `LockService.getScriptLock()` 防止重複執行或重複寄信。
+3. **純淨可直接貼上**：請提供完整、無省略的 `Code.gs` 程式碼（含繁體中文註解），並在最後附上「如何在 Apps Script 貼上、執行 DRY_RUN 預演、以及設定定時觸發條件（Triggers）」的 4 步驟教學。</pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>政峰AI學習站 Daily AI Learning Hub • 為您量身打造的專屬知識庫</p>
+  </footer>
+
+  <script>
+    // Theme toggle with localStorage persistence
+
+    function applyPostViewMode(mode) {
+      const effective = (mode === 'auto')
+        ? (window.innerWidth <= 820 ? 'mobile' : 'desktop')
+        : mode;
+      document.documentElement.setAttribute('data-view-mode', effective);
+      const vBtn = document.getElementById('viewModeToggle');
+      if (vBtn) {
+        vBtn.innerHTML = effective === 'mobile' ? '💻 電腦版' : '📱 手機版';
+      }
+    }
+
+    function togglePostViewMode() {
+      const cur = document.documentElement.getAttribute('data-view-mode') || 'desktop';
+      const next = cur === 'mobile' ? 'desktop' : 'mobile';
+      localStorage.setItem('ai-hub-view-mode', next);
+      applyPostViewMode(next);
+    }
+
+    function applyTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      localStorage.setItem('ai-hub-theme', theme);
+      const btn = document.getElementById('themeToggle');
+      if (btn) {
+        btn.innerHTML = theme === 'dark' ? '☀️ 切換淺色' : '🌙 切換深色';
+      }
+    }
+
+    function toggleTheme() {
+      const current = document.documentElement.getAttribute('data-theme') || 'dark';
+      const next = current === 'dark' ? 'light' : 'dark';
+      applyTheme(next);
+    }
+
+    // Initialize saved theme (default dark) & detect if inside index.html iframe
+    (function () {
+      const saved = localStorage.getItem('ai-hub-theme') || 'dark';
+      applyTheme(saved);
+      applyPostViewMode('auto');
+      window.addEventListener('resize', () => applyPostViewMode('auto'));
+      if (window.self !== window.top) {
+        const nav = document.getElementById('postNavbar');
+        if (nav) nav.style.display = 'none';
+      }
+      window.addEventListener('storage', (e) => {
+        if (e.key === 'ai-hub-theme' && e.newValue) {
+          applyTheme(e.newValue);
+        }
+        if (e.key === 'ai-hub-view-mode' && e.newValue) {
+          applyPostViewMode(e.newValue);
+        }
+      });
+    })();
+
+    // Copy Prompt helper
+    function copyPrompt(btn) {
+      const text = document.getElementById('dailyPrompt').innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        const original = btn.innerHTML;
+        btn.innerHTML = '✅ 已複製！';
+        setTimeout(() => { btn.innerHTML = original; }, 2000);
+      });
+    }
+  </script>
+</body>
+</html>

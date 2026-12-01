@@ -777,7 +777,7 @@
 
     <div class="topbar-right">
       <button class="action-btn qr-btn-desktop" onclick="toggleQrModal(true)" title="手機掃碼連線">📲 手機外網連線</button>
-      <a id="openNewTabLink" href="posts/2026-11-30.html" target="_blank" class="action-btn" title="在新分頁單獨開啟">↗ 單頁</a>
+      <a id="openNewTabLink" href="posts/2026-12-01.html" target="_blank" class="action-btn" title="在新分頁單獨開啟">↗ 單頁</a>
       <button class="action-btn" id="hubThemeBtn" onclick="toggleHubTheme()">☀️ 淺色</button>
     </div>
   </header>
@@ -847,18 +847,18 @@
 
         <div class="sidebar-footer">
           <span>🕗 每日 20:00 自動更新</span>
-          <span id="postCount">共 29 篇</span>
+          <span id="postCount">共 30 篇</span>
         </div>
       </aside>
 
       <!-- Right / Full Main Content Frame -->
       <section class="viewer">
         <div class="viewer-toolbar">
-          <span class="current-post-label" id="currentPostLabel">正在閱讀：2026-11-30（週一）｜別再像算命一樣猜字改 Prompt！Meta-Prompting 黃金對照組進化術 ＆ 零打包「AI 手搓專屬 Chrome 擴充功能」實戰指南</span>
+          <span class="current-post-label" id="currentPostLabel">正在閱讀：2026-12-01（週二）｜別再一次叫 AI 硬寫三千字！Skeleton-of-Thought 骨架先決擴寫術 ＆ 零伺服器「AI × Google Apps Script」試算表雲端自動化實戰指南</span>
         </div>
 
         <div class="iframe-scroll-wrapper" id="iframeWrapper">
-          <iframe id="contentFrame" src="posts/2026-11-30.html" title="Daily AI Learning Content" scrolling="yes"></iframe>
+          <iframe id="contentFrame" src="posts/2026-12-01.html" title="Daily AI Learning Content" scrolling="yes"></iframe>
         </div>
 
         <!-- Mobile Bottom Navigation Bar (For iPhone 15 / 15 Pro Max Thumb Reach) -->
@@ -892,6 +892,14 @@
 
     // Daily posts manifest — updated automatically by the daily 20:00 automation
     const POSTS = [
+      {
+        date: "2026-12-01（週二）",
+        title: "別再一次叫 AI 硬寫三千字！Skeleton-of-Thought 骨架先決擴寫術 ＆ 零伺服器「AI × Google Apps Script」試算表雲端自動化實戰指南",
+        summary: "破解一次叫 AI 寫長文總是頭重腳輕灌水，以及想自動整理試算表寄信卻以為得自架伺服器的兩大痛點！深入拆解「10 行帶配額骨架藍圖審批 ➔ 分節鎖定擴寫 ➔ 縫合去水」的 Skeleton-of-Thought（SoT）高密度寫作閉環；並手把手教你用免費內建的 Google Apps Script（GAS），搭配 getValues() 批次記憶體清洗、DRY_RUN 預演開關與定時觸發器，打造 24 小時零伺服器雲端小秘書。",
+        path: "posts/2026-12-01.html",
+        hasYoutube: false,
+        tags: ["Skeleton-of-Thought", "骨架先決", "長文寫作", "Google Apps Script", "GAS", "試算表自動化", "零伺服器"]
+      },
       {
         date: "2026-11-30（週一）",
         title: "別再像算命一樣猜字改 Prompt！Meta-Prompting 黃金對照組進化術 ＆ 零打包「AI 手搓專屬 Chrome 擴充功能」實戰指南",
