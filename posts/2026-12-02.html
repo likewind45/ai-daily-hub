@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>2026-12-02｜政峰AI學習站 Daily AI Learning Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script type="module">
+    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+    window.mermaid = mermaid;
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: document.documentElement.getAttribute('data-theme') === 'light' ? 'default' : 'dark',
+      securityLevel: 'loose',
+      fontFamily: '"Noto Sans TC", "Inter", sans-serif'
+    });
+  </script>
+  <style>
+    :root[data-theme="dark"] {
+      --bg-primary: #0b0f19;
+      --bg-secondary: #111827;
+      --bg-card: #161f33;
+      --bg-card-hover: #1e2942;
+      --bg-code: #090d16;
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --border-color: #1e294b;
+      --accent-primary: #38bdf8;
+      --accent-secondary: #818cf8;
+      --accent-emerald: #34d399;
+      --accent-amber: #fbbf24;
+      --accent-rose: #fb7185;
+      --badge-bg: rgba(56, 189, 248, 0.12);
+      --shadow-card: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+    }
+
+    :root[data-theme="light"] {
+      --bg-primary: #f8fafc;
+      --bg-secondary: #ffffff;
+      --bg-card: #ffffff;
+      --bg-card-hover: #f1f5f9;
+      --bg-code: #0f172a;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --border-color: #e2e8f0;
+      --accent-primary: #0284c7;
+      --accent-secondary: #4f46e5;
+      --accent-emerald: #059669;
+      --accent-amber: #d97706;
+      --accent-rose: #e11d48;
+      --badge-bg: rgba(2, 132, 199, 0.1);
+      --shadow-card: 0 8px 24px -6px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Noto Sans TC', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.75;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.88em;
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--accent-primary);
+      padding: 0.12rem 0.42rem;
+      border-radius: 5px;
+    }
+
+    /* Top Navigation */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--bg-secondary);
+      border-bottom: 1px solid var(--border-color);
+      padding: 0.85rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      backdrop-filter: blur(12px);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: var(--text-primary);
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      padding: 0.45rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: all 0.2s ease;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent-primary);
+      color: var(--accent-primary);
+      background: var(--badge-bg);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 2.2rem 1.5rem 4rem;
+    }
+
+    /* Hero Banner */
+    .hero {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.12), rgba(129, 140, 248, 0.12));
+      border: 1px solid var(--border-color);
+      border-radius: 18px;
+      padding: 2rem 2.2rem;
+      margin-bottom: 2.2rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .badge {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.28rem 0.75rem;
+      border-radius: 999px;
+      background: var(--badge-bg);
+      color: var(--accent-primary);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+    }
+
+    .badge.friday {
+      background: rgba(251, 113, 133, 0.14);
+      color: var(--accent-rose);
+      border-color: rgba(251, 113, 133, 0.3);
+    }
+
+    .badge.level {
+      background: rgba(52, 211, 153, 0.14);
+      color: var(--accent-emerald);
+      border-color: rgba(52, 211, 153, 0.3);
+    }
+
+    .badge.topic {
+      background: rgba(129, 140, 248, 0.14);
+      color: var(--accent-secondary);
+      border-color: rgba(129, 140, 248, 0.3);
+    }
+
+    .hero h1 {
+      font-size: 1.85rem;
+      line-height: 1.35;
+      margin-bottom: 0.75rem;
+      letter-spacing: -0.01em;
+    }
+
+    .hero p {
+      color: var(--text-secondary);
+      font-size: 1.02rem;
+    }
+
+    /* Quick Summary Cards */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .kpi-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 1.2rem 1.35rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .kpi-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.35rem;
+    }
+
+    .kpi-value {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 0.25rem;
+    }
+
+    .kpi-sub {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    /* Section Styling */
+    .section {
+      margin-bottom: 2.8rem;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .section-header h2 {
+      font-size: 1.38rem;
+      font-weight: 700;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 1.65rem 1.85rem;
+      margin-bottom: 1.35rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.65rem;
+      color: var(--accent-primary);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .pain-point {
+      background: rgba(251, 191, 36, 0.1);
+      border-left: 4px solid var(--accent-amber);
+      padding: 0.85rem 1.1rem;
+      border-radius: 0 10px 10px 0;
+      margin: 0.9rem 0 1.2rem;
+      font-size: 0.95rem;
+    }
+
+    .pain-point strong {
+      color: var(--accent-amber);
+    }
+
+    .pro-tip {
+      background: rgba(52, 211, 153, 0.1);
+      border-left: 4px solid var(--accent-emerald);
+      padding: 0.9rem 1.15rem;
+      border-radius: 0 10px 10px 0;
+      margin-top: 1.25rem;
+      font-size: 0.94rem;
+    }
+
+    .pro-tip strong {
+      color: var(--accent-emerald);
+    }
+
+    .step-list {
+      list-style: none;
+      display: grid;
+      gap: 0.85rem;
+      margin-top: 1rem;
+    }
+
+    .step-item {
+      display: flex;
+      gap: 0.9rem;
+      align-items: flex-start;
+      background: var(--bg-secondary);
+      padding: 0.95rem 1.15rem;
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+    }
+
+    .step-num {
+      background: var(--accent-primary);
+      color: #0b0f19;
+      font-weight: 700;
+      font-size: 0.82rem;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 0.15rem;
+    }
+
+    /* Comparison Table */
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 1rem;
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+      background: var(--bg-secondary);
+    }
+
+    th, td {
+      padding: 0.85rem 1rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    th {
+      background: rgba(56, 189, 248, 0.08);
+      color: var(--accent-primary);
+      font-weight: 600;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Diagram Container */
+    .diagram-box {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 1.5rem;
+      margin: 1.1rem 0;
+      overflow-x: auto;
+      text-align: center;
+    }
+
+    .diagram-caption {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-top: 0.65rem;
+      text-align: center;
+    }
+
+    /* Code / Prompt Box */
+    .code-wrapper {
+      position: relative;
+      margin-top: 1rem;
+    }
+
+    pre {
+      background: var(--bg-code);
+      color: #e2e8f0;
+      padding: 1.25rem 1.35rem;
+      border-radius: 12px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.88rem;
+      line-height: 1.65;
+      overflow-x: auto;
+      border: 1px solid var(--border-color);
+      white-space: pre-wrap;
+    }
+
+    .copy-btn {
+      position: absolute;
+      top: 0.75rem;
+      right: 0.75rem;
+      background: rgba(255, 255, 255, 0.1);
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 0.35rem 0.75rem;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .copy-btn:hover {
+      background: var(--accent-primary);
+      color: #0b0f19;
+      border-color: var(--accent-primary);
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+      border-top: 1px solid var(--border-color);
+      margin-top: 3rem;
+    }
+
+    @media (max-width: 640px) {
+      .hero h1 {
+        font-size: 1.45rem;
+      }
+      .card {
+        padding: 1.25rem;
+      }
+    }
+
+    /* Mobile & Device Viewport Override Support (iPhone 15: 393px, iPhone 15 Pro Max: 430px) */
+    html[data-view-mode="mobile"] body {
+      font-size: 15px;
+      line-height: 1.68;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    html[data-view-mode="mobile"] .navbar {
+      padding: 0.65rem 0.95rem;
+      padding-top: max(0.65rem, env(safe-area-inset-top));
+    }
+
+    html[data-view-mode="mobile"] .brand {
+      font-size: 0.96rem;
+      gap: 0.5rem;
+    }
+
+    html[data-view-mode="mobile"] .brand-icon {
+      width: 28px;
+      height: 28px;
+      font-size: 0.8rem;
+    }
+
+    html[data-view-mode="mobile"] .btn-outline {
+      padding: 0.35rem 0.65rem;
+      font-size: 0.78rem;
+    }
+
+    html[data-view-mode="mobile"] .container {
+      padding: 1.1rem 0.95rem 3.5rem;
+    }
+
+    html[data-view-mode="mobile"] .hero {
+      padding: 1.25rem 1.15rem;
+      border-radius: 14px;
+      margin-bottom: 1.35rem;
+    }
+
+    html[data-view-mode="mobile"] .hero h1 {
+      font-size: 1.32rem;
+      line-height: 1.4;
+    }
+
+    html[data-view-mode="mobile"] .hero p {
+      font-size: 0.92rem;
+    }
+
+    html[data-view-mode="mobile"] .kpi-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.65rem;
+      margin-bottom: 1.65rem;
+    }
+
+    html[data-view-mode="mobile"] .kpi-card {
+      padding: 0.85rem 0.9rem;
+      border-radius: 12px;
+    }
+
+    html[data-view-mode="mobile"] .kpi-value {
+      font-size: 0.96rem;
+    }
+
+    html[data-view-mode="mobile"] .kpi-sub {
+      font-size: 0.76rem;
+      line-height: 1.4;
+    }
+
+    html[data-view-mode="mobile"] .section-header h2 {
+      font-size: 1.15rem;
+      line-height: 1.38;
+    }
+
+    html[data-view-mode="mobile"] .card {
+      padding: 1.15rem 1.05rem;
+      border-radius: 14px;
+    }
+
+    html[data-view-mode="mobile"] .card h3 {
+      font-size: 1.05rem;
+    }
+
+    html[data-view-mode="mobile"] .step-item {
+      padding: 0.8rem 0.9rem;
+      gap: 0.7rem;
+      font-size: 0.9rem;
+    }
+
+    html[data-view-mode="mobile"] .diagram-box {
+      padding: 0.85rem 0.5rem;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    html[data-view-mode="mobile"] pre {
+      font-size: 0.8rem;
+      padding: 2.3rem 0.9rem 1rem;
+    }
+
+    @media (max-width: 640px) {
+      .navbar {
+        padding: 0.65rem 0.95rem;
+        padding-top: max(0.65rem, env(safe-area-inset-top));
+      }
+      .container {
+        padding: 1.1rem 0.95rem 3.5rem;
+      }
+      .hero {
+        padding: 1.25rem 1.15rem;
+      }
+      .hero h1 {
+        font-size: 1.32rem;
+      }
+      .kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.65rem;
+      }
+      .card {
+        padding: 1.15rem 1.05rem;
+      }
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation (Automatically hidden when embedded inside index.html iframe) -->
+  <nav class="navbar" id="postNavbar">
+    <a href="../index.html" target="_top" class="brand">
+      <div class="brand-icon">AI</div>
+      <span>政峰AI學習站</span>
+    </a>
+    <div class="nav-actions">
+      <a href="../index.html" target="_top" class="btn-outline" id="backToHubBtn">📚 歷史學習入口</a>
+      <button class="btn-outline" id="themeToggle" onclick="toggleTheme()">☀️ 切換淺色</button>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- Hero Header -->
+    <header class="hero">
+      <div class="hero-meta">
+        <span class="badge">📅 2026-12-02（週三）</span>
+        <span class="badge level">🎯 入門至進階：工具與實戰應用</span>
+        <span class="badge topic">🧠 費曼反考內化 × Justfile／Git 交付流</span>
+      </div>
+      <h1>別再叫 AI 只是「幫我摘要重點」！費曼雙向反考術（Feynman AI Tutor）＆ 專案一鍵遙控器「Justfile × Git 語意管家」實戰指南</h1>
+      <p>
+        今天的兩大實戰主題分別擊破「學過就忘」與「專案愈做愈亂」兩大日常痛點：第一招教你把 AI 從只會給條列大綱的「被動翻譯機」，升級成幫你揪出理解盲區的「費曼雙向考官」；第二招教你用 AI 生成一個極簡 <code>justfile</code> 一鍵指令面板，並搭配「Diff ➔ 語意提交 ➔ 自動週報」工作流，徹底告別忘記啟動指令與滿頁 <code>update</code> 的混亂專案史！
+      </p>
+    </header>
+
+    <!-- Quick KPI Overview -->
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Prompt 核心心法</div>
+        <div class="kpi-value">費曼雙向反考閉環</div>
+        <div class="kpi-sub">跨界類比錨定 ＋ 你講 AI 抓漏洞，打破「看懂假象」</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Coding / 專案管家</div>
+        <div class="kpi-value">Justfile 一鍵遙控器</div>
+        <div class="kpi-sub">把 10 行啟動與測試指令濃縮成 <code>just start</code></div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">版本管理自動化</div>
+        <div class="kpi-value">Diff ➔ 語意 Commit</div>
+        <div class="kpi-sub">自動產生結構化提交紀錄與人話版週報 Changelog</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">預估閱讀與實作</div>
+        <div class="kpi-value">10 分鐘閱讀 + 5 分鐘練習</div>
+        <div class="kpi-sub">內含 2 張架構流程圖 + 2 組對比表 + 雙模式萬用模板</div>
+      </div>
+    </section>
+
+    <!-- Section 1: Deep Dive 1 -->
+    <section class="section">
+      <div class="section-header">
+        <span>🧠</span>
+        <h2>今日實戰主題一：別再叫 AI 只是「幫我摘要」！費曼雙向反考術 ＆ 跨界類比錨定法</h2>
+      </div>
+
+      <div class="card">
+        <h3>為什麼看完 AI 幫你寫的「5 點精華摘要」，開會一被追問還是答不出來？</h3>
+        <p>
+          面對 40 頁產業白皮書、新技術規格（如 OAuth2 授權流程、向量檢索）或陌生領域合約時，多數人的標準動作是丟給 AI 說：「<em>幫我用條列式總結重點</em>」。AI 確實會產出字句通順的 5 個大點，讓你瞬間覺得自己「好像懂了」——在認知心理學上，這叫做<strong>「勝任感錯覺（Illusion of Competence）」</strong>。
+        </p>
+        <p style="margin-top: 0.75rem;">
+          真正的理解不是「看過濃縮後的字句」，而是你能否用自己的話解釋它的因果關係，並在遇到例外狀況時做出判斷。這正是物理學家理查・費曼（Richard Feynman）名聞遐邇的<strong>「以教代學法」</strong>：只有當你能把複雜觀念講給外行人聽懂時，才算真正內化。結合 2026 年的 <strong>Analogical Prompting（跨界類比提示法）</strong>，我們可以讓 AI 先用你熟悉的日常場景搭建心智模型，再「反過來考你」！
+        </p>
+
+        <div class="pain-point">
+          <strong>💡 一句話痛點破解：</strong> 不要讓 AI 當單向念稿的老師；叫它先用<strong>「你已經懂的生活場景」做類比</strong>，接著切換成<strong>「嚴格口試考官」</strong>，讓你用 3 句白話複述並精準抓出你漏掉的因果漏洞！
+        </div>
+
+        <!-- Mermaid Diagram 1 -->
+        <div class="diagram-box">
+          <pre class="mermaid">
+flowchart LR
+    Doc["📄 陌生資料 / 技術規格"] --> Bad["❌ 傳統偷懶做法\n要求 AI 條列 5 點摘要"]
+    Bad --> Illusion["😶 產生看懂錯覺\n一被追問或實作立刻卡關"]
+
+    Doc --> Step1["🔗 步驟一：跨界類比錨定\n映射到熟悉場景如餐廳或收費站"]
+    Step1 --> Step2["🗣️ 步驟二：費曼角色反轉\n換你用 3 句白話講給 AI 聽"]
+    Step2 --> Step3{"🔎 步驟三：AI 盲區診斷\n因果關係與邊界是否正確？"}
+    Step3 -- "抓出誤解或跳步" --> Fix["🩹 精準補洞\n只針對卡關點補充微案例"]
+    Fix --> Step2
+    Step3 -- "觀念 100% 過關" --> Quiz["⚡ 步驟四：微情境驗收\n回答 1 題實戰排錯題完成內化"]
+          </pre>
+          <div class="diagram-caption">圖 1：傳統被動摘要 vs.「跨界類比 ＋ 費曼雙向反考」四步內化閉環流程圖</div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>AI 學習互動模式</th>
+                <th>人類大腦參與度</th>
+                <th>常見盲點與風險</th>
+                <th>實戰保留率與適用時機</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>被動條列摘要</strong><br>（幫我總結這份文件）</td>
+                <td>極低（只做視覺掃描）</td>
+                <td>容易產生「文字都認識＝我學會了」的假象，細節全漏</td>
+                <td>低｜僅適合快速過濾「這份檔案值不值得讀」</td>
+              </tr>
+              <tr>
+                <td><strong>單向科普問答</strong><br>（用白話解釋 X 是什麼）</td>
+                <td>中（靠類比理解概念）</td>
+                <td>容易停在「比喻的表面」，不知道真實系統的限制在哪</td>
+                <td>中｜適合初次建立陌生名詞的大方向直覺</td>
+              </tr>
+              <tr>
+                <td><strong>費曼雙向反考閉環</strong><br>（類比 ＋ 你講我抓漏）</td>
+                <td><strong>極高（強制提取與重組）</strong></td>
+                <td>前 2 分鐘略微燒腦，但能當場曝光所有一知半解的死角</td>
+                <td><strong>極高｜適合開會簡報前、讀關鍵技術或考證照衝刺</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 style="margin-top: 1.3rem;">Step-by-step 四步驟把 AI 調教成「費曼一對一教練」</h3>
+        <ul class="step-list">
+          <li class="step-item">
+            <div class="step-num">1</div>
+            <div>
+              <strong>第一步：跨界類比錨定（Analogical Anchoring），拒絕抽象定義：</strong>
+              先告訴 AI 你最熟悉的日常領域（例如「連鎖咖啡店點餐」、「高速公路收費站」或「圖書館借書」），要求它把陌生概念的<strong>核心角色、瓶頸與例外狀況</strong>一對一對應過去，並刻意要求「最後一定要指出這個比喻在哪裡不適用（類比邊界）」，避免被比喻誤導。
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">2</div>
+            <div>
+              <strong>第二步：反轉主客關係，換你用 3 句話教 AI：</strong>
+              看懂類比後，立刻下指令切換 AI 的角色：「<em>現在假裝你是完全不懂這件事的實習生，換我用 3 句白話解釋給你聽，在我講完前不要提前給答案。</em>」這個強制輸出的動作，會瞬間揭露你腦中哪些邏輯其實是斷裂的。
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">3</div>
+            <div>
+              <strong>第三步：要求 AI 執行「零客套盲區診斷（Gap Diagnosis）」：</strong>
+              AI 天生傾向稱讚使用者（「你講得很好！不過還可以補充⋯⋯」），這會讓你錯過關鍵錯誤。請在指令中明訂：<strong>「禁止禮貌性誇獎，直接列出我剛剛解釋中的 2 個錯誤前提、模糊詞彙或遺漏的邊界條件」</strong>，針對缺口精準補課。
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">4</div>
+            <div>
+              <strong>第四步：用「微情境壓力測試」完成最後一哩路：</strong>
+              觀念補齊後，請 AI 出一題「如果在真實工作中遇到某個意外狀況，該怎麼處理？」的短選擇題或排錯情境（例如：「如果收費站電腦當機 10 秒怎麼辦？」）。答對這一題，就代表你已經從「背下定義」跨進「能拿來解決問題」的層次！
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Section 2: Deep Dive 2 -->
+    <section class="section">
+      <div class="section-header">
+        <span>🛠️</span>
+        <h2>今日實戰主題二：告別忘記啟動指令與滿頁 `fix bug`！AI 輔助打造「Justfile 一鍵遙控器」＆「Git 語意管家」</h2>
+      </div>
+
+      <div class="card">
+        <h3>為什麼專案做完 2 週後，連自己都想不起來「當初怎麼跑起來的」？</h3>
+        <p>
+          無論你是用 Cursor / Claude Code 進行 Vibe Coding 的創作者，還是管理自動化腳本的工程師，幾乎都遇過這兩個崩潰現場：第一，兩週後想重新開啟自己寫的工具，卻忘了要打 <code>uvicorn app:main --reload --port 8080</code> 還是先啟動虛擬環境，翻了半天歷史對話才跑起來；第二，打開 Git 歷史紀錄，整排全是 <code>update</code>、<code>test</code>、<code>fix bug</code>、<code>final2</code>，想回退版本或寫本週工作週報時根本無從查起。
+        </p>
+        <p style="margin-top: 0.75rem;">
+          解決這兩件事完全不需要複雜工具，只要讓 AI 幫你把專案裝上兩件「輕量級外骨骼」：<strong>① 在專案根目錄放一支人類與 AI 都看得懂的 <code>justfile</code>（一鍵指令面板）</strong>，把落落長的指令濃縮成 <code>just dev</code>、<code>just check</code>、<code>just clean</code>；<strong>② 在每次提交前，把「<code>git diff --staged</code>」丟給 AI 產生標準 Conventional Commits 語意紀錄</strong>，從此無論是要查歷史、讓 AI Agent 接手，還是月底一鍵整理改版日誌（CHANGELOG），都能秒速搞定！
+        </p>
+
+        <div class="pain-point">
+          <strong>💡 一句話痛點破解：</strong> 與其把啟動與測試指令寫在沒人看的 README 裡、讓 AI 每次瞎猜怎麼執行，不如做成<strong>可執行的 <code>justfile</code> 遙控器</strong>；再搭配<strong>「先預覽 Diff ➔ AI 草擬語意 Commit ➔ 人類確認送出」</strong>，30 秒擁有大廠等級的專案衛生！
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>專案指令管理方式</th>
+                <th>可執行性與除錯難度</th>
+                <th>對 AI Agent（如 Claude / Cursor）的友善度</th>
+                <th>推薦定位</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>寫在 README.md 純文字</strong></td>
+                <td>不可直接執行，常過時沒人更新</td>
+                <td>中（AI 仍要自己拼貼參數，易漏環境變數）</td>
+                <td>適合放背景介紹與架構圖，不適合放日常操作指令</td>
+              </tr>
+              <tr>
+                <td><strong>散落的 <code>.sh</code> / <code>.bat</code> 腳本</strong></td>
+                <td>檔案多、跨 Windows/Mac 相容性易踩雷</td>
+                <td>低（資料夾塞滿 <code>run1.sh</code>、<code>deploy_new.sh</code>）</td>
+                <td>適合單一超長自動化流程，不適合當總入口</td>
+              </tr>
+              <tr>
+                <td><strong>傳統 <code>Makefile</code></strong></td>
+                <td>內建於多數系統，但 Tab 縮排與檔案依賴語法極易寫錯</td>
+                <td>中（需特別處理 <code>.PHONY</code> 才不會跟同名資料夾打架）</td>
+                <td>C/C++ 編譯或堅持「零額外安裝」的極簡環境</td>
+              </tr>
+              <tr>
+                <td><strong>現代極簡 <code>Justfile</code></strong><br>（推薦指令面板）</td>
+                <td><strong>直覺好讀、自動支援 <code>.env</code>、內建 <code>just --list</code> 選單</strong></td>
+                <td><strong>極高！（AI 只要讀這 1 個檔案就知道所有標準操作）</strong></td>
+                <td><strong>2026 所有 Python / JS / AI 自動化專案的首選遙控器</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Mermaid Diagram 2 -->
+        <div class="diagram-box">
+          <pre class="mermaid">
+flowchart TD
+    Dev["👩‍💻 開發者或 AI Agent 進入專案"] --> List["📋 執行 just --list\n秒看懂 dev / test / lint / ship 所有標準按鈕"]
+    List --> Check["🧪 執行 just check\n自動跑完格式檢查與單元測試"]
+    Check --> Stage["📦 git add 加入暫存區\n擷取 git diff --staged 變更明細"]
+    Stage --> AIGen["🤖 AI 語意分析器\n自動判斷類型 feat / fix / docs 與影響範圍"]
+    AIGen --> Human{"🛡️ 人類一秒核對\n訊息準確且無誤塞密碼金鑰？"}
+    Human -- "退回微調" --> Stage
+    Human -- "確認無誤" --> Commit["✅ 寫入標準化 Commit 歷史"]
+    Commit --> Log["📰 週末或發版執行 just changelog\nAI 一鍵將 Commit 歷史蒸餾成人話版週報"]
+          </pre>
+          <div class="diagram-caption">圖 2：Justfile 標準指令面板 × AI Diff-to-Commit 語意交付閉環</div>
+        </div>
+
+        <h3 style="margin-top: 1.3rem;">Step-by-step 四步驟建立「永不失憶的專案交付流」</h3>
+        <ul class="step-list">
+          <li class="step-item">
+            <div class="step-num">1</div>
+            <div>
+              <strong>第一步：請 AI 讀完專案資料夾後，生成一支 30 行內的 <code>justfile</code>：</strong>
+              告訴 AI 你不想再記長指令，請它幫你設計包含 <code>default</code>（輸入 <code>just</code> 就自動列出選單）、<code>setup</code>（安裝依賴）、<code>dev</code>（啟動預覽）、<code>check</code>（測試與語法檢查）四個基本按鈕，並把 <code>set dotenv-load</code> 打開，讓專案自動吃進本機環境變數。
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">2</div>
+            <div>
+              <strong>第二步：在 <code>AGENTS.md</code>（或專案說明）指定「一律透過 <code>just</code> 執行」：</strong>
+              當你下次用 AI Coding 工具時，只需要寫一句規範：「<em>執行測試或啟動專案時，請優先查看 <code>justfile</code> 並使用 <code>just &lt;指令&gt;</code>，不要自行拼湊參數</em>」。這能大幅減少 AI 猜錯 Python 版本、開錯 Port 號或漏加旗標的機率。
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">3</div>
+            <div>
+              <strong>第三步：把 <code>git diff --staged</code> 交給 AI，產出「人＋機器都秒懂」的 Commit：</strong>
+              修改完檔案並 <code>git add</code> 後，不要隨手打 <code>fix</code>！執行 <code>git diff --staged</code> 交給 AI，讓它用 <strong>Conventional Commits</strong> 格式輸出：<br>
+              • <code>feat(auth): 新增 Google 登入失敗時的自動重試與提示</code>（新功能）<br>
+              • <code>fix(sheet): 修正日期欄位遇到全形斜線時解析為空值的問題</code>（修 Bug）<br>
+              重點是<strong>寫清楚「為什麼改（Why）」而不只是「改了哪行（What）」</strong>！
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">4</div>
+            <div>
+              <strong>第四步：在 <code>justfile</code> 加一顆「週報 / Changelog 生成鍵」：</strong>
+              當累積了一週的乾淨 Commit，只需用 <code>git log --since="7 days ago" --oneline</code> 抓出清單丟給 AI，請它依「✨ 新增亮點 / 🐛 問題修復 / 🔧 效能與維護」分組翻譯成非技術主管或客戶也能看懂的更新公告，週五再也不用花 1 小時回憶這週做了什麼！
+            </div>
+          </li>
+        </ul>
+
+        <div class="pro-tip">
+          <strong>📌 安全防呆小提醒：</strong><br>
+          把 <code>git diff --staged</code> 貼給雲端 AI 前，建議先在 <code>just check</code> 裡加入簡單的關鍵字檢查（例如掃描是否不小心將 <code>API_KEY=</code>、<code>.env</code> 或私密憑證加進暫存區），確保機密資料絕不會跟著 Diff 一起外流！
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Micro-Action & Prompt -->
+    <section class="section">
+      <div class="section-header">
+        <span>💡</span>
+        <h2>今日 5 分鐘實戰練習（Micro-Action）：雙模式「費曼雙向反考教練 ＆ Justfile／Git 語意管家」模板</h2>
+      </div>
+
+      <div class="card">
+        <h3>二選一立刻試跑：5 分鐘驗證自己是否真懂一份資料，或幫手邊專案裝上遙控器！</h3>
+        <p>
+          點擊右上角複製下方模板，依你今天的需求保留 <strong>模式 A（費曼雙向反考與跨界類比教練）</strong> 或 <strong>模式 B（Justfile 專案遙控器 ＋ Git Diff 語意管家）</strong>，貼入 ChatGPT、Claude 或 Gemini 立即體驗：
+        </p>
+
+        <div class="code-wrapper">
+          <button class="copy-btn" onclick="copyPrompt(this)">📋 複製 Prompt</button>
+          <pre id="dailyPrompt">【任務模式選擇】（請依實際需求保留「模式 A」或「模式 B」）
+
+=== 模式 A：費曼雙向反考術 × 跨界類比教練（打破「看懂假象」）===
+你是一位結合「跨界類比大師」與「費曼口試考官」的認知教練。我想徹底搞懂下面這份概念／文件，而不是只看一份容易忘記的條列摘要。
+
+&lt;learning_target&gt;
+- 想學會的主題或貼上的文章：[例如：OAuth 2.0 授權碼流程 / 某份 AI 投資研報核心邏輯]
+- 我最熟悉的日常或專業領域：[例如：連鎖咖啡店營運 / 物流倉儲管理 / 房屋租賃]
+- 我的目標深度：[例如：明天要在部門會議上用 2 分鐘講清楚，並能回答主管的例外狀況提問]
+&lt;/learning_target&gt;
+
+【嚴格互動四階段規則（一次只執行一個階段，等待我回覆再前進！）】
+1. **階段一（跨界類比錨定）**：請先用我熟悉的領域建立一個完整的一對一類比故事（講清楚角色、流程與瓶頸），並在最後明確標註「這個類比在哪 1 個地方跟真實世界不同（類比邊界）」。輸出後停下來問我：「看懂了嗎？準備好用你自己的話講給我聽了嗎？」
+2. **階段二（費曼角色反轉）**：當我回答準備好後，請切換成「完全沒聽過這件事的聰明實習生」，請我用 3～5 句白話解釋給你聽。在我回答前，禁止提前提示標準答案。
+3. **階段三（零客套盲區診斷）**：聽完我的解釋後，**嚴禁禮貌性誇獎或敷衍過關**！請直接指出：
+   - 我漏掉的關鍵因果關係或前提；
+   - 我用了哪個含糊不清的詞彙；
+   - 針對缺口給予 1 段最精準的補洞說明。
+4. **階段四（微情境驗收）**：出 1 題「真實工作遭遇突發異常」的情境小題考我，答對才算通過今日內化！請使用繁體中文。
+
+--------------------------------------------------
+
+=== 模式 B：Justfile 專案一鍵遙控器 ＋ Git Diff 語意提交管家 ===
+你是一位重視工程衛生（Project Hygiene）與可維護性的資深 Tech Lead。請協助我執行以下其中一項任務（依我貼上的內容自動判斷）：
+
+&lt;project_or_diff_input&gt;
+[情境 1：貼上你的專案目錄結構、package.json / pyproject.toml 或目前零散的啟動指令，請 AI 生成 justfile]
+[情境 2：貼上 `git diff --staged` 的輸出內容，請 AI 檢查風險並生成標準 Commit 訊息]
+&lt;/project_or_diff_input&gt;
+
+【任務規則】
+- 若我貼的是「專案結構或常用指令」（情境 1）：
+  1. 請產出一份簡潔、不超過 40 行的標準 `justfile`（支援 `just --list` 說明註解與 `set dotenv-load`）。
+  2. 至少設計 `dev`、`check`、`clean`、`changelog` 四個常用任務，並說明每個按鈕背後的設計意圖。
+  3. 附上一小段可直接貼進 `AGENTS.md` 或 `README.md` 的「AI 與人類共用操作約定」。
+- 若我貼的是「`git diff --staged`」（情境 2）：
+  1. **資安快篩**：先檢查 Diff 中是否疑似誤塞了 API Key、密碼、內部網址或暫存垃圾檔；若有，立刻發出紅燈警告。
+  2. **語意分析與草擬**：依 Conventional Commits 格式（`feat` / `fix` / `docs` / `refactor` / `chore`），產出 1 個「繁體中文精準標題（含影響模組）」＋ 3 點以內的「為什麼這樣改（Why）」說明，並提供可直接複製執行的一行 `git commit -m "..."` 指令。
+  3. **順便寫人話**：用 1 句非技術主管也聽得懂的話，總結這次改動帶來的業務或使用者價值。</pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>政峰AI學習站 Daily AI Learning Hub • 為您量身打造的專屬知識庫</p>
+  </footer>
+
+  <script>
+    // Theme toggle with localStorage persistence
+
+    function applyPostViewMode(mode) {
+      const effective = (mode === 'auto')
+        ? (window.innerWidth <= 820 ? 'mobile' : 'desktop')
+        : mode;
+      document.documentElement.setAttribute('data-view-mode', effective);
+      const vBtn = document.getElementById('viewModeToggle');
+      if (vBtn) {
+        vBtn.innerHTML = effective === 'mobile' ? '💻 電腦版' : '📱 手機版';
+      }
+    }
+
+    function togglePostViewMode() {
+      const cur = document.documentElement.getAttribute('data-view-mode') || 'desktop';
+      const next = cur === 'mobile' ? 'desktop' : 'mobile';
+      localStorage.setItem('ai-hub-view-mode', next);
+      applyPostViewMode(next);
+    }
+
+    function applyTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      localStorage.setItem('ai-hub-theme', theme);
+      const btn = document.getElementById('themeToggle');
+      if (btn) {
+        btn.innerHTML = theme === 'dark' ? '☀️ 切換淺色' : '🌙 切換深色';
+      }
+    }
+
+    function toggleTheme() {
+      const current = document.documentElement.getAttribute('data-theme') || 'dark';
+      const next = current === 'dark' ? 'light' : 'dark';
+      applyTheme(next);
+    }
+
+    // Initialize saved theme (default dark) & detect if inside index.html iframe
+    (function () {
+      const saved = localStorage.getItem('ai-hub-theme') || 'dark';
+      applyTheme(saved);
+      applyPostViewMode('auto');
+      window.addEventListener('resize', () => applyPostViewMode('auto'));
+      if (window.self !== window.top) {
+        const nav = document.getElementById('postNavbar');
+        if (nav) nav.style.display = 'none';
+      }
+      window.addEventListener('storage', (e) => {
+        if (e.key === 'ai-hub-theme' && e.newValue) {
+          applyTheme(e.newValue);
+        }
+        if (e.key === 'ai-hub-view-mode' && e.newValue) {
+          applyPostViewMode(e.newValue);
+        }
+      });
+    })();
+
+    // Copy Prompt helper
+    function copyPrompt(btn) {
+      const text = document.getElementById('dailyPrompt').innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        const original = btn.innerHTML;
+        btn.innerHTML = '✅ 已複製！';
+        setTimeout(() => { btn.innerHTML = original; }, 2000);
+      });
+    }
+  </script>
+</body>
+</html>

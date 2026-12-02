@@ -777,7 +777,7 @@
 
     <div class="topbar-right">
       <button class="action-btn qr-btn-desktop" onclick="toggleQrModal(true)" title="手機掃碼連線">📲 手機外網連線</button>
-      <a id="openNewTabLink" href="posts/2026-12-01.html" target="_blank" class="action-btn" title="在新分頁單獨開啟">↗ 單頁</a>
+      <a id="openNewTabLink" href="posts/2026-12-02.html" target="_blank" class="action-btn" title="在新分頁單獨開啟">↗ 單頁</a>
       <button class="action-btn" id="hubThemeBtn" onclick="toggleHubTheme()">☀️ 淺色</button>
     </div>
   </header>
@@ -847,18 +847,18 @@
 
         <div class="sidebar-footer">
           <span>🕗 每日 20:00 自動更新</span>
-          <span id="postCount">共 30 篇</span>
+          <span id="postCount">共 31 篇</span>
         </div>
       </aside>
 
       <!-- Right / Full Main Content Frame -->
       <section class="viewer">
         <div class="viewer-toolbar">
-          <span class="current-post-label" id="currentPostLabel">正在閱讀：2026-12-01（週二）｜別再一次叫 AI 硬寫三千字！Skeleton-of-Thought 骨架先決擴寫術 ＆ 零伺服器「AI × Google Apps Script」試算表雲端自動化實戰指南</span>
+          <span class="current-post-label" id="currentPostLabel">正在閱讀：2026-12-02（週三）｜別再叫 AI 只是「幫我摘要重點」！費曼雙向反考術（Feynman AI Tutor）＆ 專案一鍵遙控器「Justfile × Git 語意管家」實戰指南</span>
         </div>
 
         <div class="iframe-scroll-wrapper" id="iframeWrapper">
-          <iframe id="contentFrame" src="posts/2026-12-01.html" title="Daily AI Learning Content" scrolling="yes"></iframe>
+          <iframe id="contentFrame" src="posts/2026-12-02.html" title="Daily AI Learning Content" scrolling="yes"></iframe>
         </div>
 
         <!-- Mobile Bottom Navigation Bar (For iPhone 15 / 15 Pro Max Thumb Reach) -->
@@ -892,6 +892,14 @@
 
     // Daily posts manifest — updated automatically by the daily 20:00 automation
     const POSTS = [
+      {
+        date: "2026-12-02（週三）",
+        title: "別再叫 AI 只是「幫我摘要重點」！費曼雙向反考術（Feynman AI Tutor）＆ 專案一鍵遙控器「Justfile × Git 語意管家」實戰指南",
+        summary: "破解看完 AI 條列摘要仍一問三不知的「勝任感錯覺」，以及專案做完兩週就忘記啟動指令、Git 滿頁 update 難回溯的兩大痛點！深入拆解「跨界類比錨定 ➔ 費曼角色反轉 ➔ 零客套盲區診斷 ➔ 微情境驗收」四步認知內化閉環；並手把手教你用 AI 生成極簡 Justfile 專案遙控器，搭配「git diff --staged ➔ Conventional Commits 語意提交 ➔ 一鍵生成人話版週報 Changelog」交付流。",
+        path: "posts/2026-12-02.html",
+        hasYoutube: false,
+        tags: ["費曼學習法", "Analogical Prompting", "跨界類比", "Justfile", "Conventional Commits", "Git工作流", "專案衛生"]
+      },
       {
         date: "2026-12-01（週二）",
         title: "別再一次叫 AI 硬寫三千字！Skeleton-of-Thought 骨架先決擴寫術 ＆ 零伺服器「AI × Google Apps Script」試算表雲端自動化實戰指南",
