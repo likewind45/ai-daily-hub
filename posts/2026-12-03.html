@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>2026-12-03｜政峰AI學習站 Daily AI Learning Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script type="module">
+    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+    window.mermaid = mermaid;
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: document.documentElement.getAttribute('data-theme') === 'light' ? 'default' : 'dark',
+      securityLevel: 'loose',
+      fontFamily: '"Noto Sans TC", "Inter", sans-serif'
+    });
+  </script>
+  <style>
+    :root[data-theme="dark"] {
+      --bg-primary: #0b0f19;
+      --bg-secondary: #111827;
+      --bg-card: #161f33;
+      --bg-card-hover: #1e2942;
+      --bg-code: #090d16;
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --border-color: #1e293b;
+      --accent-primary: #38bdf8;
+      --accent-secondary: #818cf8;
+      --accent-emerald: #34d399;
+      --accent-amber: #fbbf24;
+      --accent-rose: #fb7185;
+      --badge-bg: rgba(56, 189, 248, 0.12);
+      --shadow-card: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+    }
+
+    :root[data-theme="light"] {
+      --bg-primary: #f8fafc;
+      --bg-secondary: #ffffff;
+      --bg-card: #ffffff;
+      --bg-card-hover: #f1f5f9;
+      --bg-code: #0f172a;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --border-color: #e2e8f0;
+      --accent-primary: #0284c7;
+      --accent-secondary: #4f46e5;
+      --accent-emerald: #059669;
+      --accent-amber: #d97706;
+      --accent-rose: #e11d48;
+      --badge-bg: rgba(2, 132, 199, 0.1);
+      --shadow-card: 0 8px 24px -6px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Noto Sans TC', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.75;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    code {
+      font-family: 'JetBrains Mono', monospace;
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--accent-primary);
+      padding: 0.12rem 0.42rem;
+      border-radius: 6px;
+      font-size: 0.88em;
+    }
+
+    /* Top Navigation */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--bg-secondary);
+      border-bottom: 1px solid var(--border-color);
+      padding: 0.85rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      backdrop-filter: blur(12px);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: var(--text-primary);
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      padding: 0.45rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: all 0.2s ease;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent-primary);
+      color: var(--accent-primary);
+      background: var(--badge-bg);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 2.2rem 1.5rem 4rem;
+    }
+
+    /* Hero Banner */
+    .hero {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.12), rgba(129, 140, 248, 0.12));
+      border: 1px solid var(--border-color);
+      border-radius: 18px;
+      padding: 2rem 2.2rem;
+      margin-bottom: 2.2rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .badge {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.28rem 0.75rem;
+      border-radius: 999px;
+      background: var(--badge-bg);
+      color: var(--accent-primary);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+    }
+
+    .badge.level {
+      background: rgba(52, 211, 153, 0.14);
+      color: var(--accent-emerald);
+      border-color: rgba(52, 211, 153, 0.3);
+    }
+
+    .badge.topic {
+      background: rgba(129, 140, 248, 0.14);
+      color: var(--accent-secondary);
+      border-color: rgba(129, 140, 248, 0.3);
+    }
+
+    .hero h1 {
+      font-size: 1.85rem;
+      line-height: 1.35;
+      margin-bottom: 0.75rem;
+      letter-spacing: -0.01em;
+    }
+
+    .hero p {
+      color: var(--text-secondary);
+      font-size: 1.02rem;
+    }
+
+    /* Quick Summary Cards */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .kpi-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 1.2rem 1.35rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .kpi-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.35rem;
+    }
+
+    .kpi-value {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 0.25rem;
+    }
+
+    .kpi-sub {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    /* Section Styling */
+    .section {
+      margin-bottom: 2.8rem;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .section-header h2 {
+      font-size: 1.38rem;
+      font-weight: 700;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 1.65rem 1.85rem;
+      margin-bottom: 1.35rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.65rem;
+      color: var(--accent-primary);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .pain-point {
+      background: rgba(251, 191, 36, 0.1);
+      border-left: 4px solid var(--accent-amber);
+      padding: 0.85rem 1.1rem;
+      border-radius: 0 10px 10px 0;
+      margin: 0.9rem 0 1.2rem;
+      font-size: 0.95rem;
+    }
+
+    .pain-point strong {
+      color: var(--accent-amber);
+    }
+
+    .pro-tip {
+      background: rgba(52, 211, 153, 0.1);
+      border-left: 4px solid var(--accent-emerald);
+      padding: 0.9rem 1.15rem;
+      border-radius: 0 10px 10px 0;
+      margin-top: 1.25rem;
+      font-size: 0.94rem;
+    }
+
+    .pro-tip strong {
+      color: var(--accent-emerald);
+    }
+
+    .step-list {
+      list-style: none;
+      display: grid;
+      gap: 0.85rem;
+      margin-top: 1rem;
+    }
+
+    .step-item {
+      display: flex;
+      gap: 0.9rem;
+      align-items: flex-start;
+      background: var(--bg-secondary);
+      padding: 0.95rem 1.15rem;
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+    }
+
+    .step-num {
+      background: var(--accent-primary);
+      color: #0b0f19;
+      font-weight: 700;
+      font-size: 0.82rem;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 0.15rem;
+    }
+
+    /* Comparison Table */
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 1rem;
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+      background: var(--bg-secondary);
+    }
+
+    th, td {
+      padding: 0.85rem 1rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    th {
+      background: rgba(56, 189, 248, 0.08);
+      color: var(--accent-primary);
+      font-weight: 600;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Diagram Container */
+    .diagram-box {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 1.5rem;
+      margin: 1.1rem 0;
+      overflow-x: auto;
+      text-align: center;
+    }
+
+    .diagram-caption {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-top: 0.65rem;
+      text-align: center;
+    }
+
+    /* Code / Prompt Box */
+    .code-wrapper {
+      position: relative;
+      margin-top: 1rem;
+    }
+
+    pre {
+      background: var(--bg-code);
+      color: #e2e8f0;
+      padding: 1.25rem 1.35rem;
+      border-radius: 12px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.88rem;
+      line-height: 1.65;
+      overflow-x: auto;
+      border: 1px solid var(--border-color);
+      white-space: pre-wrap;
+    }
+
+    .copy-btn {
+      position: absolute;
+      top: 0.75rem;
+      right: 0.75rem;
+      background: rgba(255, 255, 255, 0.1);
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 0.35rem 0.75rem;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .copy-btn:hover {
+      background: var(--accent-primary);
+      color: #0b0f19;
+      border-color: var(--accent-primary);
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+      border-top: 1px solid var(--border-color);
+      margin-top: 3rem;
+    }
+
+    @media (max-width: 640px) {
+      .hero h1 {
+        font-size: 1.45rem;
+      }
+      .card {
+        padding: 1.25rem;
+      }
+    }
+
+    /* Mobile & Device Viewport Override Support (iPhone 15: 393px, iPhone 15 Pro Max: 430px) */
+    html[data-view-mode="mobile"] body {
+      font-size: 15px;
+      line-height: 1.68;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    html[data-view-mode="mobile"] .navbar {
+      padding: 0.65rem 0.95rem;
+      padding-top: max(0.65rem, env(safe-area-inset-top));
+    }
+
+    html[data-view-mode="mobile"] .brand {
+      font-size: 0.96rem;
+      gap: 0.5rem;
+    }
+
+    html[data-view-mode="mobile"] .brand-icon {
+      width: 28px;
+      height: 28px;
+      font-size: 0.8rem;
+    }
+
+    html[data-view-mode="mobile"] .btn-outline {
+      padding: 0.35rem 0.65rem;
+      font-size: 0.78rem;
+    }
+
+    html[data-view-mode="mobile"] .container {
+      padding: 1.1rem 0.95rem 3.5rem;
+    }
+
+    html[data-view-mode="mobile"] .hero {
+      padding: 1.25rem 1.15rem;
+      border-radius: 14px;
+      margin-bottom: 1.35rem;
+    }
+
+    html[data-view-mode="mobile"] .hero h1 {
+      font-size: 1.32rem;
+      line-height: 1.4;
+    }
+
+    html[data-view-mode="mobile"] .hero p {
+      font-size: 0.92rem;
+    }
+
+    html[data-view-mode="mobile"] .kpi-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.65rem;
+      margin-bottom: 1.65rem;
+    }
+
+    html[data-view-mode="mobile"] .kpi-card {
+      padding: 0.85rem 0.9rem;
+      border-radius: 12px;
+    }
+
+    html[data-view-mode="mobile"] .kpi-value {
+      font-size: 0.96rem;
+    }
+
+    html[data-view-mode="mobile"] .kpi-sub {
+      font-size: 0.76rem;
+      line-height: 1.4;
+    }
+
+    html[data-view-mode="mobile"] .section-header h2 {
+      font-size: 1.15rem;
+      line-height: 1.38;
+    }
+
+    html[data-view-mode="mobile"] .card {
+      padding: 1.15rem 1.05rem;
+      border-radius: 14px;
+    }
+
+    html[data-view-mode="mobile"] .card h3 {
+      font-size: 1.05rem;
+    }
+
+    html[data-view-mode="mobile"] .step-item {
+      padding: 0.8rem 0.9rem;
+      gap: 0.7rem;
+      font-size: 0.9rem;
+    }
+
+    html[data-view-mode="mobile"] .diagram-box {
+      padding: 0.85rem 0.5rem;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    html[data-view-mode="mobile"] pre {
+      font-size: 0.8rem;
+      padding: 2.3rem 0.9rem 1rem;
+    }
+
+    @media (max-width: 640px) {
+      .navbar {
+        padding: 0.65rem 0.95rem;
+        padding-top: max(0.65rem, env(safe-area-inset-top));
+      }
+      .container {
+        padding: 1.1rem 0.95rem 3.5rem;
+      }
+      .hero {
+        padding: 1.25rem 1.15rem;
+      }
+      .hero h1 {
+        font-size: 1.32rem;
+      }
+      .kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.65rem;
+      }
+      .card {
+        padding: 1.15rem 1.05rem;
+      }
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation (Automatically hidden when embedded inside index.html iframe) -->
+  <nav class="navbar" id="postNavbar">
+    <a href="../index.html" target="_top" class="brand">
+      <div class="brand-icon">AI</div>
+      <span>政峰AI學習站</span>
+    </a>
+    <div class="nav-actions">
+      <a href="../index.html" target="_top" class="btn-outline" id="backToHubBtn">📚 歷史學習入口</a>
+      <button class="btn-outline" id="themeToggle" onclick="toggleTheme()">☀️ 切換淺色</button>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- Hero Header -->
+    <header class="hero">
+      <div class="hero-meta">
+        <span class="badge">📅 2026-12-03（週四）</span>
+        <span class="badge level">🎯 入門至進階：工具與實戰應用</span>
+        <span class="badge topic">⚖️ MCDA 決策矩陣 × uv 單檔防爆腳本</span>
+      </div>
+      <h1>別再問 AI「幫我選哪一個？」！多準則加權決策矩陣（MCDA ＋ 敏感度測試）＆「PEP 723 單檔免環境腳本 × 防爆執行器」實戰指南</h1>
+      <p>
+        今天聚焦職場與開發最常踩中的兩個「表面聰明、實則失控」的坑：第一招解決問 AI 做選擇時只換來「各有優缺點、看你需求」的模稜兩可廢話，教你用 <strong>MCDA 加權決策矩陣 ＋ 敏感度翻轉測試</strong> 拍板；第二招解決叫 AI 寫 Python 自動化腳本卻「換台電腦缺套件、跑 200 筆中途 429 限流就重頭扣錢」的災難，教你用 <strong><code>uv run</code> 單檔零環境腳本 ＋ 退避重試與斷點帳本</strong> 一次到位！
+      </p>
+    </header>
+
+    <!-- Quick KPI Overview -->
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Prompt 決策心法</div>
+        <div class="kpi-value">MCDA ＋ 敏感度測試</div>
+        <div class="kpi-sub">紅線淘汰、行為錨點量化、找出推翻結論的關鍵權重</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">免環境腳本神器</div>
+        <div class="kpi-value">PEP 723 × uv run</div>
+        <div class="kpi-sub">把套件依賴寫進單一 .py 檔頭，免手動建 venv 秒跑</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">批次執行護城河</div>
+        <div class="kpi-value">退避重試 ＋ 斷點帳本</div>
+        <div class="kpi-sub">遇 429 限流自動減速，當機重開只補跑未完成項目</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">預估閱讀與實作</div>
+        <div class="kpi-value">10 分鐘閱讀 + 5 分鐘練習</div>
+        <div class="kpi-sub">內含 2 張架構流程圖 + 2 組對比表 + 雙模式萬用模板</div>
+      </div>
+    </section>
+
+    <!-- Section 1: Deep Dive 1 -->
+    <section class="section">
+      <div class="section-header">
+        <span>⚖️</span>
+        <h2>今日實戰主題一：別再問 AI「幫我選哪一個？」！多準則加權決策矩陣（MCDA ＋ 敏感度壓力測試）</h2>
+      </div>
+
+      <div class="card">
+        <h3>為什麼問 AI「選方案 A 還是 B」，總換來一片「各有優缺點」的官腔？</h3>
+        <p>
+          無論是要選購 SaaS 工具、挑選報價廠商、決定技術架構，還是評估該買哪台筆電，多數人會把規格貼給 AI 問：「<em>請問哪一個比較好？</em>」。結果 AI 為了維持安全與客觀，往往列出兩邊各 5 個優缺點，最後丟下一句「<strong>最終選擇仍取決於您的預算與團隊需求</strong>」——看完等於沒看。另一種極端則是 AI 偷渡預設偏好，直接幫你指定某一個選項，卻說不出背後的取捨邏輯，讓你拿去跟主管報告時一被追問就站不住腳。
+        </p>
+        <p style="margin-top: 0.75rem;">
+          在工程與管理領域，真正能說服自己與團隊的方法叫做 <strong>MCDA（Multi-Criteria Decision Analysis，多準則加權決策分析）</strong>。只要透過 4 個步驟的 Prompt 結構，強制 AI 把「模糊感覺」拆解成<strong>硬性紅線、具體給分尺規、加權總表</strong>，最後再補一刀<strong>「敏感度翻轉測試（Sensitivity Flip Test）」</strong>，你就能一眼看出哪個方案最穩健、哪個選項只是靠單一分數撐場面！
+        </p>
+
+        <div class="pain-point">
+          <strong>💡 一句話痛點破解：</strong> 不要讓 AI 用「好／不錯／偏貴」這種形容詞做比較；強迫它先訂<strong>一票否決紅線</strong>與 <strong>1 / 3 / 5 分具體行為錨點</strong>，最後反問：「<strong>哪個維度的權重只要變動 10%，第一名就會換人？</strong>」
+        </div>
+
+        <!-- Mermaid Diagram 1 -->
+        <div class="diagram-box">
+          <pre class="mermaid">
+flowchart LR
+    Ask["❓ 面臨 2～4 個難選方案"] --> Bad["❌ 隨口問：哪一個比較好？"]
+    Bad --> Mush["🌫️ 收到官腔答案\n各有優缺點、視需求而定"]
+
+    Ask --> S1["🚫 步驟一：一票否決紅線\n直接淘汰不合預算或資安底線者"]
+    S1 --> S2["📏 步驟二：錨點量化量規\n定義 1 / 3 / 5 分具體事實標準"]
+    S2 --> S3["🧮 步驟三：加權計分矩陣\n乘上權重並標示致命短板"]
+    S3 --> S4{"🔄 步驟四：敏感度翻轉測試\n權重微調 10% 會翻盤嗎？"}
+    S4 -- "結果穩健" --> Win["✅ 可解釋、可向主管簡報的拍板結論"]
+    S4 -- "容易翻盤" --> Deep["🔍 聚焦那 1 個決定性維度補查證據"]
+          </pre>
+          <div class="diagram-caption">圖 1：傳統模糊問法 vs. MCDA 四步加權決策與敏感度翻轉測試流程</div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>決策提問方式</th>
+                <th>給分與推論透明度</th>
+                <th>容易踩中的決策陷阱</th>
+                <th>適用場景與說服力</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>隨口問「幫我選哪個」</strong></td>
+                <td>極低（黑箱直覺或打太極）</td>
+                <td>模型常把「知名度高」當成預設贏家，忽略你的真實限制</td>
+                <td>低｜僅適合當成認識產品名詞的開場白</td>
+              </tr>
+              <tr>
+                <td><strong>傳統「優缺點條列對比表」</strong></td>
+                <td>中（列得出差異但無輕重）</td>
+                <td>「缺點少、優點多」不代表比較好——1 個致命缺點就能毀掉整案</td>
+                <td>中｜適合初步整理規格差異，但難以拍板定案</td>
+              </tr>
+              <tr>
+                <td><strong>MCDA 加權矩陣 ＋ 敏感度測試</strong></td>
+                <td><strong>極高（每分皆有事實錨點）</strong></td>
+                <td>需花 1 分鐘先說清楚自己的紅線與權重分配</td>
+                <td><strong>極高｜適合採購比價、技術選型、職涯與投資重大評估</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 style="margin-top: 1.3rem;">Step-by-step 四步驟用 AI 跑出「零後悔決策矩陣」</h3>
+        <ul class="step-list">
+          <li class="step-item">
+            <div class="step-num">1</div>
+            <div>
+              <strong>第一步：先設「一票否決紅線（Dealbreakers）」，不要替注定淘汰的選手算分：</strong>
+              先列出 2～3 條絕不妥協的底線（例如：「年費超過新台幣 3 萬元直接出局」、「不支援資料匯出 CSV 就淘汰」、「必須能離線使用」）。讓 AI 先當安檢門把不合格者直接畫叉剔除，省下對比無意義細節的精力。
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">2</div>
+            <div>
+              <strong>第二步：建立 4～6 個互斥維度，並強制寫死「1 / 3 / 5 分具體錨點」：</strong>
+              不要讓 AI 自己給出「A 方案表現良好（4 分）」的神秘分數。要求它先定義清楚量規——例如在「導入速度」維度：<code>5 分 = 1 小時內免寫程式可上線</code>、<code>3 分 = 需半天設定與看文件</code>、<code>1 分 = 需工程師串接超過 3 天</code>。有錨點，分數才不會亂飄。
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">3</div>
+            <div>
+              <strong>第三步：輸出加權計分表 ＋ 強制點出「致命短板警告（Floor Check）」：</strong>
+              分配總和為 100% 的權重（例如：導入成本 30%、核心功能 35%、資安風險 20%、學習門檻 15%），算完加權總分後，刻意加一條指令：「<em>若某方案在任何單一維度只拿 1 分，即使總分第一也必須用紅字標出『短板風險』</em>」。
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">4</div>
+            <div>
+              <strong>第四步：執行「敏感度翻轉測試（Sensitivity Flip Test）」驗證結論有多硬：</strong>
+              這是最像專業顧問的一步！叫 AI 主動測試：「<em>假設我把任意一個權重加減 10%～15%，第一名與第二名的排序會不會互換？</em>」如果無論怎麼調都是 A 贏，代表你可以放心拍板；如果發現「只要把維護難度調高 10% 就會翻盤成 B」，那你今天唯一該做的功課就是去實測那 1 項維護難度！
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Section 2: Deep Dive 2 -->
+    <section class="section">
+      <div class="section-header">
+        <span>🛡️</span>
+        <h2>今日實戰主題二：告別「缺套件跑不動」與「中途當機重頭扣錢」！AI 生成 PEP 723 單檔免環境腳本（<code>uv run</code>）＆ 三件套防爆執行器</h2>
+      </div>
+
+      <div class="card">
+        <h3>為什麼 AI 幫你寫好的 Python 自動化腳本，在真實批量任務中總是「一跑就翻車」？</h3>
+        <p>
+          當我們用 ChatGPT、Claude 或 Cursor 寫一支批次自動化腳本（例如：把 300 份 PDF 摘要整理成 Excel、批次翻譯 500 筆商品敘述、定期呼叫外部 API 同步名單），通常在 5 筆測試資料時跑得飛快。但只要一丟進真實環境，馬上爆發兩大經典惡夢：<strong>①「環境地獄」</strong>——隔兩週換台電腦想再執行，畫面跳出 <code>ModuleNotFoundError</code>，還得重新建 <code>venv</code>、猜當初裝了哪幾個套件與版本；<strong>②「裸奔崩潰」</strong>——跑到第 184 筆時因為 API 瞬間塞車回傳 <code>429 Too Many Requests</code> 或網路閃斷，整支程式直接中斷，更慘的是重新啟動後又從第 1 筆重跑，Token 費用與 API 額度雙倍蒸發！
+        </p>
+        <p style="margin-top: 0.75rem;">
+          2026 年最推薦給非專職工程師與 AI 開發者的黃金解法，就是讓 AI 產出的每一支腳本都內建「<strong>單檔可攜 ＋ 抗震續跑</strong>」雙架構：利用 Python 官方標準 <strong>PEP 723 內嵌依賴標頭</strong> 搭配極速工具 <strong><code>uv run</code></strong>，讓這 1 個 <code>.py</code> 檔案自己攜帶所有套件說明書，免建虛擬環境、一條指令自動隔離執行；同時在迴圈內強制加上<strong>「Dry-Run 小批試跑 ＋ 指數退避重試 ＋ JSONL 斷點帳本」</strong>三件套，就算半途斷網拔插頭，重開也能從第 185 筆無縫接軌！
+        </p>
+
+        <div class="pain-point">
+          <strong>💡 一句話痛點破解：</strong> 不要讓 AI 寫「只適合跑 3 筆範例」的脆弱腳本！從 Prompt 階段就要求它加上<strong>「PEP 723 <code># /// script</code> 依賴標頭」</strong>＋<strong>「429 指數退避重試」</strong>＋<strong>「JSONL 逐筆落盤去重帳本」</strong>，一檔走天下、當機不白跑！
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>自動化腳本寫法</th>
+                <th>跨電腦分享與重開成本</th>
+                <th>遇到 API 限流 / 網路閃斷</th>
+                <th>實戰可靠度</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>AI 預設「裸奔型」單檔腳本</strong></td>
+                <td>差（依賴全域環境，換電腦就報錯缺套件）</td>
+                <td>直接崩潰中斷，重跑會把已處理項目再扣款一次</td>
+                <td>低｜只適合教學展示或一次性的 5 筆測試</td>
+              </tr>
+              <tr>
+                <td><strong>傳統 <code>venv + requirements.txt</code></strong></td>
+                <td>中（每次都要手動建資料夾、啟用環境、<code>pip install</code>）</td>
+                <td>若沒額外寫重試與狀態記錄，一樣會半途炸掉</td>
+                <td>中｜適合大型多檔案專案，對個人小工具太笨重</td>
+              </tr>
+              <tr>
+                <td><strong>PEP 723 (<code>uv run</code>) ＋ 防爆三件套</strong></td>
+                <td><strong>極低！（單一 <code>.py</code> 檔，<code>uv run</code> 自動裝好沙盒並執行）</strong></td>
+                <td><strong>自動等待退避重試，重開自動跳過帳本已完成項目</strong></td>
+                <td><strong>極高｜2026 個人自動化、資料清洗與 AI 批次工作流首選</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Mermaid Diagram 2 -->
+        <div class="diagram-box">
+          <pre class="mermaid">
+flowchart TD
+    Start["🚀 執行 uv run batch_task.py --limit 5\n自動讀取檔頭 PEP 723 依賴並建立暫存沙盒"] --> Ledger["📒 讀取已完成帳本 progress.jsonl\n將已處理過的 ID 載入跳過清單"]
+    Ledger --> Loop["🔄 取出下一筆待處理資料"]
+    Loop --> CheckDone{"✅ 是否已存在\n帳本紀錄中？"}
+    CheckDone -- "是，已成功過" --> Skip["⏭️ 直接跳過，零重複計費"]
+    CheckDone -- "否，尚未處理" --> Call["📡 呼叫 API / 執行運算\n搭配節流間隔與超時上限"]
+    Call --> Resp{"⚡ 回應狀態檢查"}
+    Resp -- "429 限流或暫時斷線" --> Backoff["⏳ 指數退避等待 Exponential Backoff\n1s ➔ 2s ➔ 4s ＋ 隨機抖動 Jitter"]
+    Backoff --> Call
+    Resp -- "200 成功回傳" --> Save["💾 立即追加寫入 progress.jsonl\n單筆落盤不等人全部跑完才存檔"]
+    Save --> Next{"📋 還有下一筆？"}
+    Skip --> Next
+    Next -- "有" --> Loop
+    Next -- "全部完成" --> Export["📊 匯出乾淨 CSV / Markdown 總表\n並列出失敗待人工複查清單"]
+          </pre>
+          <div class="diagram-caption">圖 2：PEP 723 單檔免環境啟動 × 指數退避與 JSONL 斷點帳本防爆閉環</div>
+        </div>
+
+        <h3 style="margin-top: 1.3rem;">Step-by-step 四步驟打造「發給誰都能秒跑、斷電都不虧」的 AI 腳本</h3>
+        <ul class="step-list">
+          <li class="step-item">
+            <div class="step-num">1</div>
+            <div>
+              <strong>第一步：在檔頭嵌入 PEP 723 依賴區塊，徹底消滅手動 <code>pip install</code>：</strong>
+              請 AI 在 Python 腳本最上方加上標準註解區塊（<code># /// script</code>、<code>requires-python</code> 與 <code>dependencies = ["httpx", "tenacity"]</code>）。未來不管在 Mac 或 Windows，只要裝好輕量工具 <code>uv</code>，直接下 <code>uv run my_script.py</code>，<code>uv</code> 會在背景快取自動配好專屬環境並執行，完全不污染你電腦的系統環境！
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">2</div>
+            <div>
+              <strong>第二步：預設開啟 <code>--dry-run</code> 與 <code>--limit 5</code> 小批試車開關：</strong>
+              千萬別一寫完腳本就對 1,000 筆資料開火！要求 AI 加上命令列參數：預設或加上 <code>--limit 5</code> 時只跑前 5 筆讓你在終端機檢查格式、欄位與費用消耗；確認產出 100% 符合期待後，才拔掉限制全速推進。
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">3</div>
+            <div>
+              <strong>第三步：替外部呼叫裝上「指數退避 ＋ 隨機抖動（Exponential Backoff + Jitter）」：</strong>
+              當 API 忙碌回傳 429 或 503 錯誤時，笨腳本會立刻死掉或死命狂戳導致被封鎖。正確做法是要求 AI 使用「等待時間倍增 + 隨機微調（例如 1.2s ➔ 2.7s ➔ 5.1s）」，最多重試 4 次，既能撐過瞬間塞車，又不會和別人的重試請求同時撞車。
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">4</div>
+            <div>
+              <strong>第四步：用「Append-Only JSONL 帳本」逐筆存檔，實現真正斷點續傳：</strong>
+              不要把 500 筆結果全塞在記憶體變數裡等最後才寫入 <code>output.xlsx</code>——萬一第 499 筆當機就全軍覆沒！改用每一筆完成就立刻 <code>append</code> 一行 JSON 到 <code>progress.jsonl</code>，程式啟動時先掃描這本帳冊把已成功的 ID 排除，最後再由同一支腳本將 JSONL 彙整轉成漂漂亮亮的 CSV 或報告。
+            </div>
+          </li>
+        </ul>
+
+        <div class="pro-tip">
+          <strong>📌 給新手的 PEP 723 最小範例參考：</strong><br>
+          只要檔案開頭長這樣，你連 <code>requirements.txt</code> 都不需要建：<br>
+          <code># /// script</code><br>
+          <code># requires-python = "&gt;=3.11"</code><br>
+          <code># dependencies = ["httpx", "tenacity"]</code><br>
+          <code># ///</code><br>
+          下次把這個單一檔案傳給同事或放到新電腦，只要一行 <code>uv run your_tool.py</code> 就能直接上工！
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Micro-Action & Prompt -->
+    <section class="section">
+      <div class="section-header">
+        <span>💡</span>
+        <h2>今日 5 分鐘實戰練習（Micro-Action）：雙模式「MCDA 決策顧問 ＆ uv 單檔防爆腳本生成器」模板</h2>
+      </div>
+
+      <div class="card">
+        <h3>二選一立刻試跑：5 分鐘做出零後悔重大決定，或把想法寫成一鍵秒跑的抗震自動化腳本！</h3>
+        <p>
+          點擊右上角複製下方模板，依你今天手邊的需求保留 <strong>模式 A（MCDA 加權決策矩陣 ＋ 敏感度翻轉測試）</strong> 或 <strong>模式 B（PEP 723 <code>uv run</code> 單檔防爆批次腳本生成器）</strong>，貼入 ChatGPT、Claude 或 Gemini 立即實戰：
+        </p>
+
+        <div class="code-wrapper">
+          <button class="copy-btn" onclick="copyPrompt(this)">📋 複製 Prompt</button>
+          <pre id="dailyPrompt">【任務模式選擇】（請依實際需求保留「模式 A」或「模式 B」）
+
+=== 模式 A：MCDA 多準則加權決策矩陣 × 敏感度翻轉測試顧問 ===
+你是一位極度理性、擅長量化決策分析（MCDA）與風險拆解的資深商業顧問。我現在要在幾個選項之間做決定，**嚴禁只給我「各有優缺點、視需求而定」的模稜兩可回答**。
+
+&lt;decision_context&gt;
+- 決策主題：[例如：幫團隊選一款 AI 知識庫系統 / 挑選下季廣告投放代理商 / 選購隨身工作筆電]
+- 候選名單（2～4 個）：[例如：方案 A（Dify 雲端版）、方案 B（Notion AI）、方案 C（自架 Open WebUI）]
+- 一票否決紅線（Dealbreakers）：[例如：月費超過新台幣 3,000 元直接淘汰 / 無法匯出 Markdown 備份者淘汰]
+- 我最在意的排序：[例如：1. 資料自主性與資安 2. 團隊零教學成本 3. 預算可控]
+&lt;/decision_context&gt;
+
+【嚴格四步驟輸出格式（繁體中文）】
+1. **紅線安檢門**：逐一檢查所有候選方案是否觸犯「一票否決紅線」，觸犯者直接標示 `❌ 淘汰` 並說明理由，不進入後續計分。
+2. **行為錨點量規（1 / 3 / 5 分定義）**：根據我的在意點設計 4～5 個互斥評估維度，並為每個維度寫死「5 分、3 分、1 分」的客觀事實標準（禁止用模糊形容詞）。
+3. **MCDA 加權計分矩陣表**：分配總和 100% 的權重，列出各方案得分、加權總分；若任何方案在單一維度僅得 1 分，即使總分最高也必須加註 `⚠️ 致命短板警告`。
+4. **敏感度翻轉測試（Sensitivity Flip Test）**：明確告訴我「目前第一名有多穩？哪個維度的權重只要增減 10%～15%，第一名與第二名就會互換？」，並給我 1 個下一步最值得優先花 15 分鐘驗證的關鍵動作。
+
+--------------------------------------------------
+
+=== 模式 B：PEP 723 (uv run) 單檔免環境腳本 × 防爆執行器生成器 ===
+你是一位重視可攜性（Portability）與系統韌性（Resilience）的資深自動化工程師。請幫我把下面的需求寫成一支**單一 Python 檔案即可隨處執行、且半途斷線絕不重複花錢**的生產級小工具。
+
+&lt;automation_task&gt;
+- 我想自動化的任務：[例如：讀取 input.csv 內的 300 筆客戶回饋，呼叫 Gemini/OpenAI API 分類情緒與摘錄痛點，最後輸出結果報表]
+- 輸入檔案格式與欄位：[例如：input.csv，含 id, customer_name, comment]
+- 預期輸出結果：[例如：output_summary.csv，新增 category, summary 兩欄]
+- 預估資料量與執行環境：[例如：約 300～1,000 筆，在 MacBook 上用終端機執行]
+&lt;/automation_task&gt;
+
+【強制架構規格（缺一不可）】
+1. **PEP 723 單檔零環境標頭**：在檔案最上方必須包含標準 `# /// script` 區塊（明確列出 `requires-python` 與所需套件如 `httpx` / `tenacity` / `rich` 等），讓使用者不需手動建 `venv` 或 `pip install`，直接執行 `uv run task.py` 即可自動隔離啟動。
+2. **安全試車參數**：內建 `--limit`（例如 `--limit 5` 先試跑 5 筆）與 `--dry-run` 模式，並從環境變數讀取 API Key（絕不寫死在程式碼內）。
+3. **抗限流保護**：所有外部網路或 API 呼叫必須實作「請求間隔節流」與「Exponential Backoff 指數退避重試（含隨機抖動 Jitter）」，遇到 429 或暫時性逾時能自動等待重試最多 4 次。
+4. **Append-Only 斷點帳本（Idempotency）**：每完成 1 筆就立刻追加寫入 `progress.jsonl`；程式重啟時先讀取該帳本，自動跳過已完成項目；全部結束後再彙整產出乾淨的最終目標檔案與「失敗待查清單」。
+5. **附上 3 行白話使用說明**：告訴我怎麼設定環境變數、怎麼先跑 5 筆測試、以及確認無誤後如何跑完全部。</pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>政峰AI學習站 Daily AI Learning Hub • 為您量身打造的專屬知識庫</p>
+  </footer>
+
+  <script>
+    // Theme toggle with localStorage persistence
+
+    function applyPostViewMode(mode) {
+      const effective = (mode === 'auto')
+        ? (window.innerWidth <= 820 ? 'mobile' : 'desktop')
+        : mode;
+      document.documentElement.setAttribute('data-view-mode', effective);
+      const vBtn = document.getElementById('viewModeToggle');
+      if (vBtn) {
+        vBtn.innerHTML = effective === 'mobile' ? '💻 電腦版' : '📱 手機版';
+      }
+    }
+
+    function togglePostViewMode() {
+      const cur = document.documentElement.getAttribute('data-view-mode') || 'desktop';
+      const next = cur === 'mobile' ? 'desktop' : 'mobile';
+      localStorage.setItem('ai-hub-view-mode', next);
+      applyPostViewMode(next);
+    }
+
+    function applyTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      localStorage.setItem('ai-hub-theme', theme);
+      const btn = document.getElementById('themeToggle');
+      if (btn) {
+        btn.innerHTML = theme === 'dark' ? '☀️ 切換淺色' : '🌙 切換深色';
+      }
+    }
+
+    function toggleTheme() {
+      const current = document.documentElement.getAttribute('data-theme') || 'dark';
+      const next = current === 'dark' ? 'light' : 'dark';
+      applyTheme(next);
+    }
+
+    // Initialize saved theme (default dark) & detect if inside index.html iframe
+    (function () {
+      const saved = localStorage.getItem('ai-hub-theme') || 'dark';
+      applyTheme(saved);
+      applyPostViewMode('auto');
+      window.addEventListener('resize', () => applyPostViewMode('auto'));
+      if (window.self !== window.top) {
+        const nav = document.getElementById('postNavbar');
+        if (nav) nav.style.display = 'none';
+      }
+      window.addEventListener('storage', (e) => {
+        if (e.key === 'ai-hub-theme' && e.newValue) {
+          applyTheme(e.newValue);
+        }
+        if (e.key === 'ai-hub-view-mode' && e.newValue) {
+          applyPostViewMode(e.newValue);
+        }
+      });
+    })();
+
+    // Copy Prompt helper
+    function copyPrompt(btn) {
+      const text = document.getElementById('dailyPrompt').innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        const original = btn.innerHTML;
+        btn.innerHTML = '✅ 已複製！';
+        setTimeout(() => { btn.innerHTML = original; }, 2000);
+      });
+    }
+  </script>
+</body>
+</html>
