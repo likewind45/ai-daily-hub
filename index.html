@@ -777,7 +777,7 @@
 
     <div class="topbar-right">
       <button class="action-btn qr-btn-desktop" onclick="toggleQrModal(true)" title="手機掃碼連線">📲 手機外網連線</button>
-      <a id="openNewTabLink" href="posts/2026-12-04.html" target="_blank" class="action-btn" title="在新分頁單獨開啟">↗ 單頁</a>
+      <a id="openNewTabLink" href="posts/2026-12-05.html" target="_blank" class="action-btn" title="在新分頁單獨開啟">↗ 單頁</a>
       <button class="action-btn" id="hubThemeBtn" onclick="toggleHubTheme()">☀️ 淺色</button>
     </div>
   </header>
@@ -847,18 +847,18 @@
 
         <div class="sidebar-footer">
           <span>🕗 每日 20:00 自動更新</span>
-          <span id="postCount">共 33 篇</span>
+          <span id="postCount">共 34 篇</span>
         </div>
       </aside>
 
       <!-- Right / Full Main Content Frame -->
       <section class="viewer">
         <div class="viewer-toolbar">
-          <span class="current-post-label" id="currentPostLabel">正在閱讀：2026-12-04（週五）｜別再讓 AI 寫兩千字廢話還算錯！Least-to-Most 階梯拆解 × Chain-of-Draft 極簡草稿術 ＆「GitHub Actions × Headless AI」免費雲端巡檢員實戰指南</span>
+          <span class="current-post-label" id="currentPostLabel">正在閱讀：2026-12-05（週六）｜別再只叫 AI「幫我整理重點」！MECE 親和圖洞察提純術（原子貼標 × 少數派預警）＆「Webhook × Cloudflare Workers」24 小時隨身 AI 秘書實戰指南</span>
         </div>
 
         <div class="iframe-scroll-wrapper" id="iframeWrapper">
-          <iframe id="contentFrame" src="posts/2026-12-04.html" title="Daily AI Learning Content" scrolling="yes"></iframe>
+          <iframe id="contentFrame" src="posts/2026-12-05.html" title="Daily AI Learning Content" scrolling="yes"></iframe>
         </div>
 
         <!-- Mobile Bottom Navigation Bar (For iPhone 15 / 15 Pro Max Thumb Reach) -->
@@ -892,6 +892,14 @@
 
     // Daily posts manifest — updated automatically by the daily 20:00 automation
     const POSTS = [
+      {
+        date: "2026-12-05（週六）",
+        title: "別再只叫 AI「幫我整理重點」！MECE 親和圖洞察提純術（原子貼標 × 少數派預警）＆「Webhook × Cloudflare Workers」24 小時隨身 AI 秘書實戰指南",
+        summary: "破解把幾十則零碎回饋直接丟給 AI「總結重點」卻造成類別重疊、腦補數量感，甚至把致命少數派地雷淹沒的痛點，以及想做手機通訊軟體 AI 秘書卻卡在電腦不能關機、Webhook 超時重試連噴三次與公開網址被偷刷的三大門檻！深入拆解「原子化編號 ➔ MECE 互斥邊界 ＋ 未歸類安全網 ➔ 親和圖計數與 [#ID] 引文錨定 ➔ 少數派高危訊號單列」四步洞察提純術；並白話圖解用免費版 Cloudflare Workers 搭配「簽章驗票 ➔ Ack-First 毫秒級先回 200 ➔ ctx.waitUntil 非同步推論 ➔ 白名單與冪等去重」打造 24 小時隨身 AI 秘書。",
+        path: "posts/2026-12-05.html",
+        hasYoutube: false,
+        tags: ["MECE", "親和圖", "Affinity Diagramming", "少數派預警", "Cloudflare Workers", "Webhook", "LINE Bot", "Telegram Bot"]
+      },
       {
         date: "2026-12-04（週五）",
         title: "別再讓 AI 寫兩千字廢話還算錯！Least-to-Most 階梯拆解 × Chain-of-Draft 極簡草稿術 ＆「GitHub Actions × Headless AI」免費雲端巡檢員實戰指南",
