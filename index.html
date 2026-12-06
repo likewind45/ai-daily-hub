@@ -777,7 +777,7 @@
 
     <div class="topbar-right">
       <button class="action-btn qr-btn-desktop" onclick="toggleQrModal(true)" title="手機掃碼連線">📲 手機外網連線</button>
-      <a id="openNewTabLink" href="posts/2026-12-05.html" target="_blank" class="action-btn" title="在新分頁單獨開啟">↗ 單頁</a>
+      <a id="openNewTabLink" href="posts/2026-12-06.html" target="_blank" class="action-btn" title="在新分頁單獨開啟">↗ 單頁</a>
       <button class="action-btn" id="hubThemeBtn" onclick="toggleHubTheme()">☀️ 淺色</button>
     </div>
   </header>
@@ -847,18 +847,18 @@
 
         <div class="sidebar-footer">
           <span>🕗 每日 20:00 自動更新</span>
-          <span id="postCount">共 34 篇</span>
+          <span id="postCount">共 35 篇</span>
         </div>
       </aside>
 
       <!-- Right / Full Main Content Frame -->
       <section class="viewer">
         <div class="viewer-toolbar">
-          <span class="current-post-label" id="currentPostLabel">正在閱讀：2026-12-05（週六）｜別再只叫 AI「幫我整理重點」！MECE 親和圖洞察提純術（原子貼標 × 少數派預警）＆「Webhook × Cloudflare Workers」24 小時隨身 AI 秘書實戰指南</span>
+          <span class="current-post-label" id="currentPostLabel">正在閱讀：2026-12-06（週日）｜別再直接叫 AI「給我 10 個解決辦法」！Step-Back 退一步抽離原則術（高維破局）＆「FastMCP 30 行手搓專屬 AI 工具伺服器」實戰指南</span>
         </div>
 
         <div class="iframe-scroll-wrapper" id="iframeWrapper">
-          <iframe id="contentFrame" src="posts/2026-12-05.html" title="Daily AI Learning Content" scrolling="yes"></iframe>
+          <iframe id="contentFrame" src="posts/2026-12-06.html" title="Daily AI Learning Content" scrolling="yes"></iframe>
         </div>
 
         <!-- Mobile Bottom Navigation Bar (For iPhone 15 / 15 Pro Max Thumb Reach) -->
@@ -892,6 +892,14 @@
 
     // Daily posts manifest — updated automatically by the daily 20:00 automation
     const POSTS = [
+      {
+        date: "2026-12-06（週日）",
+        title: "別再直接叫 AI「給我 10 個解決辦法」！Step-Back 退一步抽離原則術（高維破局）＆「FastMCP 30 行手搓專屬 AI 工具伺服器」實戰指南",
+        summary: "破解遇到複雜難題就叫 AI「給我 10 個解決辦法」卻只換來空泛萬金油套話的痛點，以及裝了現成 MCP 外掛仍無法串接自己私房 SQLite 資料庫或日常腳本的門檻！深入拆解 Google DeepMind 的「Step-Back 退一步提問法（封鎖直接建議 ➔ 抽離底層公式與 [P1]～[P4] 原則 ➔ 回頭對號入座診斷 ➔ 只挑前兩項高槓桿微實驗）」；並手把手帶你用 Python FastMCP 框架，以「型別標註 ＋ Docstring 工具說明書 ➔ stdio 管線禁 print 潔癖 ➔ 路徑白名單護欄 ➔ MCP Inspector 沙盒驗收 ＋ uv 單行註冊」，30 行打造專屬 AI 工具伺服器。",
+        path: "posts/2026-12-06.html",
+        hasYoutube: false,
+        tags: ["Step-Back Prompting", "高維破局", "第一性原理", "FastMCP", "自建MCP", "Python", "uv", "MCP Inspector"]
+      },
       {
         date: "2026-12-05（週六）",
         title: "別再只叫 AI「幫我整理重點」！MECE 親和圖洞察提純術（原子貼標 × 少數派預警）＆「Webhook × Cloudflare Workers」24 小時隨身 AI 秘書實戰指南",

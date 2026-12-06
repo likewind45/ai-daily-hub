@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>2026-12-06｜政峰AI學習站 Daily AI Learning Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script type="module">
+    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+    window.mermaid = mermaid;
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: document.documentElement.getAttribute('data-theme') === 'light' ? 'default' : 'dark',
+      securityLevel: 'loose',
+      fontFamily: '"Noto Sans TC", "Inter", sans-serif'
+    });
+  </script>
+  <style>
+    :root[data-theme="dark"] {
+      --bg-primary: #0b0f19;
+      --bg-secondary: #111827;
+      --bg-card: #161f33;
+      --bg-card-hover: #1e2942;
+      --bg-code: #090d16;
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --border-color: #1e293b;
+      --accent-primary: #38bdf8;
+      --accent-secondary: #818cf8;
+      --accent-emerald: #34d399;
+      --accent-amber: #fbbf24;
+      --accent-rose: #fb7185;
+      --badge-bg: rgba(56, 189, 248, 0.12);
+      --shadow-card: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+    }
+
+    :root[data-theme="light"] {
+      --bg-primary: #f8fafc;
+      --bg-secondary: #ffffff;
+      --bg-card: #ffffff;
+      --bg-card-hover: #f1f5f9;
+      --bg-code: #0f172a;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --border-color: #e2e8f0;
+      --accent-primary: #0284c7;
+      --accent-secondary: #4f46e5;
+      --accent-emerald: #059669;
+      --accent-amber: #d97706;
+      --accent-rose: #e11d48;
+      --badge-bg: rgba(2, 132, 199, 0.1);
+      --shadow-card: 0 8px 24px -6px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Noto Sans TC', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.75;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    code {
+      font-family: 'JetBrains Mono', monospace;
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--accent-primary);
+      padding: 0.12rem 0.42rem;
+      border-radius: 6px;
+      font-size: 0.88em;
+    }
+
+    /* Top Navigation */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--bg-secondary);
+      border-bottom: 1px solid var(--border-color);
+      padding: 0.85rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      backdrop-filter: blur(12px);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: var(--text-primary);
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      padding: 0.45rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: all 0.2s ease;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent-primary);
+      color: var(--accent-primary);
+      background: var(--badge-bg);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 2.2rem 1.5rem 4rem;
+    }
+
+    /* Hero Banner */
+    .hero {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.12), rgba(129, 140, 248, 0.12));
+      border: 1px solid var(--border-color);
+      border-radius: 18px;
+      padding: 2rem 2.2rem;
+      margin-bottom: 2.2rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .badge {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.28rem 0.75rem;
+      border-radius: 999px;
+      background: var(--badge-bg);
+      color: var(--accent-primary);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+    }
+
+    .badge.level {
+      background: rgba(52, 211, 153, 0.14);
+      color: var(--accent-emerald);
+      border-color: rgba(52, 211, 153, 0.3);
+    }
+
+    .badge.topic {
+      background: rgba(129, 140, 248, 0.14);
+      color: var(--accent-secondary);
+      border-color: rgba(129, 140, 248, 0.3);
+    }
+
+    .hero h1 {
+      font-size: 1.85rem;
+      line-height: 1.35;
+      margin-bottom: 0.75rem;
+      letter-spacing: -0.01em;
+    }
+
+    .hero p {
+      color: var(--text-secondary);
+      font-size: 1.02rem;
+    }
+
+    /* Quick Summary Cards */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .kpi-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 1.2rem 1.35rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .kpi-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.35rem;
+    }
+
+    .kpi-value {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 0.25rem;
+    }
+
+    .kpi-sub {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    /* Section Styling */
+    .section {
+      margin-bottom: 2.8rem;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .section-header h2 {
+      font-size: 1.38rem;
+      font-weight: 700;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 1.65rem 1.85rem;
+      margin-bottom: 1.35rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.65rem;
+      color: var(--accent-primary);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .pain-point {
+      background: rgba(251, 191, 36, 0.1);
+      border-left: 4px solid var(--accent-amber);
+      padding: 0.85rem 1.1rem;
+      border-radius: 0 10px 10px 0;
+      margin: 0.9rem 0 1.2rem;
+      font-size: 0.95rem;
+    }
+
+    .pain-point strong {
+      color: var(--accent-amber);
+    }
+
+    .pro-tip {
+      background: rgba(52, 211, 153, 0.1);
+      border-left: 4px solid var(--accent-emerald);
+      padding: 0.9rem 1.15rem;
+      border-radius: 0 10px 10px 0;
+      margin-top: 1.25rem;
+      font-size: 0.94rem;
+    }
+
+    .pro-tip strong {
+      color: var(--accent-emerald);
+    }
+
+    .step-list {
+      list-style: none;
+      display: grid;
+      gap: 0.85rem;
+      margin-top: 1rem;
+    }
+
+    .step-item {
+      display: flex;
+      gap: 0.9rem;
+      align-items: flex-start;
+      background: var(--bg-secondary);
+      padding: 0.95rem 1.15rem;
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+    }
+
+    .step-num {
+      background: var(--accent-primary);
+      color: #0b0f19;
+      font-weight: 700;
+      font-size: 0.82rem;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 0.15rem;
+    }
+
+    /* Comparison Table */
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 1rem;
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+      background: var(--bg-secondary);
+    }
+
+    th, td {
+      padding: 0.85rem 1rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    th {
+      background: rgba(56, 189, 248, 0.08);
+      color: var(--accent-primary);
+      font-weight: 600;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Diagram Container */
+    .diagram-box {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 1.5rem;
+      margin: 1.1rem 0;
+      overflow-x: auto;
+      text-align: center;
+    }
+
+    .diagram-caption {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-top: 0.65rem;
+      text-align: center;
+    }
+
+    /* Code / Prompt Box */
+    .code-wrapper {
+      position: relative;
+      margin-top: 1rem;
+    }
+
+    pre {
+      background: var(--bg-code);
+      color: #e2e8f0;
+      padding: 1.25rem 1.35rem;
+      border-radius: 12px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.88rem;
+      line-height: 1.65;
+      overflow-x: auto;
+      border: 1px solid var(--border-color);
+      white-space: pre-wrap;
+    }
+
+    .copy-btn {
+      position: absolute;
+      top: 0.75rem;
+      right: 0.75rem;
+      background: rgba(255, 255, 255, 0.1);
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 0.35rem 0.75rem;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .copy-btn:hover {
+      background: var(--accent-primary);
+      color: #0b0f19;
+      border-color: var(--accent-primary);
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+      border-top: 1px solid var(--border-color);
+      margin-top: 3rem;
+    }
+
+    @media (max-width: 640px) {
+      .hero h1 {
+        font-size: 1.45rem;
+      }
+      .card {
+        padding: 1.25rem;
+      }
+    }
+
+    /* Mobile & Device Viewport Override Support (iPhone 15: 393px, iPhone 15 Pro Max: 430px) */
+    html[data-view-mode="mobile"] body {
+      font-size: 15px;
+      line-height: 1.68;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    html[data-view-mode="mobile"] .navbar {
+      padding: 0.65rem 0.95rem;
+      padding-top: max(0.65rem, env(safe-area-inset-top));
+    }
+
+    html[data-view-mode="mobile"] .brand {
+      font-size: 0.96rem;
+      gap: 0.5rem;
+    }
+
+    html[data-view-mode="mobile"] .brand-icon {
+      width: 28px;
+      height: 28px;
+      font-size: 0.8rem;
+    }
+
+    html[data-view-mode="mobile"] .btn-outline {
+      padding: 0.35rem 0.65rem;
+      font-size: 0.78rem;
+    }
+
+    html[data-view-mode="mobile"] .container {
+      padding: 1.1rem 0.95rem 3.5rem;
+    }
+
+    html[data-view-mode="mobile"] .hero {
+      padding: 1.25rem 1.15rem;
+      border-radius: 14px;
+      margin-bottom: 1.35rem;
+    }
+
+    html[data-view-mode="mobile"] .hero h1 {
+      font-size: 1.32rem;
+      line-height: 1.4;
+    }
+
+    html[data-view-mode="mobile"] .hero p {
+      font-size: 0.92rem;
+    }
+
+    html[data-view-mode="mobile"] .kpi-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.65rem;
+      margin-bottom: 1.65rem;
+    }
+
+    html[data-view-mode="mobile"] .kpi-card {
+      padding: 0.85rem 0.9rem;
+      border-radius: 12px;
+    }
+
+    html[data-view-mode="mobile"] .kpi-value {
+      font-size: 0.96rem;
+    }
+
+    html[data-view-mode="mobile"] .kpi-sub {
+      font-size: 0.76rem;
+      line-height: 1.4;
+    }
+
+    html[data-view-mode="mobile"] .section-header h2 {
+      font-size: 1.15rem;
+      line-height: 1.38;
+    }
+
+    html[data-view-mode="mobile"] .card {
+      padding: 1.15rem 1.05rem;
+      border-radius: 14px;
+    }
+
+    html[data-view-mode="mobile"] .card h3 {
+      font-size: 1.05rem;
+    }
+
+    html[data-view-mode="mobile"] .step-item {
+      padding: 0.8rem 0.9rem;
+      gap: 0.7rem;
+      font-size: 0.9rem;
+    }
+
+    html[data-view-mode="mobile"] .diagram-box {
+      padding: 0.85rem 0.5rem;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    html[data-view-mode="mobile"] pre {
+      font-size: 0.8rem;
+      padding: 2.3rem 0.9rem 1rem;
+    }
+
+    @media (max-width: 640px) {
+      .navbar {
+        padding: 0.65rem 0.95rem;
+        padding-top: max(0.65rem, env(safe-area-inset-top));
+      }
+      .container {
+        padding: 1.1rem 0.95rem 3.5rem;
+      }
+      .hero {
+        padding: 1.25rem 1.15rem;
+      }
+      .hero h1 {
+        font-size: 1.32rem;
+      }
+      .kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.65rem;
+      }
+      .card {
+        padding: 1.15rem 1.05rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation (Automatically hidden when embedded inside index.html iframe) -->
+  <nav class="navbar" id="postNavbar">
+    <a href="../index.html" target="_top" class="brand">
+      <div class="brand-icon">AI</div>
+      <span>政峰AI學習站</span>
+    </a>
+    <div class="nav-actions">
+      <a href="../index.html" target="_top" class="btn-outline" id="backToHubBtn">📚 歷史學習入口</a>
+      <button class="btn-outline" id="themeToggle" onclick="toggleTheme()">☀️ 切換淺色</button>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- Hero Header -->
+    <header class="hero">
+      <div class="hero-meta">
+        <span class="badge">📅 2026-12-06（週日）</span>
+        <span class="badge level">🎯 入門至進階：高維破局思維 × 工具開發實戰</span>
+        <span class="badge topic">🧩 Step-Back Prompting × FastMCP 自建工具</span>
+      </div>
+      <h1>別再直接叫 AI「給我 10 個解決辦法」！Step-Back 退一步抽離原則術（高維破局）＆「FastMCP 30 行手搓專屬 AI 工具伺服器」實戰指南</h1>
+      <p>
+        遇到工作瓶頸時直接問 AI「怎麼辦」，換來的往往是「加強溝通、優化流程、多做測試」這類沒抓到病根的萬金油廢話；而在工具自動化端，許多人學會裝別人的 MCP 外掛，卻不曉得自己也能在 10 分鐘內寫出一個專屬本地資料夾或資料庫的 MCP Server！今天帶你打通「高維退步提純思維」與「30 行打造專屬 AI 工具接頭」兩大實戰技能。
+      </p>
+    </header>
+
+    <!-- Quick KPI Overview -->
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Prompt 核心心法</div>
+        <div class="kpi-value">Step-Back Prompting</div>
+        <div class="kpi-sub">先退一步抽離底層公式與原則，再回頭精準診斷具體難題</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">防空話驗收鐵律</div>
+        <div class="kpi-value">原則錨定對號入座</div>
+        <div class="kpi-sub">每條行動建議都必須指明對應哪一條系統瓶頸變數</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Agent 工具造輪術</div>
+        <div class="kpi-value">Python FastMCP</div>
+        <div class="kpi-sub">免寫 JSON-RPC 協議，靠型別標註與 Docstring 自動封裝工具</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">預估閱讀與實作</div>
+        <div class="kpi-value">11 分鐘閱讀 + 5 分鐘練習</div>
+        <div class="kpi-sub">內含 2 張架構流程圖 + 2 組對比表 + 雙模式萬用模板</div>
+      </div>
+    </section>
+
+    <!-- Section 1: Deep Dive 1 -->
+    <section class="section">
+      <div class="section-header">
+        <span>🔭</span>
+        <h2>今日實戰主題一：別再直接叫 AI「給我 10 個解決辦法」！Step-Back 退一步抽離原則術（高維破局）</h2>
+      </div>
+
+      <div class="card">
+        <h3>為什麼你把棘手問題描述得越詳細，AI 給的建議有時反而越「抓不到重點」？</h3>
+        <p>
+          當我們卡在一個複雜的實務問題——例如：「<em>我們這季免費試用轉換率從 12% 掉到 4%，改過兩次按鈕顏色和定價頁文案都沒救，請給我 10 個優化建議</em>」——直接向 AI 討解法時，常會發生一種現象：AI 順著你提示詞裡的表面字眼（按鈕、文案、轉換率），吐出「① 做 A/B 測試、② 加強社群見證、③ 推出限時折扣、④ 寄送挽回信…」這類<strong>正確但毫無殺傷力的萬金油清單</strong>。
+        </p>
+        <p style="margin-top: 0.75rem;">
+          Google DeepMind 團隊提出過一項經典且極度實用的提示策略，叫做 <strong>Step-Back Prompting（退一步提問法）</strong>。它的核心洞察很反直覺：<strong>當問題細節太雜亂時，直接叫模型「一步步思考（CoT）」很容易在表象細節裡打轉；反而是先強迫 AI「後退一步」，暫時不管眼前的具體案子，先問一個更抽象、更高維度的問題：「決定這類系統成敗的底層物理規律／第一性原理公式是什麼？」</strong>。等 AI 先把純淨的「底層原則與關鍵變數樹」建立出來，再帶著這把尺回頭量你的現況，答案的精準度與洞察深度會立刻拉開兩個檔次！
+        </p>
+
+        <div class="pain-point">
+          <strong>💡 一句話痛點破解：</strong> 不要一開口就叫 AI「針對這件事給我 10 個點子」！改用<strong>「① 先封鎖具體建議 ➔ ② Step-Back 退一步提煉 3～4 條底層公式與限制瓶頸 ➔ ③ 原則對號入座診斷現況盲區 ➔ ④ 只產出高槓桿前 2 步行動」</strong>，徹底終結萬金油套話！
+        </div>
+
+        <!-- Mermaid Diagram 1 -->
+        <div class="diagram-box">
+          <pre class="mermaid">
+flowchart LR
+    Q["🧩 具體難題\n細節多且雜訊高"] --> Direct["❌ 直接問：給我 10 個解法"]
+    Direct --> Fluff["💨 順著表象關鍵字猜測\n產出萬金油空泛建議"]
+
+    Q --> SB["🔭 Step 1：退一步抽象化 (Step-Back)\n暫不解決本題，先問底層第一性原理與核心公式"]
+    SB --> Prin["📐 Step 2：鎖定原則量尺\n提煉 3 到 4 條關鍵變數與系統瓶頸"]
+    Prin --> Diag["🩺 Step 3：回頭對號入座診斷\n逐條比對現況到底卡在公式哪一段"]
+    Diag --> Action["🎯 Step 4：高槓桿行動方案\n只挑成本最低且撬動最大瓶頸的 2 件事"]
+          </pre>
+          <div class="diagram-caption">圖 1：傳統直接討解法 vs. Step-Back 退一步抽離原則「兩段式高維破局」運作流程</div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>提問推理策略</th>
+                <th>AI 注意力落點</th>
+                <th>面對複雜跨領域問題的表現</th>
+                <th>最常出現的翻車風險</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>直接問解法（Direct Prompting）</strong></td>
+                <td>停留在你輸入的表層字眼</td>
+                <td>只能給出「看起來都對、做起來都累」的平均數清單</td>
+                <td>極高｜症狀治標不治本，錯過真正的系統性瓶頸</td>
+              </tr>
+              <tr>
+                <td><strong>標準思維鏈（Chain-of-Thought）</strong></td>
+                <td>沿著原本問題線性往下推演</td>
+                <td>適合步驟明確的計算或程式除錯，但容易在既有框架打轉</td>
+                <td>中｜若一開始假設方向就偏了，只會沿著錯的方向推理</td>
+              </tr>
+              <tr>
+                <td><strong>Step-Back 退一步原則法</strong></td>
+                <td><strong>先升維抽離底層原則，再降維比對現況</strong></td>
+                <td><strong>極強｜能自動帶出「沒被你寫進題目裡的關鍵盲區變數」</strong></td>
+                <td><strong>極低｜搭配原則編號錨定，AI 無法憑空塞入無關廢話</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 style="margin-top: 1.3rem;">Step-by-step 四步驟跑出「顧問級 Step-Back 高維診斷」</h3>
+        <ul class="step-list">
+          <li class="step-item">
+            <div class="step-num">1</div>
+            <div>
+              <strong>第一步：描述具體困境，但明確下令「先不要給我任何建議」：</strong>
+              先把你卡住的現象寫清楚（例如：團隊每週都做 AI 自動化分享，但 1 個月後大家還是用回 Excel 手動貼上），接著在 Prompt 裡明確加上煞車指令：<em>「在還沒完成底層規律拆解前，嚴禁列出具體行動清單。」</em>
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">2</div>
+            <div>
+              <strong>第二步：發動 Step-Back 高維提問，抽離「無關本案的普遍公式」：</strong>
+              請 AI 退後兩步，改問一個本質問題。例如轉換率問題退一步變成：<code>「在 SaaS 產品中，決定用戶從免費試用到付費轉換的底層心理與摩擦公式是什麼？」</code>；組織導入失敗退一步變成：<code>「決定新工具能否取代舊習慣的行為經濟學三大門檻是什麼？」</code> 這樣模型會直接調用最紮實的領域知識庫，而非在你的按鈕顏色上打轉。
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">3</div>
+            <div>
+              <strong>第三步：強制用「原則編號 [P1]～[P4]」回頭掃描現況漏洞：</strong>
+              當 AI 提煉出 3～4 條硬核原則後（例如 <code>[P1] 首次價值感受時間 TTV 過長</code>、<code>[P2] 試用期未觸發核心資料沉澱</code>），要求它拿著這幾條原則，逐一比對你一開始描述的現況，並誠實標註：「哪幾條被違反了？哪幾條根本沒測到（資訊缺口）？」
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">4</div>
+            <div>
+              <strong>第四步：收斂成「原則錨定 × 槓桿排序」的極簡行動卡：</strong>
+              最後才准 AI 給解法，而且規定<strong>每條建議開頭必須標註對應原則（例如 <code>[解 P1]</code>）</strong>，只保留「本週 2 小時內可驗證」的前兩項高槓桿動作。這一步會讓原本 10 條平庸建議，瞬間濃縮成直擊要害的 2 發精準子彈！
+            </div>
+          </li>
+        </ul>
+
+        <div class="pro-tip">
+          <strong>📌 實戰萬用句型庫（三種場景秒套 Step-Back）：</strong><br>
+          • <strong>寫作與簡報卡關：</strong>「先別改我的文字，退一步分析『讓高階主管在 30 秒內點頭批准的說服力結構』有哪 3 個必備要件？」<br>
+          • <strong>程式架構與效能瓶頸：</strong>「先別急著改這段程式碼，退一步列出『造成高併發讀寫阻塞的 4 個經典系統資源瓶頸模型』，再逐一對照我的設計。」<br>
+          • <strong>職場溝通與談判：</strong>「先別幫我寫回覆話術，退一步拆解『在這場合作中，對方背後真正想規避的 3 種隱性風險』是什麼？」
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Deep Dive 2 -->
+    <section class="section">
+      <div class="section-header">
+        <span>🔌</span>
+        <h2>今日實戰主題二：從用別人的外掛進化到自己造！用 30 行 Python「FastMCP」手搓專屬 AI 工具伺服器</h2>
+      </div>
+
+      <div class="card">
+        <h3>為什麼裝了別人寫的 MCP 還是不夠用？你真正需要的是「懂你私房資料與工作習慣」的專屬工具！</h3>
+        <p>
+          之前我們認識了 <strong>MCP（Model Context Protocol，模型上下文協定）</strong> 就像 AI 的「萬用 USB 轉接頭」，讓 Claude Desktop、Cursor 或各種 AI 代理程式能直接讀取本機檔案或操作瀏覽器。但實際用了一陣子後，很多人會撞上同一個牆：市面上的通用 MCP（像 Filesystem 或 GitHub）只會做通用操作；當你想讓 AI <strong>「直接查我電腦裡那份 SQLite 記帳資料庫的本月餐費」</strong>、<strong>「一鍵呼叫我寫好的資料清洗腳本」</strong>、或是<strong>「用公司內部規定的特定格式查詢專案進度表」</strong>時，你還是得打開終端機跑完再複製貼上！
+        </p>
+        <p style="margin-top: 0.75rem;">
+          許多非專職後端工程師的朋友一聽到「寫一個 Server」就退縮，以為要從頭研究 JSON-RPC 2.0 封包格式或管理 WebSocket 長連線。其實在 2026 年，官方 Python SDK 內建的 <strong><code>FastMCP</code>（以及 <code>uv</code> 免環境執行）</strong> 已經把門檻降到跟寫普通 Python 函式一樣簡單：<strong>你只要寫一個加上型別提示（Type Hints）與清楚 Docstring 註解的 Python 函式，前面貼一行 <code>@mcp.tool()</code>，FastMCP 就會自動把它編譯成 AI 模型看得懂的工具規格書！</strong>
+        </p>
+
+        <div class="pain-point">
+          <strong>💡 一句話痛點破解：</strong> 寫專屬 MCP Server 根本不用手刻通訊協議！掌握<strong>「① 型別標註 ＋ Docstring 就是給 AI 看的使用說明書 ➔ ② 區分 <code>@mcp.resource</code> 唯讀與 <code>@mcp.tool</code> 動作 ➔ ③ 嚴禁在 <code>stdio</code> 通道使用 <code>print()</code> ➔ ④ 用 MCP Inspector 視覺化驗證再掛進客戶端」</strong>，30 行程式碼就能讓 AI 長出你的專屬超能力！
+        </div>
+
+        <!-- Mermaid Diagram 2 -->
+        <div class="diagram-box">
+          <pre class="mermaid">
+flowchart TD
+    Client["🧠 AI 客戶端\nClaude Desktop / Cursor / IDE"] <-- "stdio 標準輸入輸出\n純淨 JSON-RPC 2.0 通道" --> Router["⚡ FastMCP 路由器\n自動掃描型別與 Docstring 生成 Schema"]
+    Router --> Read["📖 @mcp.resource\n唯讀參考資料 / 資料庫結構說明"]
+    Router --> Tool["🛠️ @mcp.tool\n具體執行函式與安全邊界檢查"]
+    Tool --> Guard{"🛡️ 安全護欄檢查\n路徑白名單 ＋ 唯讀 / Dry-Run？"}
+    Guard -- "未授權路徑或危險動作" --> Deny["🚫 回傳明確錯誤訊息給 AI 修正"]
+    Guard -- "驗證通過" --> Local["💾 執行本機資源\nSQLite 查詢 / 本地筆記檢索 / 自訂腳本"]
+    Local --> Log["📝 除錯 Log 強制寫入 stderr\n絕不污染 stdout JSON 管線"]
+          </pre>
+          <div class="diagram-caption">圖 2：本機 Python FastMCP 專屬工具伺服器的「stdio 通道、安全護欄與自動化封裝」架構圖</div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>讓 AI 使用個人資料/腳本的方式</th>
+                <th>每次使用體驗</th>
+                <th>資料隱私與安全控制</th>
+                <th>實作與維護門檻</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>手動跑腳本再複製貼上</strong></td>
+                <td>差（視窗來回切換，常漏貼欄位）</td>
+                <td>高（人工決定要貼什麼出去）</td>
+                <td>無（但每天浪費大量零碎時間）</td>
+              </tr>
+              <tr>
+                <td><strong>叫 AI 用終端機 Bash 硬執行</strong></td>
+                <td>中（AI 常忘記腳本路徑或下錯參數）</td>
+                <td>低（開通 Shell 權限風險較大）</td>
+                <td>低（但容易因參數拼錯重跑好幾次）</td>
+              </tr>
+              <tr>
+                <td><strong>寫雲端 API Webhook 接外部服務</strong></td>
+                <td>優（隨時可用）</td>
+                <td>中（需把本機私密資料推上雲端）</td>
+                <td>高（要管憑證、網域與伺服器部署）</td>
+              </tr>
+              <tr>
+                <td><strong>自建本機 FastMCP Server（30 行）</strong></td>
+                <td><strong>極優（AI 主動讀說明書精準填參數呼叫）</strong></td>
+                <td><strong>極高（資料不離本機，且只開放指定函式與白名單）</strong></td>
+                <td><strong>低（單一 Python 檔 ＋ <code>uv</code> 自動啟動，免顧背景進程）</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 style="margin-top: 1.3rem;">Step-by-step 四步驟用 AI 幫你寫出並驗收「人生第一個專屬 MCP Server」</h3>
+        <ul class="step-list">
+          <li class="step-item">
+            <div class="step-num">1</div>
+            <div>
+              <strong>第一步：把「Docstring 註解」當成寫給 AI 同事看的 API 說明書：</strong>
+              AI 決定何時呼叫你的工具，完全仰賴函式名稱、參數型別（例如 <code>month: str</code>、<code>limit: int = 20</code>）以及 <code>"""..."""</code> 說明文字。千萬別只寫 <code>def query(x):</code>！要寫成：<em>「查詢指定月份（格式 YYYY-MM）的個人花費統計。注意：僅用於讀取記帳摘要，不可用來猜測未發生的預算。」</em> 寫得越白話精準，AI 呼叫就越零失誤。
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">2</div>
+            <div>
+              <strong>第二步：遵守「<code>stdio</code> 管線潔癖」與「唯讀/寫入雙重護欄」：</strong>
+              本機 MCP 預設透過標準輸入輸出（<code>stdio</code>）跟 Claude / Cursor 講話。<strong>新手第一大地雷就是在工具裡用 <code>print("debug...")</code></strong>——這會直接把 JSON 格式打壞導致斷線！所有除錯訊息必須改寫到 <code>sys.stderr</code>（例如 <code>logging</code>）。同時建議剛起步先寫「唯讀查詢型」工具（如查筆記、算統計、讀設定），若涉及刪除或改檔，務必加上 <code>dry_run: bool = True</code> 參數與指定資料夾白名單檢查。
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">3</div>
+            <div>
+              <strong>第三步：先用官方 <code>MCP Inspector</code> 網頁沙盒測試，別直接進對話盲猜：</strong>
+              程式碼寫好後，在終端機跑一行測試指令（如 <code>npx @modelcontextprotocol/inspector uv run my_server.py</code>），瀏覽器會立刻打開一個視覺化測試面板！你可以直接在上面看到 AI 視角讀到的工具清單與參數表單，按一顆按鈕實測回傳值與錯誤處理，確認綠燈再正式掛上線。
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">4</div>
+            <div>
+              <strong>第四步：用 <code>uv</code> 單行配置註冊進客戶端，做到「隨叫隨醒、用完即關」：</strong>
+              你不需要像開網站一樣 24 小時開著終端機！只要在 Claude Desktop、Cursor 或 IDE 的 <code>mcpServers</code> 設定檔填入 <code>"command": "uv", "args": ["run", "--with", "mcp", "/完整路徑/my_server.py"]</code>，下次你一開啟對話，AI 客戶端就會在背景自動喚醒這支 30 行的迷你伺服器；關掉軟體時也會自動乾淨回收。
+            </div>
+          </li>
+        </ul>
+
+        <div class="pro-tip">
+          <strong>📌 2026 實戰靈感：最值得自己手搓的 3 個 30 行個人 MCP 工具：</strong><br>
+          1. <strong>私人名詞對照與縮寫詞典 MCP：</strong> 讓 AI 寫週報前先查你的公司部門代號、客戶簡稱與專案代碼，徹底告別亂譯。<br>
+          2. <strong>本機 Markdown / SQLite 筆記檢索 MCP：</strong> 搭配極輕量的關鍵字／BM25 搜尋，讓 AI 0.1 秒精準翻出你半年前記過的踩雷筆記，不靠肥大向量庫。<br>
+          3. <strong>安全沙盒轉檔／算表 MCP：</strong> 把你最常用的「CSV 欄位清洗 + 金額加總」封裝成一個 <code>@mcp.tool()</code>，讓 AI 呼叫確定性 Python 函式算數，100% 零算數幻覺！
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Micro-Action & Prompt -->
+    <section class="section">
+      <div class="section-header">
+        <span>💡</span>
+        <h2>今日 5 分鐘實戰練習（Micro-Action）：雙模式「Step-Back 退一步破局架構師 ＆ FastMCP 30 行工具生成器」模板</h2>
+      </div>
+
+      <div class="card">
+        <h3>二選一立刻試跑：5 分鐘把棘手卡關轉成高維公式診斷，或直接生成你的第一個專屬 MCP Server！</h3>
+        <p>
+          點擊右上角複製下方模板，依你今天的需求保留 <strong>模式 A（Step-Back 高維原則破局分析師）</strong> 或 <strong>模式 B（FastMCP 個人專屬工具伺服器單檔生成器）</strong>，貼入 ChatGPT、Claude 或 Cursor 立即體驗：
+        </p>
+
+        <div class="code-wrapper">
+          <button class="copy-btn" onclick="copyPrompt(this)">📋 複製 Prompt</button>
+          <pre id="dailyPrompt">【任務模式選擇】（請依實際需求保留「模式 A」或「模式 B」）
+
+=== 模式 A：Step-Back 退一步抽離原則 × 高槓桿破局架構師 ===
+你是一位精通第一性原理與系統動力學的資深策略顧問。面對我待會提出的具體問題，**嚴禁立刻直接給我「10 個建議清單」或萬金油套話**，請嚴格遵守下方三段式 Step-Back 推理順序輸出。
+
+&lt;problem_context&gt;
+- 我目前遇到的具體困境：[例如：團隊導入 AI 寫週報一個月後，大家還是默默改回手動寫，使用率跌破 20%]
+- 我已經試過但無效的做法：[例如：辦過兩場教學講座、發過 Prompt 範本連結]
+- 我的限制條件：[例如：無額外軟體採購預算，同仁每天只有 5 分鐘學習時間]
+&lt;/problem_context&gt;
+
+【嚴格三階段輸出規範（繁體中文）】
+1. **階段一｜Step-Back 退一步抽離（禁止談論本案細節）**：
+   - 先把我的困境抽象成一個更高維度的本質問題，並提出「決定此類系統成敗的 3～4 條底層原則或核心公式」，為每條原則編號為 `[P1]`、`[P2]`、`[P3]`（附白話解釋與失效邊界）。
+2. **階段二｜原則錨定 X 光診斷**：
+   - 拿著剛才立好的 `[P1]`～`[P3]`，逐條回頭檢視我提供的 `&lt;problem_context&gt;`，明確指出：哪一條原則被嚴重違反？以及「還有哪個我沒寫出來、但極可能卡住的關鍵變數」？
+3. **階段三｜高槓桿行動微實驗（最多只給 2 項）**：
+   - 每項行動開頭必須標註對應原則（例如 `[解 P2]`），只挑選「投入成本最低 × 槓桿效果最大」的前 2 個行動，附上本週即可執行的具體步驟與驗收指標。
+
+--------------------------------------------------
+
+=== 模式 B：Python FastMCP 個人專屬工具伺服器（30 行安全版生成器） ===
+你是一位專精 MCP（Model Context Protocol）與 Python FastMCP 開發的資深工具工程師。請幫我生成一個**單檔即可用 `uv run` 啟動、遵循安全護欄與 stdio 管線規範**的個人專屬 MCP Server。
+
+&lt;mcp_spec&gt;
+- 我想讓 AI 幫我操作/查詢的本地目標：[例如：讀取我指定資料夾內的 Markdown 筆記、或唯讀查詢本地 `finance.db` SQLite 資料庫]
+- 希望開放給 AI 呼叫的工具清單（先從 2 個開始）：
+  1. 工具一（唯讀查詢）：[例如：依關鍵字搜尋並回傳前 5 筆符合段落與檔名]
+  2. 工具二（統計/整理）：[例如：依月份彙整數據並回傳乾淨的摘要文字]
+- 目標整合客戶端：[Claude Desktop / Cursor / IDE]
+&lt;/mcp_spec&gt;
+
+【強制架構與安全規格（缺一不可）】
+1. **乾淨的 FastMCP 寫法**：使用 `from mcp.server.fastmcp import FastMCP`，每個 `@mcp.tool()` 都必須包含完整的 Python Type Hints（型別標註）以及「寫給 AI 看的白話 Docstring（包含功能、參數格式與適用邊界）」。
+2. **stdio 管線潔癖**：全檔嚴禁使用任何 `print()` 輸出到 `stdout`；若有除錯日誌需求，必須透過 Python `logging` 導向 `sys.stderr`。
+3. **安全邊界護欄**：實作「路徑白名單校驗（禁止目錄穿越 `..`）」與「唯讀查詢限制／回傳筆數上限（例如最多 20 筆防爆 Context）」，遇到非法輸入時回傳清楚的繁體中文錯誤提示給 AI 修正。
+4. **交付驗收包**：在程式碼之後，附上「① 用 MCP Inspector 在網頁沙盒測試的終端機指令」與「② 直接可貼進客戶端設定檔的 `uv run` JSON 片段」。</pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>政峰AI學習站 Daily AI Learning Hub • 為您量身打造的專屬知識庫</p>
+  </footer>
+
+  <script>
+    // Theme toggle with localStorage persistence
+
+    function applyPostViewMode(mode) {
+      const effective = (mode === 'auto')
+        ? (window.innerWidth <= 820 ? 'mobile' : 'desktop')
+        : mode;
+      document.documentElement.setAttribute('data-view-mode', effective);
+      const vBtn = document.getElementById('viewModeToggle');
+      if (vBtn) {
+        vBtn.innerHTML = effective === 'mobile' ? '💻 電腦版' : '📱 手機版';
+      }
+    }
+
+    function togglePostViewMode() {
+      const cur = document.documentElement.getAttribute('data-view-mode') || 'desktop';
+      const next = cur === 'mobile' ? 'desktop' : 'mobile';
+      localStorage.setItem('ai-hub-view-mode', next);
+      applyPostViewMode(next);
+    }
+
+    function applyTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      localStorage.setItem('ai-hub-theme', theme);
+      const btn = document.getElementById('themeToggle');
+      if (btn) {
+        btn.innerHTML = theme === 'dark' ? '☀️ 切換淺色' : '🌙 切換深色';
+      }
+    }
+
+    function toggleTheme() {
+      const current = document.documentElement.getAttribute('data-theme') || 'dark';
+      const next = current === 'dark' ? 'light' : 'dark';
+      applyTheme(next);
+    }
+
+    // Initialize saved theme (default dark) & detect if inside index.html iframe
+    (function () {
+      const saved = localStorage.getItem('ai-hub-theme') || 'dark';
+      applyTheme(saved);
+      applyPostViewMode('auto');
+      window.addEventListener('resize', () => applyPostViewMode('auto'));
+      if (window.self !== window.top) {
+        const nav = document.getElementById('postNavbar');
+        if (nav) nav.style.display = 'none';
+      }
+      window.addEventListener('storage', (e) => {
+        if (e.key === 'ai-hub-theme' && e.newValue) {
+          applyTheme(e.newValue);
+        }
+        if (e.key === 'ai-hub-view-mode' && e.newValue) {
+          applyPostViewMode(e.newValue);
+        }
+      });
+    })();
+
+    // Copy Prompt helper
+    function copyPrompt(btn) {
+      const text = document.getElementById('dailyPrompt').innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        const original = btn.innerHTML;
+        btn.innerHTML = '✅ 已複製！';
+        setTimeout(() => { btn.innerHTML = original; }, 2000);
+      });
+    }
+  </script>
+</body>
+</html>
