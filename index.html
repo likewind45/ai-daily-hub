@@ -777,7 +777,7 @@
 
     <div class="topbar-right">
       <button class="action-btn qr-btn-desktop" onclick="toggleQrModal(true)" title="手機掃碼連線">📲 手機外網連線</button>
-      <a id="openNewTabLink" href="posts/2026-12-06.html" target="_blank" class="action-btn" title="在新分頁單獨開啟">↗ 單頁</a>
+      <a id="openNewTabLink" href="posts/2026-12-07.html" target="_blank" class="action-btn" title="在新分頁單獨開啟">↗ 單頁</a>
       <button class="action-btn" id="hubThemeBtn" onclick="toggleHubTheme()">☀️ 淺色</button>
     </div>
   </header>
@@ -847,18 +847,18 @@
 
         <div class="sidebar-footer">
           <span>🕗 每日 20:00 自動更新</span>
-          <span id="postCount">共 35 篇</span>
+          <span id="postCount">共 36 篇</span>
         </div>
       </aside>
 
       <!-- Right / Full Main Content Frame -->
       <section class="viewer">
         <div class="viewer-toolbar">
-          <span class="current-post-label" id="currentPostLabel">正在閱讀：2026-12-06（週日）｜別再直接叫 AI「給我 10 個解決辦法」！Step-Back 退一步抽離原則術（高維破局）＆「FastMCP 30 行手搓專屬 AI 工具伺服器」實戰指南</span>
+          <span class="current-post-label" id="currentPostLabel">正在閱讀：2026-12-07（週一）｜別再只看 AI 給的「第一步甜頭」！二階效應因果推演術（Second-Order Thinking）＆「零機密外洩：本機去識別化遮罩 × 雲端旗艦模型」隱私雙閘門實戰指南</span>
         </div>
 
         <div class="iframe-scroll-wrapper" id="iframeWrapper">
-          <iframe id="contentFrame" src="posts/2026-12-06.html" title="Daily AI Learning Content" scrolling="yes"></iframe>
+          <iframe id="contentFrame" src="posts/2026-12-07.html" title="Daily AI Learning Content" scrolling="yes"></iframe>
         </div>
 
         <!-- Mobile Bottom Navigation Bar (For iPhone 15 / 15 Pro Max Thumb Reach) -->
@@ -892,6 +892,14 @@
 
     // Daily posts manifest — updated automatically by the daily 20:00 automation
     const POSTS = [
+      {
+        date: "2026-12-07（週一）",
+        title: "別再只看 AI 給的「第一步甜頭」！二階效應因果推演術（Second-Order Thinking）＆「零機密外洩：本機去識別化遮罩 × 雲端旗艦模型」隱私雙閘門實戰指南",
+        summary: "破解請 AI 評估新制度或商業點子時只會附和「一階直接好處」、卻對三個月後的系統反彈與指標刷分隻字不提的盲點，以及想請最強雲端旗艦模型幫忙處理真實合約或客訴，卻卡在姓名、統編與金額不敢送出內網的兩難！深入拆解「T+1週 / T+1季 / T+1年 時間切片 ➔ Goodhart 眼鏡蛇效應壓力測試 ➔ 制衡配對指標與早鳥預警燈號」二階效應因果推演術；並白話圖解在本機建立「Regex ＋ 字典確定性遮罩 ➔ 雙括號 [[ENTITY_01]] 脫敏送雲端推理 ➔ 本機 Vault 無損還原與孤兒標籤稽核」的隱私雙閘門管線。",
+        path: "posts/2026-12-07.html",
+        hasYoutube: false,
+        tags: ["Second-Order Thinking", "二階效應", "系統思考", "去識別化", "PII Masking", "隱私代理", "資料安全", "Prompt工程"]
+      },
       {
         date: "2026-12-06（週日）",
         title: "別再直接叫 AI「給我 10 個解決辦法」！Step-Back 退一步抽離原則術（高維破局）＆「FastMCP 30 行手搓專屬 AI 工具伺服器」實戰指南",
