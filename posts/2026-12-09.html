@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>2026-12-09｜政峰AI學習站 Daily AI Learning Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script type="module">
+    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+    window.mermaid = mermaid;
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: document.documentElement.getAttribute('data-theme') === 'light' ? 'default' : 'dark',
+      securityLevel: 'loose',
+      fontFamily: '"Noto Sans TC", "Inter", sans-serif'
+    });
+  </script>
+  <style>
+    :root[data-theme="dark"] {
+      --bg-primary: #0b0f19;
+      --bg-secondary: #111827;
+      --bg-card: #161f33;
+      --bg-card-hover: #1e2942;
+      --bg-code: #090d16;
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --border-color: #1e293b;
+      --accent-primary: #38bdf8;
+      --accent-secondary: #818cf8;
+      --accent-emerald: #34d399;
+      --accent-amber: #fbbf24;
+      --accent-rose: #fb7185;
+      --badge-bg: rgba(56, 189, 248, 0.12);
+      --shadow-card: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+    }
+
+    :root[data-theme="light"] {
+      --bg-primary: #f8fafc;
+      --bg-secondary: #ffffff;
+      --bg-card: #ffffff;
+      --bg-card-hover: #f1f5f9;
+      --bg-code: #0f172a;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --border-color: #e2e8f0;
+      --accent-primary: #0284c7;
+      --accent-secondary: #4f46e5;
+      --accent-emerald: #059669;
+      --accent-amber: #d97706;
+      --accent-rose: #e11d48;
+      --badge-bg: rgba(2, 132, 199, 0.1);
+      --shadow-card: 0 8px 24px -6px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Noto Sans TC', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.75;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    code {
+      font-family: 'JetBrains Mono', monospace;
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--accent-primary);
+      padding: 0.12rem 0.42rem;
+      border-radius: 6px;
+      font-size: 0.88em;
+    }
+
+    /* Top Navigation */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--bg-secondary);
+      border-bottom: 1px solid var(--border-color);
+      padding: 0.85rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      backdrop-filter: blur(12px);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: var(--text-primary);
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      padding: 0.45rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: all 0.2s ease;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent-primary);
+      color: var(--accent-primary);
+      background: var(--badge-bg);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 2.2rem 1.5rem 4rem;
+    }
+
+    /* Hero Banner */
+    .hero {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.12), rgba(129, 140, 248, 0.12));
+      border: 1px solid var(--border-color);
+      border-radius: 18px;
+      padding: 2rem 2.2rem;
+      margin-bottom: 2.2rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .badge {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.28rem 0.75rem;
+      border-radius: 999px;
+      background: var(--badge-bg);
+      color: var(--accent-primary);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+    }
+
+    .badge.level {
+      background: rgba(52, 211, 153, 0.14);
+      color: var(--accent-emerald);
+      border-color: rgba(52, 211, 153, 0.3);
+    }
+
+    .badge.topic {
+      background: rgba(129, 140, 248, 0.14);
+      color: var(--accent-secondary);
+      border-color: rgba(129, 140, 248, 0.3);
+    }
+
+    .hero h1 {
+      font-size: 1.85rem;
+      line-height: 1.35;
+      margin-bottom: 0.75rem;
+      letter-spacing: -0.01em;
+    }
+
+    .hero p {
+      color: var(--text-secondary);
+      font-size: 1.02rem;
+    }
+
+    /* Quick Summary Cards */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .kpi-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 1.2rem 1.35rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .kpi-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.35rem;
+    }
+
+    .kpi-value {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 0.25rem;
+    }
+
+    .kpi-sub {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    /* Section Styling */
+    .section {
+      margin-bottom: 2.8rem;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .section-header h2 {
+      font-size: 1.38rem;
+      font-weight: 700;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 1.65rem 1.85rem;
+      margin-bottom: 1.35rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.65rem;
+      color: var(--accent-primary);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .pain-point {
+      background: rgba(251, 191, 36, 0.1);
+      border-left: 4px solid var(--accent-amber);
+      padding: 0.85rem 1.1rem;
+      border-radius: 0 10px 10px 0;
+      margin: 0.9rem 0 1.2rem;
+      font-size: 0.95rem;
+    }
+
+    .pain-point strong {
+      color: var(--accent-amber);
+    }
+
+    .pro-tip {
+      background: rgba(52, 211, 153, 0.1);
+      border-left: 4px solid var(--accent-emerald);
+      padding: 0.9rem 1.15rem;
+      border-radius: 0 10px 10px 0;
+      margin-top: 1.25rem;
+      font-size: 0.94rem;
+    }
+
+    .pro-tip strong {
+      color: var(--accent-emerald);
+    }
+
+    .step-list {
+      list-style: none;
+      display: grid;
+      gap: 0.85rem;
+      margin-top: 1rem;
+    }
+
+    .step-item {
+      display: flex;
+      gap: 0.9rem;
+      align-items: flex-start;
+      background: var(--bg-secondary);
+      padding: 0.95rem 1.15rem;
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+    }
+
+    .step-num {
+      background: var(--accent-primary);
+      color: #0b0f19;
+      font-weight: 700;
+      font-size: 0.82rem;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 0.15rem;
+    }
+
+    /* Comparison Table */
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 1rem;
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+      background: var(--bg-secondary);
+    }
+
+    th, td {
+      padding: 0.85rem 1rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    th {
+      background: rgba(56, 189, 248, 0.08);
+      color: var(--accent-primary);
+      font-weight: 600;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Diagram Container */
+    .diagram-box {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 1.5rem;
+      margin: 1.1rem 0;
+      overflow-x: auto;
+      text-align: center;
+    }
+
+    .diagram-caption {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-top: 0.65rem;
+      text-align: center;
+    }
+
+    /* Code / Prompt Box */
+    .code-wrapper {
+      position: relative;
+      margin-top: 1rem;
+    }
+
+    pre {
+      background: var(--bg-code);
+      color: #e2e8f0;
+      padding: 1.25rem 1.35rem;
+      border-radius: 12px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.88rem;
+      line-height: 1.65;
+      overflow-x: auto;
+      border: 1px solid var(--border-color);
+      white-space: pre-wrap;
+    }
+
+    .copy-btn {
+      position: absolute;
+      top: 0.75rem;
+      right: 0.75rem;
+      background: rgba(255, 255, 255, 0.1);
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 0.35rem 0.75rem;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .copy-btn:hover {
+      background: var(--accent-primary);
+      color: #0b0f19;
+      border-color: var(--accent-primary);
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+      border-top: 1px solid var(--border-color);
+      margin-top: 3rem;
+    }
+
+    @media (max-width: 640px) {
+      .hero h1 {
+        font-size: 1.45rem;
+      }
+      .card {
+        padding: 1.25rem;
+      }
+    }
+
+    /* Mobile & Device Viewport Override Support (iPhone 15: 393px, iPhone 15 Pro Max: 430px) */
+    html[data-view-mode="mobile"] body {
+      font-size: 15px;
+      line-height: 1.68;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    html[data-view-mode="mobile"] .navbar {
+      padding: 0.65rem 0.95rem;
+      padding-top: max(0.65rem, env(safe-area-inset-top));
+    }
+
+    html[data-view-mode="mobile"] .brand {
+      font-size: 0.96rem;
+      gap: 0.5rem;
+    }
+
+    html[data-view-mode="mobile"] .brand-icon {
+      width: 28px;
+      height: 28px;
+      font-size: 0.8rem;
+    }
+
+    html[data-view-mode="mobile"] .btn-outline {
+      padding: 0.35rem 0.65rem;
+      font-size: 0.78rem;
+    }
+
+    html[data-view-mode="mobile"] .container {
+      padding: 1.1rem 0.95rem 3.5rem;
+    }
+
+    html[data-view-mode="mobile"] .hero {
+      padding: 1.25rem 1.15rem;
+      border-radius: 14px;
+      margin-bottom: 1.35rem;
+    }
+
+    html[data-view-mode="mobile"] .hero h1 {
+      font-size: 1.32rem;
+      line-height: 1.4;
+    }
+
+    html[data-view-mode="mobile"] .hero p {
+      font-size: 0.92rem;
+    }
+
+    html[data-view-mode="mobile"] .kpi-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.65rem;
+      margin-bottom: 1.65rem;
+    }
+
+    html[data-view-mode="mobile"] .kpi-card {
+      padding: 0.85rem 0.9rem;
+      border-radius: 12px;
+    }
+
+    html[data-view-mode="mobile"] .kpi-value {
+      font-size: 0.96rem;
+    }
+
+    html[data-view-mode="mobile"] .kpi-sub {
+      font-size: 0.76rem;
+      line-height: 1.4;
+    }
+
+    html[data-view-mode="mobile"] .section-header h2 {
+      font-size: 1.15rem;
+      line-height: 1.38;
+    }
+
+    html[data-view-mode="mobile"] .card {
+      padding: 1.15rem 1.05rem;
+      border-radius: 14px;
+    }
+
+    html[data-view-mode="mobile"] .card h3 {
+      font-size: 1.05rem;
+    }
+
+    html[data-view-mode="mobile"] .step-item {
+      padding: 0.8rem 0.9rem;
+      gap: 0.7rem;
+      font-size: 0.9rem;
+    }
+
+    html[data-view-mode="mobile"] .diagram-box {
+      padding: 0.85rem 0.5rem;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    html[data-view-mode="mobile"] pre {
+      font-size: 0.8rem;
+      padding: 2.3rem 0.9rem 1rem;
+    }
+
+    @media (max-width: 640px) {
+      .navbar {
+        padding: 0.65rem 0.95rem;
+        padding-top: max(0.65rem, env(safe-area-inset-top));
+      }
+      .container {
+        padding: 1.1rem 0.95rem 3.5rem;
+      }
+      .hero {
+        padding: 1.25rem 1.15rem;
+      }
+      .hero h1 {
+        font-size: 1.32rem;
+      }
+      .kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.65rem;
+      }
+      .card {
+        padding: 1.15rem 1.05rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation (Automatically hidden when embedded inside index.html iframe) -->
+  <nav class="navbar" id="postNavbar">
+    <a href="../index.html" target="_top" class="brand">
+      <div class="brand-icon">AI</div>
+      <span>政峰AI學習站</span>
+    </a>
+    <div class="nav-actions">
+      <a href="../index.html" target="_top" class="btn-outline" id="backToHubBtn">📚 歷史學習入口</a>
+      <button class="btn-outline" id="themeToggle" onclick="toggleTheme()">☀️ 切換淺色</button>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- Hero Header -->
+    <header class="hero">
+      <div class="hero-meta">
+        <span class="badge">📅 2026-12-09（週三）</span>
+        <span class="badge level">🎯 入門至進階：Prompt 技巧 × 影音知識萃取</span>
+        <span class="badge topic">🛠️ Option-Matrix ＆ yt-dlp 時間軸萃取</span>
+      </div>
+      <h1>別再問 AI 拿「單一標準答案」！Option-Matrix 三階方案矩陣提問術 ＆「yt-dlp 字幕清洗 × 時間軸錨定知識卡」長影音 3 分鐘萃取指南</h1>
+      <p>
+        今天幫大家一次破解兩個職場與自學中最容易踩雷的效率陷阱：第一，請 AI 設計流程或挑選工具時，它常直接丟給你一套要裝五個付費服務的「屠龍刀架構」，或給一個不能實戰的「玩具解法」；第二，在 YouTube 或線上研討會收藏了一堆 40 到 90 分鐘的 AI 神片與深度講座，卻永遠沒時間重頭看完，想找某個關鍵設定畫面還得一直拖拉進度條。今天學會這兩招，讓你提案不踩過度設計地雷，看長影片 3 分鐘就提純成可點擊跳轉的知識筆記！
+      </p>
+    </header>
+
+    <!-- Quick KPI Overview -->
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">今日核心觀念</div>
+        <div class="kpi-value">分檔架構 × 時間軸錨定</div>
+        <div class="kpi-sub">拒當只有單一解的問答機，把長影音壓縮成可跳轉知識卡</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Prompt 設計心法</div>
+        <div class="kpi-value">Option-Matrix 三階矩陣</div>
+        <div class="kpi-sub">MVP 極簡版 / 平衡穩健版 / 自動化旗艦版 ＋ 升級門檻</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">實戰自動化管線</div>
+        <div class="kpi-value">yt-dlp × AI 知識卡</div>
+        <div class="kpi-sub">本機抽字幕去重 ➔ 時間戳跳轉連結 ➔ 講者盲點標記</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">預估閱讀與實作</div>
+        <div class="kpi-value">12 分鐘閱讀 + 5 分鐘練習</div>
+        <div class="kpi-sub">內含 2 張架構流程圖 + 2 張對比表 + 雙模式模板</div>
+      </div>
+    </section>
+
+    <!-- Section 1: Deep Dive 1 -->
+    <section class="section">
+      <div class="section-header">
+        <span>🧭</span>
+        <h2>今日實戰主題一：別再問 AI 拿「單一標準答案」！Option-Matrix 三階方案矩陣提問術</h2>
+      </div>
+
+      <div class="card">
+        <h3>為什麼問 AI「這個需求怎麼做最好？」，結果不是太複雜就是太陽春？</h3>
+        <p>
+          當你問 AI：「我想幫團隊做一個自動整理客戶詢問信件並彙整成週報的系統，該怎麼設計？」因為你沒告訴它你的時間預算、維護人力與資料規模，AI 只能「賭一個中間值」或「照搬科技巨頭的最佳實踐」——結果它動不動就叫你架設 Kubernetes、接三個付費向量資料庫外加一套即時儀表板！這就是軟體與工作流領域最常見的 <strong>「過度設計（Over-engineering）」</strong>；反之，若 AI 為了迎合新手而只給一個手動複製貼上的步驟，兩週後業務量一暴增立刻原地崩潰。
+        </p>
+        <p style="margin-top: 0.75rem;">
+          真正高手的問法，是採用 Amazon 與頂尖架構師常用的 <strong>「Option-Matrix（三階方案矩陣提問術）」</strong>：強制 AI 針對同一個目標，同時交出「不寫程式或 30 分鐘可跑的 <strong>Tier 1 最小可行版（MVP）</strong>」、「兼顧穩定與成本的 <strong>Tier 2 穩健平衡版</strong>」與「規模化全自動的 <strong>Tier 3 旗艦架構版</strong>」，而且必須寫清楚<strong>「何時該升級的量化門檻（Switching Triggers）」</strong>與<strong>「選錯的回退成本（單向門 vs 雙向門）」</strong>！
+        </p>
+
+        <div class="pain-point">
+          <strong>💡 一句話痛點破解：</strong> 不要讓 AI 幫你決定「唯一的完美方案」！改成要求它用 <strong>「Tier 1 零成本試跑 ➔ Tier 2 穩健落地 ➔ Tier 3 規模自動化」</strong>三檔並行報價，並標註每一檔的<strong>「升級觸發點」</strong>，你永遠只花當下剛好的力氣！
+        </div>
+
+        <!-- Mermaid Diagram 1 -->
+        <div class="diagram-box">
+          <pre class="mermaid">
+flowchart LR
+    Q["🎯 提出問題與資源上限\n例如：每週 30 封信、只有 2 小時建置"] --> M["🧩 Option-Matrix 強制展開三階方案"]
+    M --> T1["🌱 Tier 1：MVP 極簡試跑版\n零成本 / 30 分鐘上線\n先驗證需求是否真實存在"]
+    M --> T2["⚖️ Tier 2：穩健平衡版\n低維護 / 防呆與自動排程\n多數個人與小團隊主力區"]
+    M --> T3["🚀 Tier 3：旗艦規模版\n高併發 / 權限審計與監控\n跨部門千筆以上流量專用"]
+    T1 -- "觸發門檻：例如每週超過 100 筆\n或手動處理超過 1 小時" --> T2
+    T2 -- "觸發門檻：例如需要多人權限\n或跨系統即時連動" --> T3
+          </pre>
+          <div class="diagram-caption">圖 1：Option-Matrix 三階方案矩陣與量化升級觸發（Switching Triggers）決策路徑圖</div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>對比維度</th>
+                <th>傳統單一問法（「怎麼做最好？」）</th>
+                <th>Option-Matrix 三階矩陣提問法</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>AI 輸出心態</strong></td>
+                <td>猜測你想要「看起來最專業」的完美答案，容易過度堆砌工具</td>
+                <td>依「時間 / 金錢 / 維護成本」展開光譜，呈現真實工程取捨</td>
+              </tr>
+              <tr>
+                <td><strong>前期試錯風險</strong></td>
+                <td>高（花 3 天架好複雜系統，才發現根本沒人用或需求假議題）</td>
+                <td><strong>極低（先用 Tier 1 跑 7 天驗證價值，有需要再照藍圖升級）</strong></td>
+              </tr>
+              <tr>
+                <td><strong>切換與擴充性</strong></td>
+                <td>沒寫清楚資料格式或邊界，日後想升級幾乎得全部砍掉重練</td>
+                <td><strong>強制設計「向前相容介面」與「量化升級門檻」，無痛爬梯</strong></td>
+              </tr>
+              <tr>
+                <td><strong>對主管 / 客戶溝通</strong></td>
+                <td>只有一個方案，老闆說太貴或太久時容易陷入僵局</td>
+                <td><strong>自帶 ABC 三檔預算表與預期效益，大幅縮短拍板時間</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 style="margin-top: 1.3rem;">Step-by-step 四步驟掌握「Option-Matrix 三階架構對話術」</h3>
+        <ul class="step-list">
+          <li class="step-item">
+            <div class="step-num">1</div>
+            <div>
+              <strong>第一步：先給 AI 兩個硬數字（當前量體 ＋ 願意投入的維護時間）：</strong>
+              在提問開頭就寫明「目前每週大約處理 20 筆資料、我只會用試算表與基礎腳本、每月工具預算上限 0 元或 600 元」。這能立刻鎖住 AI 亂開天價架構的衝動。
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">2</div>
+            <div>
+              <strong>第二步：強制展開「Tier 1 / Tier 2 / Tier 3」標準化比較表：</strong>
+              要求 AI 用統一欄位列出三個檔位：<code>核心工具組合</code>、<code>建置工時</code>、<code>每月固定費用</code>、<code>最致命的隱藏缺點</code>。特別是「隱藏缺點」這一欄，能逼 AI 吐露免費工具的 API 限額或手動環節的瓶頸。
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">3</div>
+            <div>
+              <strong>第三步：要求補上「升級觸發門檻（Switching Triggers）」與「相容接點」：</strong>
+              問 AI 一句關鍵題：<em>「如果我今天先從 Tier 1 開始跑，具體發生哪個量化訊號（例如：延遲超過幾秒、錯漏率超過幾 %、筆數超過多少）代表我該升級到 Tier 2？而且 Tier 1 的資料格式要怎麼設計，升級時才不用重整？」</em>
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">4</div>
+            <div>
+              <strong>第四步：用「單向門 vs 雙向門（One-way / Two-way Door）」定案：</strong>
+              在決策前讓 AI 標記每個方案的「可逆性」：換個 Prompt 或換個 Python 腳本屬於可隨時撤回的「雙向門」，今天就能直接拍板試跑；牽涉到買年約、全公司資料遷移的「單向門」，則必須多做一天驗證再行動！
+            </div>
+          </li>
+        </ul>
+
+        <div class="pro-tip">
+          <strong>📌 讓三階矩陣更貼近實戰的兩個隱藏加分問句：</strong><br>
+          1. <strong>加入「負面約束（Anti-Pattern）」：</strong> 在提問最後加上「請順便告訴我，針對這個需求『最不該做』的一種做法是什麼？為什麼？」往往比看正面建議更快避開大坑！<br>
+          2. <strong>跨界應用超萬用：</strong> 這套矩陣不只適合寫程式與串自動化，拿來規劃「團隊導入 AI 工具三階段路線圖」、「個人學習新技能的三階書單/專案」或「給客戶的 ABC 三檔報價方案」都極度好用！
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Deep Dive 2 -->
+    <section class="section">
+      <div class="section-header">
+        <span>🎞️</span>
+        <h2>今日實戰主題二：長影音變身可點擊知識卡！「yt-dlp 字幕清洗 × 時間軸錨定摘要」自動化管線</h2>
+      </div>
+
+      <div class="card">
+        <h3>收藏了幾十支 1 小時的 AI 技術講座與教學神片，卻總是「收藏＝已讀」？</h3>
+        <p>
+          YouTube 上有大量極高品質的技術分享、系統實戰示範與產業對談，片長動輒 40 分鐘到 2 小時。但真實情況是：<strong>人眼看文字的速度大約是聽影片講話速度的 3 到 4 倍</strong>，而且影片不像文章可以用 <code>Ctrl+F</code> 搜尋關鍵字！很多人想靠「複製 YouTube 右側逐字稿貼給 AI」，卻馬上撞到兩堵牆：第一，自動字幕每行只有 3～5 個字還夾雜大量重複時間碼與換行符號，直接貼給 AI 會浪費超過 60% 的 Token；第二，AI 摘要完如果沒保留時間軸，你看到一句「講者示範了一個超好用的設定參數」，還是得自己重拉進度條找 15 分鐘！
+        </p>
+        <p style="margin-top: 0.75rem;">
+          解法其實只需要一套兩段式輕量管線：<strong>「確定性前處理（<code>yt-dlp</code> 抽字幕 ＋ Python 去重清洗）➔ 結構化時間軸知識卡（Time-Anchored Knowledge Card）」</strong>。先用開源工具一秒把 1 小時影片的字幕洗成乾淨帶時間戳的純文字（容量通常只有幾十 KB），再讓 AI 提純出附帶 <strong><code>[MM:SS]</code> 可點擊秒跳連結</strong>、<strong>實作指令清單</strong>與<strong>講者觀點查核標記</strong>的永久知識卡片！
+        </p>
+
+        <div class="pain-point">
+          <strong>💡 一句話痛點破解：</strong> 永遠別直接把沒洗過的 <code>.vtt</code> 原始字幕或長影片連結盲丟給 AI 概括！先用<strong>「<code>yt-dlp</code> 抓字幕 ➔ 腳本合併重複行並每 30 秒保留一個時間錨點 ➔ AI 輸出附帶 <code>?t=秒數</code> 跳轉連結的分層知識卡」</strong>，3 分鐘吃透 1 小時長片，想看示範畫面一點就跳過去！
+        </div>
+
+        <!-- Mermaid Diagram 2 -->
+        <div class="diagram-box">
+          <pre class="mermaid">
+flowchart TD
+    V["🎬 貼上長影音網址\nYouTube 教學 / Podcast / 技術研討會"] --> DL["⬇️ 步驟一：yt-dlp 免下載影片本體\n僅抽取繁中/英文或自動字幕 .vtt 檔"]
+    DL --> Clean["🧹 步驟二：Python 確定性清洗腳本\n剔除 HTML 標籤與連續重複句\n壓縮為 [MM:SS] 時間軸段落文本"]
+    Clean --> Check{"📏 Token 與內容檢查\n超過單次視窗？"}
+    Check -- "一般長度 30~90 分鐘" --> LLM["🧠 步驟三：AI 時間軸知識提純\n1. 核心論點與章節地圖\n2. 提到之工具/指令/數據清單\n3. 關鍵畫面一鍵跳轉連結 ?t=秒數"]
+    Check -- "超長 3 小時直播" --> Split["✂️ 按每 45 分鐘分段送入後彙整"]
+    Split --> LLM
+    LLM --> Save["🗂️ 步驟四：輸出 Markdown 知識卡\n存進 Obsidian / Notion / 個人學習庫永久檢索"]
+          </pre>
+          <div class="diagram-caption">圖 2：免下載影片檔案的「yt-dlp 字幕清洗 ＋ 時間軸錨定 AI 知識卡」自動化萃取管線</div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>長影音消化方式</th>
+                <th>時間與 Token 成本</th>
+                <th>精準定位原片畫面的能力</th>
+                <th>知識留存與搜尋效率</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>從頭到尾 1.5 倍速硬看</strong></td>
+                <td>高（60 分鐘片仍需 40 分鐘）</td>
+                <td>看過就忘，事後很難憑記憶找回特定片段</td>
+                <td>低（容易只記住結尾，細節迅速流失）</td>
+              </tr>
+              <tr>
+                <td><strong>直接貼原始字幕或靠外掛一言以蔽之</strong></td>
+                <td>Token 浪費（原始字幕重複行多，且外掛常只給 5 句空泛摘要）</td>
+                <td>❌ 缺乏細節與時間錨點，關鍵實作指令常被省略</td>
+                <td>中低（太簡略無法當實戰手冊查閱）</td>
+              </tr>
+              <tr>
+                <td><strong>yt-dlp 清洗 ＋ 時間軸知識卡管線</strong></td>
+                <td><strong>極低（前處理 3 秒完成，AI 閱讀約省 65% Token）</strong></td>
+                <td><strong>✅ 每個核心段落自帶 [MM:SS] 一鍵跳轉連結</strong></td>
+                <td><strong>極高（純文字 Markdown 隨時可用關鍵字秒搜）</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 style="margin-top: 1.3rem;">Step-by-step 四步驟打造你的「長影音知識萃取流水線」</h3>
+        <ul class="step-list">
+          <li class="step-item">
+            <div class="step-num">1</div>
+            <div>
+              <strong>第一步：用 <code>yt-dlp</code> 一行指令只抓字幕、不下載龐大影片：</strong>
+              先在電腦安裝開源神器 <code>yt-dlp</code>（macOS 可用 <code>brew install yt-dlp</code>，或搭配 <code>uv tool install yt-dlp</code>）。執行 <code>yt-dlp --skip-download --write-subs --write-auto-subs --sub-langs "zh-Hant,zh-TW,zh,en" --sub-format vtt "影片網址"</code>，3 秒內就能在本機拿到純文字字幕檔，完全不佔硬碟空間！
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">2</div>
+            <div>
+              <strong>第二步：用確定性小腳本「洗掉時間碼噪音與滾動重複句」：</strong>
+              YouTube 自動產生的 <code>.vtt</code> 字幕會有大量 <code>&lt;00:01:23.450&gt;&lt;c&gt;</code> 標籤，而且上一句常重複出現在下一句開頭。請 AI 幫你寫一支 30 行的 Python 清洗小工具：把標籤清乾淨、去除相鄰重複文字，並且每約 20～30 秒合併成一段，只保留乾淨的 <code>[05:30] 講者文字...</code> 格式。光是這一步就能把 1 小時字幕從 12 萬字元瘦身到 1.5 萬字元！
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">3</div>
+            <div>
+              <strong>第三步：要求 AI 產出「三大模組＋可點擊秒跳連結」的知識卡：</strong>
+              把洗乾淨的時間軸文稿貼給 AI（可用本頁最下方的模式 B 模板），要求它嚴格輸出三塊內容：① <strong>「一句話結論 ＋ 誰最該看這支片」</strong>；② <strong>「時間軸章節與可點擊跳轉連結」</strong>（自動換算 <code>https://youtu.be/影片ID?t=總秒數</code>，例如 <code>[14:20]</code> 轉成 <code>?t=860</code>）；③ <strong>「講者提到的工具、指令、數字與限制條件清單」</strong>，確保實戰乾貨零遺漏！
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">4</div>
+            <div>
+              <strong>第四步：遇上「沒有字幕的影片」或「高密度圖表畫面」時的雙保險策略：</strong>
+              如果冷門影片完全沒有字幕，可用 <code>yt-dlp -x --audio-format mp3</code> 抓下音訊，再用本機免費的 <code>whisper.cpp</code> / <code>faster-whisper</code> 轉出帶時間軸的文字；若講者一直說「看我螢幕右邊這張架構圖」卻沒唸出來，只要點一下剛生成的 <code>?t=秒數</code> 跳轉連結，花 10 秒看一眼原片畫面並截圖補充即可，把精力 100% 集中在真正高價值的片段！
+            </div>
+          </li>
+        </ul>
+
+        <div class="pro-tip">
+          <strong>📌 讓影音學習真正變現的兩個進階習慣：</strong><br>
+          1. <strong>區分「事實陳述」與「講者個人推論」：</strong> 在整理技術或財經分析影片時，請在 Prompt 裡要求 AI 標記「哪些是講者實測數據、哪些只是他個人的預測或業配推薦」，避免把影片裡的片面說法當成絕對真理！<br>
+          2. <strong>搭配前天學過的 <code>Justfile</code> 或單檔腳本：</strong> 把「抓字幕 ➔ 清洗文字 ➔ 複製到剪貼簿」串成一個單行指令（例如 <code>just yt "網址"</code>），以後看到好影片只要 5 秒鐘，完整帶時間戳的文字稿就已經乖乖躺在剪貼簿等你貼進 AI 了！
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Micro-Action & Prompt -->
+    <section class="section">
+      <div class="section-header">
+        <span>💡</span>
+        <h2>今日 5 分鐘實戰練習（Micro-Action）：雙模式「Option-Matrix 三階方案架構師 ＆ 長影音時間軸知識卡提純器」模板</h2>
+      </div>
+
+      <div class="card">
+        <h3>二選一立刻試跑：5 分鐘拆解手邊難題的三階路線圖，或一鍵把沒時間看的長影片濃縮成可跳轉筆記！</h3>
+        <p>
+          點擊右上角複製下方模板，依你今天的需求保留 <strong>模式 A（Option-Matrix 三階方案架構師）</strong> 或 <strong>模式 B（長影音字幕清洗腳本 ＋ 時間軸知識卡提純器）</strong>，貼入 Claude、ChatGPT 或 Gemini 即可立刻體驗：
+        </p>
+
+        <div class="code-wrapper">
+          <button class="copy-btn" onclick="copyPrompt(this)">📋 複製 Prompt</button>
+          <pre id="dailyPrompt">【任務模式選擇】（請依實際需求保留「模式 A」或「模式 B」）
+
+=== 模式 A：Option-Matrix 三階方案矩陣架構師（防過度設計與玩具解法） ===
+你是一位務實且重視投資報酬率（ROI）的資深解決方案架構師。面對我的需求，**禁止只給單一標準答案或過度堆砌複雜系統！** 請嚴格依照「Option-Matrix 三階方案矩陣」為我展開從試跑到規模化的完整路徑。
+
+&lt;project_context&gt;
+- 我想解決的核心問題：[例如：把每週 40 份客戶詢價信整理成追蹤表並自動發提醒]
+- 現有條件與限制：[例如：團隊 3 人、沒有專職工程師、目前使用 Google Workspace、每月預算上限 500 元台幣]
+- 我的首要目標：[例如：先求這週五前能穩定跑起來，之後再考慮自動化]
+&lt;/project_context&gt;
+
+【強制輸出規格（繁體中文）】
+1. **三階方案對照矩陣表**：使用 Markdown 表格橫向比較以下三個檔位，欄位必須包含「核心工具組合 / 建置所需工時 / 每月預估花費 / 最大優點 / 最致命隱藏缺點 / 可逆性（雙向門或單向門）」：
+   - **Tier 1｜MVP 極簡試跑版**（目標：零額外付費、1 小時內可手動/半自動上線驗證）
+   - **Tier 2｜穩健平衡主力版**（目標：高 CP 值、具備防呆與排程、適合長期日常運行）
+   - **Tier 3｜旗艦全自動擴充版**（目標：高併發、多人權限與完整稽核，僅在規模達標時啟用）
+2. **量化升級觸發門檻（Switching Triggers）**：明確列出「出現哪些具體數字訊號（如：每週筆數、錯誤率、耗時）」時，才值得從 Tier 1 升級到 Tier 2、或從 Tier 2 升級到 Tier 3；並說明 Tier 1 該如何保留資料格式相容性以便日後無痛升級。
+3. **反面教材避雷針（Anti-Pattern）**：點出針對此需求「最不該做」的一種常見錯誤做法，並解釋原因。
+4. **今日立刻行動第一步**：針對最推薦的起步檔位，給出接下來 15 分鐘就能動手的 3 個小步驟。
+
+--------------------------------------------------
+
+=== 模式 B：長影音字幕清洗腳本 ＋ 時間軸錨定知識卡提純器 ===
+請協助我把一支長影片（YouTube 講座 / 教學 / Podcast）的字幕整理成可永久檢索、且附帶「一鍵跳轉時間連結」的高密度學習知識卡。
+
+&lt;video_input&gt;
+- 影片網址（用來產生 ?t=秒數 跳轉連結）：[例如：https://www.youtube.com/watch?v=VIDEO_ID]
+- 我的觀看目的：[例如：想快速抓出裡面提到的自動化設定步驟與工具名稱]
+- 字幕處理需求：[若我還沒清洗 .vtt 檔，請先給我一段單檔 Python 腳本幫我去除重複行並壓縮時間軸；若下方已貼上字幕文稿，請直接執行提純輸出]
+- 貼上字幕文稿：[貼上 yt-dlp 或複製取得的帶時間軸字幕內容...]
+&lt;/video_input&gt;
+
+【強制輸出格式（繁體中文 Markdown）】
+1. **一句話總結與適讀對象**：30 字內點出整支影片最核心的價值，以及誰最該看／誰可以跳過。
+2. **時間軸章節與一鍵跳轉導覽表**：依邏輯分段列出 `時間戳記（含 https://youtu.be/VIDEO_ID?t=總秒數 完整連結）｜該段核心重點｜是否值得點進去親自看畫面`。
+3. **實戰工具、指令與關鍵數字清單**：把講者口頭提到的所有軟體名稱、網站、CLI 指令、Prompt 技巧與實驗數據完整撈出，不可遺漏。
+4. **講者觀點查核與盲點標記**：明確區分「講者提出的實測證據」與「講者個人推測／可能過時或需自行驗證的前提條件」，並提供 1 個我今天就能直接套用的實作行動。</pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>政峰AI學習站 Daily AI Learning Hub • 為您量身打造的專屬知識庫</p>
+  </footer>
+
+  <script>
+    // Theme toggle with localStorage persistence
+
+    function applyPostViewMode(mode) {
+      const effective = (mode === 'auto')
+        ? (window.innerWidth <= 820 ? 'mobile' : 'desktop')
+        : mode;
+      document.documentElement.setAttribute('data-view-mode', effective);
+      const vBtn = document.getElementById('viewModeToggle');
+      if (vBtn) {
+        vBtn.innerHTML = effective === 'mobile' ? '💻 電腦版' : '📱 手機版';
+      }
+    }
+
+    function togglePostViewMode() {
+      const cur = document.documentElement.getAttribute('data-view-mode') || 'desktop';
+      const next = cur === 'mobile' ? 'desktop' : 'mobile';
+      localStorage.setItem('ai-hub-view-mode', next);
+      applyPostViewMode(next);
+    }
+
+    function applyTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      localStorage.setItem('ai-hub-theme', theme);
+      const btn = document.getElementById('themeToggle');
+      if (btn) {
+        btn.innerHTML = theme === 'dark' ? '☀️ 切換淺色' : '🌙 切換深色';
+      }
+    }
+
+    function toggleTheme() {
+      const current = document.documentElement.getAttribute('data-theme') || 'dark';
+      const next = current === 'dark' ? 'light' : 'dark';
+      applyTheme(next);
+    }
+
+    // Initialize saved theme (default dark) & detect if inside index.html iframe
+    (function () {
+      const saved = localStorage.getItem('ai-hub-theme') || 'dark';
+      applyTheme(saved);
+      applyPostViewMode('auto');
+      window.addEventListener('resize', () => applyPostViewMode('auto'));
+      if (window.self !== window.top) {
+        const nav = document.getElementById('postNavbar');
+        if (nav) nav.style.display = 'none';
+      }
+      window.addEventListener('storage', (e) => {
+        if (e.key === 'ai-hub-theme' && e.newValue) {
+          applyTheme(e.newValue);
+        }
+        if (e.key === 'ai-hub-view-mode' && e.newValue) {
+          applyPostViewMode(e.newValue);
+        }
+      });
+    })();
+
+    // Copy Prompt helper
+    function copyPrompt(btn) {
+      const text = document.getElementById('dailyPrompt').innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        const original = btn.innerHTML;
+        btn.innerHTML = '✅ 已複製！';
+        setTimeout(() => { btn.innerHTML = original; }, 2000);
+      });
+    }
+  </script>
+</body>
+</html>
