@@ -1,0 +1,967 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>2026-12-10｜政峰AI學習站 Daily AI Learning Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script type="module">
+    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+    window.mermaid = mermaid;
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: document.documentElement.getAttribute('data-theme') === 'light' ? 'default' : 'dark',
+      securityLevel: 'loose',
+      fontFamily: '"Noto Sans TC", "Inter", sans-serif'
+    });
+  </script>
+  <style>
+    :root[data-theme="dark"] {
+      --bg-primary: #0b0f19;
+      --bg-secondary: #111827;
+      --bg-card: #161f33;
+      --bg-card-hover: #1e2942;
+      --bg-code: #090d16;
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --border-color: #1e293b;
+      --accent-primary: #38bdf8;
+      --accent-secondary: #818cf8;
+      --accent-emerald: #34d399;
+      --accent-amber: #fbbf24;
+      --accent-rose: #fb7185;
+      --badge-bg: rgba(56, 189, 248, 0.12);
+      --shadow-card: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+    }
+
+    :root[data-theme="light"] {
+      --bg-primary: #f8fafc;
+      --bg-secondary: #ffffff;
+      --bg-card: #ffffff;
+      --bg-card-hover: #f1f5f9;
+      --bg-code: #0f172a;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --border-color: #e2e8f0;
+      --accent-primary: #0284c7;
+      --accent-secondary: #4f46e5;
+      --accent-emerald: #059669;
+      --accent-amber: #d97706;
+      --accent-rose: #e11d48;
+      --badge-bg: rgba(2, 132, 199, 0.1);
+      --shadow-card: 0 8px 24px -6px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Noto Sans TC', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.75;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    code {
+      font-family: 'JetBrains Mono', monospace;
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--accent-primary);
+      padding: 0.12rem 0.42rem;
+      border-radius: 6px;
+      font-size: 0.88em;
+    }
+
+    /* Top Navigation */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--bg-secondary);
+      border-bottom: 1px solid var(--border-color);
+      padding: 0.85rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      backdrop-filter: blur(12px);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: var(--text-primary);
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      padding: 0.45rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: all 0.2s ease;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent-primary);
+      color: var(--accent-primary);
+      background: var(--badge-bg);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 2.2rem 1.5rem 4rem;
+    }
+
+    /* Hero Banner */
+    .hero {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.12), rgba(129, 140, 248, 0.12));
+      border: 1px solid var(--border-color);
+      border-radius: 18px;
+      padding: 2rem 2.2rem;
+      margin-bottom: 2.2rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .badge {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.28rem 0.75rem;
+      border-radius: 999px;
+      background: var(--badge-bg);
+      color: var(--accent-primary);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+    }
+
+    .badge.level {
+      background: rgba(52, 211, 153, 0.14);
+      color: var(--accent-emerald);
+      border-color: rgba(52, 211, 153, 0.3);
+    }
+
+    .badge.topic {
+      background: rgba(129, 140, 248, 0.14);
+      color: var(--accent-secondary);
+      border-color: rgba(129, 140, 248, 0.3);
+    }
+
+    .hero h1 {
+      font-size: 1.85rem;
+      line-height: 1.35;
+      margin-bottom: 0.75rem;
+      letter-spacing: -0.01em;
+    }
+
+    .hero p {
+      color: var(--text-secondary);
+      font-size: 1.02rem;
+    }
+
+    /* Quick Summary Cards */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .kpi-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 1.2rem 1.35rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .kpi-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.35rem;
+    }
+
+    .kpi-value {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 0.25rem;
+    }
+
+    .kpi-sub {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    /* Section Styling */
+    .section {
+      margin-bottom: 2.8rem;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .section-header h2 {
+      font-size: 1.38rem;
+      font-weight: 700;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 1.65rem 1.85rem;
+      margin-bottom: 1.35rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.65rem;
+      color: var(--accent-primary);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .pain-point {
+      background: rgba(251, 191, 36, 0.1);
+      border-left: 4px solid var(--accent-amber);
+      padding: 0.85rem 1.1rem;
+      border-radius: 0 10px 10px 0;
+      margin: 0.9rem 0 1.2rem;
+      font-size: 0.95rem;
+    }
+
+    .pain-point strong {
+      color: var(--accent-amber);
+    }
+
+    .pro-tip {
+      background: rgba(52, 211, 153, 0.1);
+      border-left: 4px solid var(--accent-emerald);
+      padding: 0.9rem 1.15rem;
+      border-radius: 0 10px 10px 0;
+      margin-top: 1.25rem;
+      font-size: 0.94rem;
+    }
+
+    .pro-tip strong {
+      color: var(--accent-emerald);
+    }
+
+    .step-list {
+      list-style: none;
+      display: grid;
+      gap: 0.85rem;
+      margin-top: 1rem;
+    }
+
+    .step-item {
+      display: flex;
+      gap: 0.9rem;
+      align-items: flex-start;
+      background: var(--bg-secondary);
+      padding: 0.95rem 1.15rem;
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+    }
+
+    .step-num {
+      background: var(--accent-primary);
+      color: #0b0f19;
+      font-weight: 700;
+      font-size: 0.82rem;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 0.15rem;
+    }
+
+    /* Comparison Table */
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 1rem;
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+      background: var(--bg-secondary);
+    }
+
+    th, td {
+      padding: 0.85rem 1rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    th {
+      background: rgba(56, 189, 248, 0.08);
+      color: var(--accent-primary);
+      font-weight: 600;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Diagram Container */
+    .diagram-box {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 1.5rem;
+      margin: 1.1rem 0;
+      overflow-x: auto;
+      text-align: center;
+    }
+
+    .diagram-caption {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-top: 0.65rem;
+      text-align: center;
+    }
+
+    /* Code / Prompt Box */
+    .code-wrapper {
+      position: relative;
+      margin-top: 1rem;
+    }
+
+    pre {
+      background: var(--bg-code);
+      color: #e2e8f0;
+      padding: 1.25rem 1.35rem;
+      border-radius: 12px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.88rem;
+      line-height: 1.65;
+      overflow-x: auto;
+      border: 1px solid var(--border-color);
+      white-space: pre-wrap;
+    }
+
+    .copy-btn {
+      position: absolute;
+      top: 0.75rem;
+      right: 0.75rem;
+      background: rgba(255, 255, 255, 0.1);
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 0.35rem 0.75rem;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .copy-btn:hover {
+      background: var(--accent-primary);
+      color: #0b0f19;
+      border-color: var(--accent-primary);
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+      border-top: 1px solid var(--border-color);
+      margin-top: 3rem;
+    }
+
+    @media (max-width: 640px) {
+      .hero h1 {
+        font-size: 1.45rem;
+      }
+      .card {
+        padding: 1.25rem;
+      }
+    }
+
+    /* Mobile & Device Viewport Override Support (iPhone 15: 393px, iPhone 15 Pro Max: 430px) */
+    html[data-view-mode="mobile"] body {
+      font-size: 15px;
+      line-height: 1.68;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    html[data-view-mode="mobile"] .navbar {
+      padding: 0.65rem 0.95rem;
+      padding-top: max(0.65rem, env(safe-area-inset-top));
+    }
+
+    html[data-view-mode="mobile"] .brand {
+      font-size: 0.96rem;
+      gap: 0.5rem;
+    }
+
+    html[data-view-mode="mobile"] .brand-icon {
+      width: 28px;
+      height: 28px;
+      font-size: 0.8rem;
+    }
+
+    html[data-view-mode="mobile"] .btn-outline {
+      padding: 0.35rem 0.65rem;
+      font-size: 0.78rem;
+    }
+
+    html[data-view-mode="mobile"] .container {
+      padding: 1.1rem 0.95rem 3.5rem;
+    }
+
+    html[data-view-mode="mobile"] .hero {
+      padding: 1.25rem 1.15rem;
+      border-radius: 14px;
+      margin-bottom: 1.35rem;
+    }
+
+    html[data-view-mode="mobile"] .hero h1 {
+      font-size: 1.32rem;
+      line-height: 1.4;
+    }
+
+    html[data-view-mode="mobile"] .hero p {
+      font-size: 0.92rem;
+    }
+
+    html[data-view-mode="mobile"] .kpi-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.65rem;
+      margin-bottom: 1.65rem;
+    }
+
+    html[data-view-mode="mobile"] .kpi-card {
+      padding: 0.85rem 0.9rem;
+      border-radius: 12px;
+    }
+
+    html[data-view-mode="mobile"] .kpi-value {
+      font-size: 0.96rem;
+    }
+
+    html[data-view-mode="mobile"] .kpi-sub {
+      font-size: 0.76rem;
+      line-height: 1.4;
+    }
+
+    html[data-view-mode="mobile"] .section-header h2 {
+      font-size: 1.15rem;
+      line-height: 1.38;
+    }
+
+    html[data-view-mode="mobile"] .card {
+      padding: 1.15rem 1.05rem;
+      border-radius: 14px;
+    }
+
+    html[data-view-mode="mobile"] .card h3 {
+      font-size: 1.05rem;
+    }
+
+    html[data-view-mode="mobile"] .step-item {
+      padding: 0.8rem 0.9rem;
+      gap: 0.7rem;
+      font-size: 0.9rem;
+    }
+
+    html[data-view-mode="mobile"] .diagram-box {
+      padding: 0.85rem 0.5rem;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    html[data-view-mode="mobile"] pre {
+      font-size: 0.8rem;
+      padding: 2.3rem 0.9rem 1rem;
+    }
+
+    @media (max-width: 640px) {
+      .navbar {
+        padding: 0.65rem 0.95rem;
+        padding-top: max(0.65rem, env(safe-area-inset-top));
+      }
+      .container {
+        padding: 1.1rem 0.95rem 3.5rem;
+      }
+      .hero {
+        padding: 1.25rem 1.15rem;
+      }
+      .hero h1 {
+        font-size: 1.32rem;
+      }
+      .kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.65rem;
+      }
+      .card {
+        padding: 1.15rem 1.05rem;
+      }
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation (Automatically hidden when embedded inside index.html iframe) -->
+  <nav class="navbar" id="postNavbar">
+    <a href="../index.html" target="_top" class="brand">
+      <div class="brand-icon">AI</div>
+      <span>政峰AI學習站</span>
+    </a>
+    <div class="nav-actions">
+      <a href="../index.html" target="_top" class="btn-outline" id="backToHubBtn">📚 歷史學習入口</a>
+      <button class="btn-outline" id="themeToggle" onclick="toggleTheme()">☀️ 切換淺色</button>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- Hero Header -->
+    <header class="hero">
+      <div class="hero-meta">
+        <span class="badge">📅 2026-12-10（週四）</span>
+        <span class="badge level">🎯 入門至進階：Prompt 敘事設計 × 本機自動化</span>
+        <span class="badge topic">🧭 SCQA 金字塔簡報 ＆ Watchdog 智慧歸檔</span>
+      </div>
+      <h1>別再讓 AI 寫出「流水帳簡報」或手動整理下載資料夾！SCQA × 金字塔原理敘事引擎 ＆「Watchdog 資料夾守門員 × AI 自動改名歸檔」實戰指南</h1>
+      <p>
+        今天聚焦兩個馬上能省下大把時間的職場實戰痛點：第一，為什麼請 AI 寫提案或簡報總是一堆「背景、特色、展望」的平庸流水帳？我們將導入顧問業標準的<strong>「SCQA 衝突開場 ＋ 金字塔結論先行 ＋ Ghost Deck 標題骨幹」</strong>；第二，針對桌面與下載區滿滿的 <code>IMG_4821.jpg</code> 與 <code>下載(3).pdf</code>，教你用 <strong>Python Watchdog ＋ 嚴格 JSON 分類器</strong>打造「拖進去就自動改名歸檔兼記帳」的本機智慧收件匣。
+      </p>
+    </header>
+
+    <!-- Quick KPI Overview -->
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">今日 Prompt 心法</div>
+        <div class="kpi-value">SCQA × 金字塔原理</div>
+        <div class="kpi-sub">先拋衝突鉤子、結論先行，告別目錄式流水帳</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">簡報架構關鍵</div>
+        <div class="kpi-value">Action Title + Ghost Deck</div>
+        <div class="kpi-sub">光唸每頁主標題就能聽懂整場提案故事線</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">本機自動化管線</div>
+        <div class="kpi-value">Watchdog 智慧收件匣</div>
+        <div class="kpi-sub">檔案落地即防抖抽文、JSON 分類、安全搬移</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">預估閱讀與實作</div>
+        <div class="kpi-value">10 分鐘閱讀 + 5 分鐘練習</div>
+        <div class="kpi-sub">內含 2 張架構流程圖 + 雙模式萬用 Prompt</div>
+      </div>
+    </section>
+
+    <!-- Section 1: Deep Dive 1 -->
+    <section class="section">
+      <div class="section-header">
+        <span>🔥</span>
+        <h2>今日實戰主題一：告別流水帳！用「SCQA × 金字塔原理」打造一頁一結論的 AI 敘事引擎</h2>
+      </div>
+
+      <div class="card">
+        <h3>為什麼直接叫 AI「幫我寫一份提案簡報大綱」，做出來總是像教科書目錄？</h3>
+        <p>
+          當你把零碎筆記丟給 AI 並說「幫我整理成一份 8 頁的專案提案簡報」，模型預設會採用「百科全書式」寫法：第一頁叫「專案背景」、第二頁叫「市場現況」、第三頁叫「解決方案」……這種<strong>「名詞型標題 ＋ 平行列點」</strong>最大的問題，就是把「歸納結論的苦工」全部留給看簡報的老闆或客戶。忙碌的決策者往往看前兩頁找不到重點，就直接關掉視窗。
+        </p>
+        <p style="margin-top: 0.75rem;">
+          頂尖顧問團隊之所以能讓聽眾點頭如搗蒜，靠的是兩套經典結構：用 <strong>SCQA 模型</strong>在開場 60 秒建立「非看不可的張力」，再用<strong>麥肯錫金字塔原理（Minto Pyramid）</strong>把每一頁簡報變成「結論先行、一頁一主張（Action Title）」的說服鏈條。我們只要把這套規則寫進 Prompt，AI 就能從打字機瞬間升級成你的簡報策略總監！
+        </p>
+
+        <div class="pain-point">
+          <strong>💡 一句話痛點破解：</strong> 決策者要的不是「資料陳列目錄」，而是「為什麼現在有危機、答案是什麼、為什麼可行」。逼 AI 先產出只看標題就能串成故事的 <strong>Ghost Deck（骨幹預演）</strong>，再展開內文與投影片排版！
+        </div>
+
+        <!-- Mermaid Diagram 1 -->
+        <div class="diagram-box">
+          <pre class="mermaid">
+flowchart LR
+    Raw["📝 雜亂素材輸入\n會議筆記、數據片段、想推的點子"] --> SCQA["🎣 第一層：SCQA 開場鉤子\nS 現況共識 ➔ C 痛點衝突\n➔ Q 核心提問 ➔ A 唯一破局結論"]
+    SCQA --> Pyramid["🔺 第二層：金字塔垂直拆解\n頂層核心主張 (Answer)\n拆分為 3 個互不重疊的支撐論點"]
+    Pyramid --> Ghost["🦴 第三層：Ghost Deck 骨幹\n每頁強制使用「結論型標題 Action Title」\n+ 1 項關鍵證據 + 1 種視覺版型建議"]
+    Ghost --> Check{"🗣️ 電梯測試檢查\n只唸每頁標題\n邏輯是否連貫？"}
+    Check -- "跳躍或像目錄" --> Pyramid
+    Check -- "說服力順暢" --> Deck["📊 第四層：正式產出簡報\n匯入 Gamma / Slides / Canva 一鍵完稿"]
+          </pre>
+          <div class="diagram-caption">圖 1：「SCQA 衝突定錨 × 金字塔結論先行 × Ghost Deck 故事線檢核」AI 敘事生成流程</div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>簡報生成策略</th>
+                <th>標題寫法特徵</th>
+                <th>開場說服力與張力</th>
+                <th>後續修改返工成本</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>傳統「幫我寫簡報大綱」</strong></td>
+                <td>名詞型標題（如：<code>團隊現況</code>、<code>預算規劃</code>），看完標題仍不知結論</td>
+                <td>低（平鋪直敘，主管要自己找重點）</td>
+                <td>高（常做完 15 頁才發現邏輯根本走不通）</td>
+              </tr>
+              <tr>
+                <td><strong>只給文字配額的骨架法</strong></td>
+                <td>段落比例均勻，字數控管不錯，但缺乏商業衝突感</td>
+                <td>中（適合知識科普與長文章寫作）</td>
+                <td>中（論點之間未必有強因果推進）</td>
+              </tr>
+              <tr>
+                <td><strong>SCQA × 金字塔 Ghost Deck</strong></td>
+                <td><strong>結論型 Action Title（如：<code>導入自動對帳後，每月可省 24 小時人工工時</code>）</strong></td>
+                <td><strong>極高（用現況與衝突拉住注意力，結論先行）</strong></td>
+                <td><strong>極低（先確認 8 句骨幹標題過關，再填數據零浪費）</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 style="margin-top: 1.3rem;">Step-by-step 四步驟讓 AI 產出「老闆點頭」的提案骨架</h3>
+        <ul class="step-list">
+          <li class="step-item">
+            <div class="step-num">1</div>
+            <div>
+              <strong>第一步：用「SCQA 四格問句」鎖定簡報第一分鐘的鉤子：</strong>
+              先不要叫 AI 排頁數，而是請它幫你的提案填寫四句話：<strong>S（Situation）</strong>大家都點頭的現況事實是什麼？<strong>C（Complication）</strong>最近發生了什麼壞事、瓶頸或成本暴增？<strong>Q（Question）</strong>這逼出我們必須回答什麼關鍵問題？<strong>A（Answer）</strong>你這次提案的唯一核心解法是什麼？有了 <code>C</code> 和 <code>Q</code>，整份報告立刻就有非聽不可的理由。
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">2</div>
+            <div>
+              <strong>第二步：下達「禁止名詞標題」鐵律，全面升級 Action Title：</strong>
+              在 Prompt 裡明確寫出負面規則：<strong>「禁止使用『背景介紹、問題分析、解決方案、結論』這類名詞短語當標題！」</strong>每一頁的主標題都必須是一個「完整主詞＋動詞的結論句」（例如把「客服量統計」改成「第三季夜間客服量翻倍，人工排班已達極限」）。
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">3</div>
+            <div>
+              <strong>第三步：輸出「Ghost Deck 骨幹表」做電梯測試（Elevator Test）：</strong>
+              要求 AI 先不要寫長篇逐字稿，只用一張表格輸出 <code>頁碼｜本頁結論型標題（Action Title）｜支撐證據或數據｜建議視覺圖表（柱狀圖/流程圖/對比卡）</code>。你只要把這 6～8 頁的標題從頭唸到尾：如果聽起來像一篇流暢的說服短文，架構就已經贏了 90%！
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">4</div>
+            <div>
+              <strong>第四步：依據視覺指令一鍵展開（對接 Gamma / Mermaid / 講者備忘錄）：</strong>
+              骨幹確認無誤後，才讓 AI 把每一頁擴寫成 3 條精簡重點（每條不超過 18 字）＋ 講者口語逐字稿。若該頁標記為「流程圖」或「架構對比」，直接請它順便吐出對應的 Mermaid 語法或投影片雙欄排版描述，貼進 Gamma 或 Google Slides 就能快速完稿。
+            </div>
+          </li>
+        </ul>
+
+        <div class="pro-tip">
+          <strong>📌 一稿多用的進階變形心法：</strong> 同一個技術或專案，對「財務主管」與對「執行團隊」該講的內容完全不同。你不需要重頭整理資料，只要在 Prompt 裡把「目標聽眾的痛點」換掉——對主管改寫 <code>C=人力與錯誤成本失控</code>、對團隊改寫 <code>C=每週五手動搬資料很痛苦</code>——AI 就會自動長出兩套截然不同卻同樣精準的金字塔說服鏈！
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Deep Dive 2 -->
+    <section class="section">
+      <div class="section-header">
+        <span>🛠️</span>
+        <h2>今日實戰主題二：終結「下載(3).pdf」與截圖海！Watchdog 資料夾守門員 × AI 智慧改名歸檔管線</h2>
+      </div>
+
+      <div class="card">
+        <h3>桌面永遠塞滿「截圖 2026-12-10.png」與「scan_0092.pdf」？讓資料夾自己長出大腦！</h3>
+        <p>
+          每天工作我們都會存下大量的電子發票、客戶報價單、銀行水單、軟體收據截圖或參考 PDF。它們的共同特徵是：<strong>檔名完全看不出內容是什麼（例如 <code>document(2).pdf</code>、<code>LINE_ALBUM_261210.jpg</code>）</strong>，而且散落在桌面與下載資料夾裡。等到月底要報帳或突然要找三個月前的某份合約時，只能一個一個點開肉眼翻找。
+        </p>
+        <p style="margin-top: 0.75rem;">
+          其實你不需要購買昂貴的檔案管理軟體，也不必每次手動把檔案拖進網頁版 AI 問「這是什麼」。只要用 Python 輕量套件 <code>watchdog</code> 監聽一個專屬的 <strong><code>_AI_Inbox/</code> 智慧收件匣資料夾</strong>，再搭配「前處理文字/縮圖萃取 ＋ 嚴格 JSON 分類器 ＋ 確定性安全搬移」，以後只要把檔案丟進去，10 秒內它就會自動變成 <code>2026-12-10_台電_11月電費帳單.pdf</code> 躺進對應年份分類資料夾，還幫你順手登記好總帳 CSV！
+        </p>
+
+        <div class="pain-point">
+          <strong>💡 一句話痛點破解：</strong> 不要讓 AI 直接對你的硬碟下系統刪除或任意移動指令！正確架構是<strong>「Watchdog 偵測落地 ➔ AI 只負責回傳標準 JSON 標籤 ➔ Python 確定性程式負責淨化檔名、防撞名與安全歸位」</strong>，聰明與安全兼得。
+        </div>
+
+        <!-- Mermaid Diagram 2 -->
+        <div class="diagram-box">
+          <pre class="mermaid">
+flowchart TD
+    Drop["📥 檔案丟入 _AI_Inbox 資料夾\n如 scan_0092.pdf 或 收據截圖.png"] --> Debounce["⏳ 步驟一：防抖與暫存檔過濾\n略過 .crdownload / .part / 隱藏檔\n等待 1.5 秒確認寫入完畢"]
+    Debounce --> Extract["🔍 步驟二：輕量內容萃取\nPDF/文字取前 1200 字\n圖片先縮圖至長邊 1024px"]
+    Extract --> Route{"🛡️ 隱私分流閥\n含敏感個資/帳務？"}
+    Route -- "高隱私檔案" --> LocalAI["🏠 本機模型 Ollama\n100% 離線不連網判讀"]
+    Route -- "一般公開簡章/文件" --> CloudAI["☁️ 雲端快速模型 API\n極低成本秒回結構化標籤"]
+    LocalAI --> JSON["📦 步驟三：嚴格 JSON 分類器\n強制輸出: 日期、白名單類別、對象、短摘要、信心度"]
+    CloudAI --> JSON
+    JSON --> Conf{"🎯 信心度 >= 0.80？"}
+    Conf -- "低信心/無法辨識" --> Review["🟡 移入 _Needs_Review 資料夾\n保留原檔名等人類 5 秒確認"]
+    Conf -- "高信心通過" --> SafeMove["✅ 步驟四：確定性安全歸檔\n淨化非法字元 ➔ YYYY-MM-DD_對象_摘要\n撞名自動加 _v2 ➔ 寫入 archive_ledger.csv"]
+          </pre>
+          <div class="diagram-caption">圖 2：結合「寫入防抖、隱私分流與信心度安全閘門」的 Watchdog × AI 本機智慧收件匣架構圖</div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>檔案整理方式</th>
+                <th>對亂碼檔名／圖片截圖的辨識力</th>
+                <th>分類規則維護難度</th>
+                <th>誤刪或搬錯的風險控管</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>純人工打開逐一改名搬移</strong></td>
+                <td>高（靠人眼看），但極度耗時且容易懶惰堆積</td>
+                <td>無系統規則，容易前後命名不一致</td>
+                <td>人手滑可能誤刪，且無統一清冊可查</td>
+              </tr>
+              <tr>
+                <td><strong>傳統檔名關鍵字規則腳本</strong></td>
+                <td>❌ 極低（遇到 <code>scan_01.pdf</code> 或收據照片完全失效）</td>
+                <td>高（每新增一家廠商就要手寫一條正規表示式）</td>
+                <td>安全，但無法理解文件內的語意與日期</td>
+              </tr>
+              <tr>
+                <td><strong>Watchdog × AI 智慧收件匣</strong></td>
+                <td><strong>極高（直接讀懂 PDF 內文或收據照片上的日期、抬頭與金額）</strong></td>
+                <td><strong>極低（只需維護一份 5～8 個資料夾的類別白名單）</strong></td>
+                <td><strong>極高（嚴格白名單 ＋ 低信心送複核區 ＋ 永久保留 CSV 搬移帳本）</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 style="margin-top: 1.3rem;">Step-by-step 四步驟建立你的「零人工整理智慧收件匣」</h3>
+        <ul class="step-list">
+          <li class="step-item">
+            <div class="step-num">1</div>
+            <div>
+              <strong>第一步：劃定「三區隔離資料夾」與統一命名公約：</strong>
+              千萬不要一開始就讓腳本監聽整個桌面或「下載」資料夾！請專心建立一個 <code>~/Documents/_AI_Inbox/</code> 當作投遞口，並規定好三個出口：<code>_Archive/年份/類別/</code>（歸檔成功區）、<code>_Needs_Review/</code>（AI 沒把握時暫放區），以及所有檔名一律強制為 <code>YYYY-MM-DD_對象或來源_簡短摘要.副檔名</code>。這樣未來只要看檔名就能用 Spotlight 或搜尋秒找。
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">2</div>
+            <div>
+              <strong>第二步：裝上「寫入完成防抖（Debounce）」與暫存檔過濾：</strong>
+              當瀏覽器正在下載大檔案或掃描器還在寫入 PDF 時，系統會立刻觸發資料夾新增事件。腳本必須先忽略 <code>.crdownload</code>、<code>.part</code>、<code>.tmp</code> 與 <code>.DS_Store</code> 等暫存檔，並在偵測到事件後等待 1.5 秒檢查檔案大小是否不再變動，確定「檔案已經完整落地」才啟動讀取。
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">3</div>
+            <div>
+              <strong>第三步：用「前置萃取 ＋ 類別白名單 JSON」控制成本與準確率：</strong>
+              不需要把 50 頁的 PDF 全部送給 AI！用本機 <code>pypdf</code> 只擷取前 1,200 字元（發票、合約、帳單關鍵資訊都在第一頁），圖片則先縮小到長邊 1024px。在 Prompt 中鎖死 AI 只能輸出 JSON，且 <code>category</code> 欄位只能從你預先定義的白名單（例如：<code>["發票收據", "合約法務", "工作報告", "學習資料", "個人證件", "其他"]</code>）挑選，絕不讓 AI 自行亂創幾十個雜亂資料夾！
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">4</div>
+            <div>
+              <strong>第四步：加上「確定性安全移動 ＋ 帳本紀錄 ＋ Dry-Run 試跑」：</strong>
+              拿到 AI 回傳的 JSON 後，由 Python 執行最後把關：① 去除檔名中的非法字元（如 <code>/ \ : * ?</code>）；② 如果信心度 <code>confidence &lt; 0.8</code> 就送進 <code>_Needs_Review/</code>；③ 若目標路徑已經有同名檔案，自動加上 <code>_v2</code>、<code>_v3</code> 絕不覆蓋原檔；④ 把「原檔名 ➔ 新路徑 ＋ 摘要備註」寫進 <code>archive_ledger.csv</code>，隨時可一鍵核對或回溯！第一次啟用務必先開 <code>DRY_RUN=True</code> 只印出預覽改名清單而不真的搬移檔案。
+            </div>
+          </li>
+        </ul>
+
+        <div class="pro-tip">
+          <strong>📌 與過去課程的夢幻連動（1＋1＞2）：</strong><br>
+          1. <strong>搭配 12/03 學過的 PEP 723 ＋ <code>uv run</code>：</strong> 你只需要請 AI 生成一支單檔 <code>inbox_guard.py</code>，把 <code>watchdog</code> 與 <code>pypdf</code> 寫進檔頭依賴，打開終端機一行 <code>uv run inbox_guard.py</code> 就能在任何電腦零環境衝突跑起來！<br>
+          2. <strong>敏感帳務與身份文件走本機 Ollama：</strong> 如果這個收件匣專收報稅單、薪資條與醫療單據，只要把腳本裡的 AI 端點改成你本機的 Ollama（如 11/10 介紹的 <code>localhost:11434</code>），就能做到 100% 離線零外洩！
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Micro-Action & Prompt -->
+    <section class="section">
+      <div class="section-header">
+        <span>💡</span>
+        <h2>今日 5 分鐘實戰練習（Micro-Action）：雙模式「SCQA 金字塔簡報建築師 ＆ Watchdog 智慧收件匣生成器」模板</h2>
+      </div>
+
+      <div class="card">
+        <h3>二選一立刻試跑：5 分鐘把雜亂筆記轉成顧問級簡報骨架，或請 AI 幫你寫出附帶安全護欄的自動歸檔腳本！</h3>
+        <p>
+          點擊右上角複製下方模板，依你今天的需求保留 <strong>模式 A（SCQA × 金字塔 Ghost Deck 簡報建築師）</strong> 或 <strong>模式 B（Watchdog `_AI_Inbox` 單檔智慧歸檔腳本生成器）</strong>，貼入 Claude、ChatGPT 或 Gemini 即可立刻體驗：
+        </p>
+
+        <div class="code-wrapper">
+          <button class="copy-btn" onclick="copyPrompt(this)">📋 複製 Prompt</button>
+          <pre id="dailyPrompt">【任務模式選擇】（請依實際需求保留「模式 A」或「模式 B」）
+
+=== 模式 A：SCQA × 金字塔原理 Ghost Deck 簡報建築師 ===
+你是一位精通麥肯錫金字塔原理與 SCQA 敘事結構的商業簡報總監。請幫我把下方雜亂的原始筆記，轉化為「結論先行、光看每頁標題就聽得懂故事線」的簡報骨架（Ghost Deck）。
+
+&lt;raw_notes&gt;
+- 我的提案主題：[例如：導入 AI 自動對帳流程，減少每月結帳加班]
+- 目標聽眾與決策考量：[例如：部門主管與財務長，最在意省下多少工時、建置預算與資安風險]
+- 預計簡報總頁數：[例如：7 頁]
+- 我目前零散的重點與數據：[貼上你手邊的筆記、數據或想法...]
+&lt;/raw_notes&gt;
+
+【嚴格輸出規則（繁體中文）】
+1. **SCQA 第一分鐘開場鉤子**：分別用 1～2 句簡潔有力的白話寫出 Situation（共識現況）、Complication（痛點衝突）、Question（核心疑問）、Answer（本次唯一破局結論）。
+2. **Ghost Deck 骨幹對照表（禁止名詞型標題！）**：
+   - 嚴禁使用「專案背景、現況分析、解決方案、預期效益」這類名詞目錄當標題！
+   - 每一頁的「Action Title」必須是一句包含主詞與動詞的完整結論句（限 22 字內）。
+   - 請用 Markdown 表格輸出：`頁碼｜結論型主標題 (Action Title)｜本頁 1 個關鍵證據/數據｜建議視覺版型 (流程圖/柱狀圖/對比卡/重點數字卡)`。
+3. **電梯測試自檢**：把上述所有頁面的 Action Title 串成一段連貫的話唸出來，檢查是否有邏輯跳躍並給予 1 個精簡建議。
+4. 先輸出骨幹讓我確認，不要一次寫完所有頁面的冗長逐字稿。
+
+--------------------------------------------------
+
+=== 模式 B：Watchdog「_AI_Inbox 智慧收件匣」PEP 723 單檔腳本生成器 ===
+請幫我撰寫一支乾淨、安全且可單檔執行的 Python 腳本（採用 PEP 723 `# /// script` 內嵌依賴標頭，方便直接用 `uv run` 啟動），監聽我的本機 `_AI_Inbox` 資料夾並自動完成改名與歸檔。
+
+&lt;inbox_config&gt;
+- 監聽入口資料夾：[例如：~/Documents/_AI_Inbox]
+- 歸檔根目錄：[例如：~/Documents/_Archive]
+- 人工複核目錄：[例如：~/Documents/_Needs_Review]
+- 我允許的類別白名單（嚴禁自行創造新類別）：["發票收據", "合約法務", "工作報告", "學習筆記", "個人證件", "其他"]
+- AI 推論端點偏好：[例如：優先使用本機 Ollama (http://localhost:11434) 或 Gemini/OpenAI API，請透過環境變數讀取金鑰]
+&lt;/inbox_config&gt;
+
+【強制安全護欄與功能規格】
+1. **寫入防抖與暫存排除**：自動忽略 `.DS_Store`、`.crdownload`、`.part`、`.tmp` 與隱藏檔；偵測新檔後需等待檔案大小穩定再處理。
+2. **輕量萃取與嚴格 JSON**：PDF 使用 `pypdf` 僅擷取前 1200 字元；要求模型只回傳包含 `date (YYYY-MM-DD)`、`category (限白名單)`、`entity (2~6字對象)`、`summary (2~8字摘要)`、`confidence (0~1)` 的純 JSON。
+3. **確定性安全搬移**：
+   - 預設開啟 `DRY_RUN = True`（透過 CLI 參數 `--execute` 才真正搬移）。
+   - 絕對不可刪除檔案！信心度 `&lt; 0.80` 或解析失敗一律移入 `_Needs_Review`。
+   - 檔名須淨化非法字元，統一為 `YYYY-MM-DD_對象_摘要.副檔名`，若目標已存在則自動加 `_v2` 遞增防覆蓋。
+   - 每次搬移必須追加記錄到 `archive_ledger.csv`（時間、原檔名、新路徑、類別、信心度）。
+4. 最後請附上 3 行教學：如何建立資料夾、設定環境變數與執行試跑指令。</pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>政峰AI學習站 Daily AI Learning Hub • 為您量身打造的專屬知識庫</p>
+  </footer>
+
+  <script>
+    // Theme toggle with localStorage persistence
+
+    function applyPostViewMode(mode) {
+      const effective = (mode === 'auto')
+        ? (window.innerWidth <= 820 ? 'mobile' : 'desktop')
+        : mode;
+      document.documentElement.setAttribute('data-view-mode', effective);
+      const vBtn = document.getElementById('viewModeToggle');
+      if (vBtn) {
+        vBtn.innerHTML = effective === 'mobile' ? '💻 電腦版' : '📱 手機版';
+      }
+    }
+
+    function togglePostViewMode() {
+      const cur = document.documentElement.getAttribute('data-view-mode') || 'desktop';
+      const next = cur === 'mobile' ? 'desktop' : 'mobile';
+      localStorage.setItem('ai-hub-view-mode', next);
+      applyPostViewMode(next);
+    }
+
+    function applyTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      localStorage.setItem('ai-hub-theme', theme);
+      const btn = document.getElementById('themeToggle');
+      if (btn) {
+        btn.innerHTML = theme === 'dark' ? '☀️ 切換淺色' : '🌙 切換深色';
+      }
+    }
+
+    function toggleTheme() {
+      const current = document.documentElement.getAttribute('data-theme') || 'dark';
+      const next = current === 'dark' ? 'light' : 'dark';
+      applyTheme(next);
+    }
+
+    // Initialize saved theme (default dark) & detect if inside index.html iframe
+    (function () {
+      const saved = localStorage.getItem('ai-hub-theme') || 'dark';
+      applyTheme(saved);
+      applyPostViewMode('auto');
+      window.addEventListener('resize', () => applyPostViewMode('auto'));
+      if (window.self !== window.top) {
+        const nav = document.getElementById('postNavbar');
+        if (nav) nav.style.display = 'none';
+      }
+      window.addEventListener('storage', (e) => {
+        if (e.key === 'ai-hub-theme' && e.newValue) {
+          applyTheme(e.newValue);
+        }
+        if (e.key === 'ai-hub-view-mode' && e.newValue) {
+          applyPostViewMode(e.newValue);
+        }
+      });
+    })();
+
+    // Copy Prompt helper
+    function copyPrompt(btn) {
+      const text = document.getElementById('dailyPrompt').innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        const original = btn.innerHTML;
+        btn.innerHTML = '✅ 已複製！';
+        setTimeout(() => { btn.innerHTML = original; }, 2000);
+      });
+    }
+  </script>
+</body>
+</html>
