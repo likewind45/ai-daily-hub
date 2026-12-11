@@ -1,0 +1,1213 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>2026-12-11｜政峰AI學習站 Daily AI Learning Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script type="module">
+    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+    window.mermaid = mermaid;
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: document.documentElement.getAttribute('data-theme') === 'light' ? 'default' : 'dark',
+      securityLevel: 'loose',
+      fontFamily: '"Noto Sans TC", "Inter", sans-serif'
+    });
+  </script>
+  <style>
+    :root[data-theme="dark"] {
+      --bg-primary: #0b0f19;
+      --bg-secondary: #111827;
+      --bg-card: #161f33;
+      --bg-card-hover: #1e2942;
+      --bg-code: #090d16;
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --border-color: #1e293b;
+      --accent-primary: #38bdf8;
+      --accent-secondary: #818cf8;
+      --accent-emerald: #34d399;
+      --accent-amber: #fbbf24;
+      --accent-rose: #fb7185;
+      --badge-bg: rgba(56, 189, 248, 0.12);
+      --shadow-card: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+    }
+
+    :root[data-theme="light"] {
+      --bg-primary: #f8fafc;
+      --bg-secondary: #ffffff;
+      --bg-card: #ffffff;
+      --bg-card-hover: #f1f5f9;
+      --bg-code: #0f172a;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --border-color: #e2e8f0;
+      --accent-primary: #0284c7;
+      --accent-secondary: #4f46e5;
+      --accent-emerald: #059669;
+      --accent-amber: #d97706;
+      --accent-rose: #e11d48;
+      --badge-bg: rgba(2, 132, 199, 0.1);
+      --shadow-card: 0 8px 24px -6px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Noto Sans TC', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.75;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.86em;
+      background: rgba(56, 189, 248, 0.1);
+      color: var(--accent-primary);
+      padding: 0.12rem 0.4rem;
+      border-radius: 5px;
+    }
+
+    /* Top Navigation */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--bg-secondary);
+      border-bottom: 1px solid var(--border-color);
+      padding: 0.85rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      backdrop-filter: blur(12px);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: var(--text-primary);
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      padding: 0.45rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: all 0.2s ease;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent-primary);
+      color: var(--accent-primary);
+      background: var(--badge-bg);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 2.2rem 1.5rem 4rem;
+    }
+
+    /* Hero Banner */
+    .hero {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.12), rgba(129, 140, 248, 0.12));
+      border: 1px solid var(--border-color);
+      border-radius: 18px;
+      padding: 2rem 2.2rem;
+      margin-bottom: 2.2rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .badge {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.28rem 0.75rem;
+      border-radius: 999px;
+      background: var(--badge-bg);
+      color: var(--accent-primary);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+    }
+
+    .badge.friday {
+      background: rgba(251, 113, 133, 0.14);
+      color: var(--accent-rose);
+      border-color: rgba(251, 113, 133, 0.3);
+    }
+
+    .badge.level {
+      background: rgba(52, 211, 153, 0.14);
+      color: var(--accent-emerald);
+      border-color: rgba(52, 211, 153, 0.3);
+    }
+
+    .hero h1 {
+      font-size: 1.85rem;
+      line-height: 1.35;
+      margin-bottom: 0.75rem;
+      letter-spacing: -0.01em;
+    }
+
+    .hero p {
+      color: var(--text-secondary);
+      font-size: 1.02rem;
+    }
+
+    /* Quick Summary Cards */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .kpi-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 1.2rem 1.35rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .kpi-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.35rem;
+    }
+
+    .kpi-value {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 0.25rem;
+    }
+
+    .kpi-sub {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    /* Section Styling */
+    .section {
+      margin-bottom: 2.8rem;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .section-header h2 {
+      font-size: 1.38rem;
+      font-weight: 700;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 1.65rem 1.85rem;
+      margin-bottom: 1.35rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.65rem;
+      color: var(--accent-primary);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .pain-point {
+      background: rgba(251, 191, 36, 0.1);
+      border-left: 4px solid var(--accent-amber);
+      padding: 0.85rem 1.1rem;
+      border-radius: 0 10px 10px 0;
+      margin: 0.9rem 0 1.2rem;
+      font-size: 0.95rem;
+    }
+
+    .pain-point strong {
+      color: var(--accent-amber);
+    }
+
+    .pro-tip {
+      background: rgba(52, 211, 153, 0.1);
+      border-left: 4px solid var(--accent-emerald);
+      padding: 0.9rem 1.15rem;
+      border-radius: 0 10px 10px 0;
+      margin-top: 1.25rem;
+      font-size: 0.94rem;
+    }
+
+    .pro-tip strong {
+      color: var(--accent-emerald);
+    }
+
+    .step-list {
+      list-style: none;
+      display: grid;
+      gap: 0.85rem;
+      margin-top: 1rem;
+    }
+
+    .step-item {
+      display: flex;
+      gap: 0.9rem;
+      align-items: flex-start;
+      background: var(--bg-secondary);
+      padding: 0.95rem 1.15rem;
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+    }
+
+    .step-num {
+      background: var(--accent-primary);
+      color: #0b0f19;
+      font-weight: 700;
+      font-size: 0.82rem;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 0.15rem;
+    }
+
+    /* Comparison Table */
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 1rem;
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+      background: var(--bg-secondary);
+    }
+
+    th, td {
+      padding: 0.85rem 1rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    th {
+      background: rgba(56, 189, 248, 0.08);
+      color: var(--accent-primary);
+      font-weight: 600;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Diagram Container */
+    .diagram-box {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 1.5rem;
+      margin: 1.1rem 0;
+      overflow-x: auto;
+      text-align: center;
+    }
+
+    .diagram-caption {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-top: 0.65rem;
+      text-align: center;
+    }
+
+    /* Code / Prompt Box */
+    .code-wrapper {
+      position: relative;
+      margin-top: 1rem;
+    }
+
+    pre {
+      background: var(--bg-code);
+      color: #e2e8f0;
+      padding: 1.25rem 1.35rem;
+      border-radius: 12px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.88rem;
+      line-height: 1.65;
+      overflow-x: auto;
+      border: 1px solid var(--border-color);
+      white-space: pre-wrap;
+    }
+
+    .copy-btn {
+      position: absolute;
+      top: 0.75rem;
+      right: 0.75rem;
+      background: rgba(255, 255, 255, 0.1);
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 0.35rem 0.75rem;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .copy-btn:hover {
+      background: var(--accent-primary);
+      color: #0b0f19;
+      border-color: var(--accent-primary);
+    }
+
+    /* YouTube Recommendations Grid */
+    .yt-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 1.4rem;
+    }
+
+    .yt-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-card);
+    }
+
+    .yt-video-container {
+      position: relative;
+      width: 100%;
+      padding-top: 56.25%;
+      background: #000;
+      display: block;
+      overflow: hidden;
+      text-decoration: none;
+    }
+
+    .yt-thumb {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s ease, filter 0.3s ease;
+    }
+
+    .yt-video-container:hover .yt-thumb {
+      transform: scale(1.04);
+      filter: brightness(0.85);
+    }
+
+    .yt-play-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(to top, rgba(0,0,0,0.65) 0%, rgba(0,0,0,0.15) 50%, rgba(0,0,0,0.15) 100%);
+    }
+
+    .yt-play-btn {
+      width: 68px;
+      height: 48px;
+      background: rgba(255, 0, 0, 0.92);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .yt-video-container:hover .yt-play-btn {
+      transform: scale(1.1);
+      background: #ff0000;
+    }
+
+    .yt-play-btn svg {
+      width: 26px;
+      height: 26px;
+      fill: #ffffff;
+      margin-left: 3px;
+    }
+
+    .yt-duration-badge {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      background: rgba(0, 0, 0, 0.85);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .yt-body {
+      padding: 1.4rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .yt-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 0.7rem;
+    }
+
+    .yt-tag {
+      font-size: 0.75rem;
+      padding: 0.2rem 0.6rem;
+      border-radius: 6px;
+      font-weight: 600;
+      background: rgba(129, 140, 248, 0.15);
+      color: var(--accent-secondary);
+    }
+
+    .yt-tag.fresh {
+      background: rgba(52, 211, 153, 0.15);
+      color: var(--accent-emerald);
+    }
+
+    .yt-title {
+      font-size: 1.12rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      line-height: 1.45;
+    }
+
+    .yt-meta {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 0.9rem;
+    }
+
+    .yt-takeaways {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 0.9rem 1.1rem;
+      font-size: 0.9rem;
+      margin-bottom: 1.15rem;
+      flex: 1;
+    }
+
+    .yt-takeaways ul {
+      padding-left: 1.15rem;
+      margin-top: 0.4rem;
+      color: var(--text-secondary);
+    }
+
+    .yt-takeaways li {
+      margin-bottom: 0.35rem;
+    }
+
+    .yt-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+      color: #fff;
+      font-weight: 600;
+      text-decoration: none;
+      padding: 0.65rem 1.1rem;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      transition: opacity 0.2s;
+    }
+
+    .yt-btn:hover {
+      opacity: 0.92;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+      border-top: 1px solid var(--border-color);
+      margin-top: 3rem;
+    }
+
+    @media (max-width: 640px) {
+      .hero h1 {
+        font-size: 1.45rem;
+      }
+      .card {
+        padding: 1.25rem;
+      }
+    }
+
+    /* Mobile & Device Viewport Override Support (iPhone 15: 393px, iPhone 15 Pro Max: 430px) */
+    html[data-view-mode="mobile"] body {
+      font-size: 15px;
+      line-height: 1.68;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    html[data-view-mode="mobile"] .navbar {
+      padding: 0.65rem 0.95rem;
+      padding-top: max(0.65rem, env(safe-area-inset-top));
+    }
+
+    html[data-view-mode="mobile"] .brand {
+      font-size: 0.96rem;
+      gap: 0.5rem;
+    }
+
+    html[data-view-mode="mobile"] .brand-icon {
+      width: 28px;
+      height: 28px;
+      font-size: 0.8rem;
+    }
+
+    html[data-view-mode="mobile"] .btn-outline {
+      padding: 0.35rem 0.65rem;
+      font-size: 0.78rem;
+    }
+
+    html[data-view-mode="mobile"] .container {
+      padding: 1.1rem 0.95rem 3.5rem;
+    }
+
+    html[data-view-mode="mobile"] .hero {
+      padding: 1.25rem 1.15rem;
+      border-radius: 14px;
+      margin-bottom: 1.35rem;
+    }
+
+    html[data-view-mode="mobile"] .hero h1 {
+      font-size: 1.32rem;
+      line-height: 1.4;
+    }
+
+    html[data-view-mode="mobile"] .hero p {
+      font-size: 0.92rem;
+    }
+
+    html[data-view-mode="mobile"] .kpi-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.65rem;
+      margin-bottom: 1.65rem;
+    }
+
+    html[data-view-mode="mobile"] .kpi-card {
+      padding: 0.85rem 0.9rem;
+      border-radius: 12px;
+    }
+
+    html[data-view-mode="mobile"] .kpi-value {
+      font-size: 0.96rem;
+    }
+
+    html[data-view-mode="mobile"] .kpi-sub {
+      font-size: 0.76rem;
+      line-height: 1.4;
+    }
+
+    html[data-view-mode="mobile"] .section-header h2 {
+      font-size: 1.15rem;
+      line-height: 1.38;
+    }
+
+    html[data-view-mode="mobile"] .card {
+      padding: 1.15rem 1.05rem;
+      border-radius: 14px;
+    }
+
+    html[data-view-mode="mobile"] .card h3 {
+      font-size: 1.05rem;
+    }
+
+    html[data-view-mode="mobile"] .step-item {
+      padding: 0.8rem 0.9rem;
+      gap: 0.7rem;
+      font-size: 0.9rem;
+    }
+
+    html[data-view-mode="mobile"] .diagram-box {
+      padding: 0.85rem 0.5rem;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    html[data-view-mode="mobile"] pre {
+      font-size: 0.8rem;
+      padding: 2.3rem 0.9rem 1rem;
+    }
+
+    html[data-view-mode="mobile"] .yt-grid {
+      grid-template-columns: 1fr;
+      gap: 1.1rem;
+    }
+
+    html[data-view-mode="mobile"] .yt-body {
+      padding: 1.1rem 1.05rem;
+    }
+
+    @media (max-width: 640px) {
+      .navbar {
+        padding: 0.65rem 0.95rem;
+        padding-top: max(0.65rem, env(safe-area-inset-top));
+      }
+      .container {
+        padding: 1.1rem 0.95rem 3.5rem;
+      }
+      .hero {
+        padding: 1.25rem 1.15rem;
+      }
+      .hero h1 {
+        font-size: 1.32rem;
+      }
+      .kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.65rem;
+      }
+      .card {
+        padding: 1.15rem 1.05rem;
+      }
+      .yt-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation (Automatically hidden when embedded inside index.html iframe) -->
+  <nav class="navbar" id="postNavbar">
+    <a href="../index.html" target="_top" class="brand">
+      <div class="brand-icon">AI</div>
+      <span>政峰AI學習站</span>
+    </a>
+    <div class="nav-actions">
+      <a href="../index.html" target="_top" class="btn-outline" id="backToHubBtn">📚 歷史學習入口</a>
+      <button class="btn-outline" id="themeToggle" onclick="toggleTheme()">☀️ 切換淺色</button>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- Hero Header -->
+    <header class="hero">
+      <div class="hero-meta">
+        <span class="badge">📅 2026-12-11（週五）</span>
+        <span class="badge level">🎯 入門至進階：反駁式診斷 ＆ 本機極速知識搜尋</span>
+        <span class="badge friday">🎬 附週五 YouTube 雙精選專欄</span>
+      </div>
+      <h1>別再被 AI 編的「合理故事」騙了！ACH 競爭假設反駁矩陣診斷術 ＆「SQLite FTS5 × AI 查詢擴展」單檔零向量庫搜尋引擎指南</h1>
+      <p>
+        今天解決兩個職場與開發高頻痛點：第一，當業績下滑或系統出錯時，AI 總是挑一個聽起來最順耳的理由開始說故事——我們用情報界經典的 <strong>ACH 競爭假設分析矩陣</strong>，教 AI 改用「證據反駁法」抓出真兇；第二，想搜尋上千份個人筆記、報價單或除錯紀錄卻不想開 Docker 架設昂貴的向量資料庫？只要用 Python 內建單檔 <strong>SQLite FTS5 搭配 AI 關鍵字擴展</strong>，免伺服器、零 API 索引費就能達成毫秒級精準檢索！
+      </p>
+    </header>
+
+    <!-- Quick KPI Overview -->
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Prompt 診斷術</div>
+        <div class="kpi-value">ACH 反駁矩陣</div>
+        <div class="kpi-sub">從「找理由附和」升級為「證據淘汰賽」抓出真兇</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">本機知識搜尋</div>
+        <div class="kpi-value">SQLite FTS5 × AI</div>
+        <div class="kpi-sub">單一 .db 檔案＋BM25 排序，零向量庫維運成本</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">繁中檢索關鍵</div>
+        <div class="kpi-value">Trigram ＋ 查詢擴展</div>
+        <div class="kpi-sub">用同義詞補丁破解中文斷詞與 2 字短詞漏檢地雷</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">週五雙精選影音</div>
+        <div class="kpi-value">PAPAYA ＋ PanSci</div>
+        <div class="kpi-sub">Claude Skill 省下生圖費 ＆ ASIC 挑戰輝達 GPU 戰局</div>
+      </div>
+    </section>
+
+    <!-- Section 1: Deep Dive 1 -->
+    <section class="section">
+      <div class="section-header">
+        <span>🕵️</span>
+        <h2>今日實戰主題一：ACH 競爭假設分析矩陣（Analysis of Competing Hypotheses）——用「淘汰法」破解 AI 敘事編造病</h2>
+      </div>
+
+      <div class="card">
+        <h3>為什麼問 AI「為什麼業績掉／程式為什麼慢」，它總是給你一個聽起來很像真的錯誤答案？</h3>
+        <p>
+          當你把一份異常報表、客訴紀錄或系統錯誤丟給 AI 問：「你覺得造成這個問題的主因是什麼？」時，語言模型天生的「接龍機制」會迅速鎖定一個最常見的劇本（例如「因為廣告素材疲乏」或「因為資料庫連線池滿了」），接著開始<strong>只挑選支持這個說法的線索</strong>，把矛盾的數據輕描淡寫帶過。這在心理學上叫做<strong>確認偏誤（Confirmation Bias）與敘事謬誤</strong>——AI 不是在破案，而是在為第一個想到的假設寫辯護詞！
+        </p>
+
+        <div class="pain-point">
+          <strong>💡 一句話痛點破解：</strong> 不要問 AI「哪個原因最可能」，因為找支持理由太容易了；改用美國情報分析專家 Richards Heuer 創立的 <strong>ACH（競爭假設分析法）</strong>，強迫 AI 同時列出 4 個互斥假設，再用「<strong>證據能不能推翻這個假設</strong>」來做淘汰賽——<strong>剩下來最難被推翻的那個，才是真正元兇！</strong>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>診斷提問模式</th>
+                <th>AI 的思考行為</th>
+                <th>容易出現的盲點</th>
+                <th>適用場景</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>直接問原因（單點歸因）</strong></td>
+                <td>快速挑選機率最高的單一劇本並自圓其說</td>
+                <td>極度容易受提問者暗示影響，忽略反例證據</td>
+                <td>已知常見常識問題，不適合複雜異常排查</td>
+              </tr>
+              <tr>
+                <td><strong>列 5 個可能原因（發散清單）</strong></td>
+                <td>把所有教科書原因條列出來，缺乏證據交叉比對</td>
+                <td>看起來很全面，但沒告訴你哪個該優先淘汰、下一步查什麼</td>
+                <td>初期腦力激盪收集線索</td>
+              </tr>
+              <tr>
+                <td><strong>ACH 競爭假設反駁矩陣</strong></td>
+                <td><strong>建立「證據 × 假設」矛盾表，專門扣分淘汰不相容假設</strong></td>
+                <td><strong>對抗確認偏誤，主動找出「能一錘定音的關鍵測試指標」</strong></td>
+                <td><strong>轉換率異常診斷、線上 Bug 根因追查、競品動向研判</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Mermaid Diagram 1 -->
+        <div class="diagram-box">
+          <pre class="mermaid">
+flowchart LR
+    E["📌 彙整現場證據\n數據指標 / 日誌 / 客訴事實"] --> H["🎭 強制生成 4 個互斥假設\nH1 外部環境 / H2 產品流程\nH3 技術故障 / H4 統計口徑失真"]
+    H --> M["📊 建立 ACH 反駁矩陣\n逐一檢驗: 若證據為真\n能推翻(I)哪幾個假設？"]
+    M --> S["✂️ 淘汰賽計分\n計算每個假設被直接推翻(I)的次數\n剔除不合邏輯的假說"]
+    S --> C["🎯 鎖定關鍵鑑別測試\n指出只需補查哪 1 筆數據\n即可淘汰僅存的競爭對手"]
+          </pre>
+          <div class="diagram-caption">圖 1：ACH 競爭假設分析矩陣——從「找證據護航」反轉為「用反例淘汰」的 AI 診斷流程</div>
+        </div>
+
+        <h3 style="margin-top: 1.3rem;">Step-by-step 四步驟落地：讓 AI 化身冷靜刑警而非公關寫手</h3>
+        <ul class="step-list">
+          <li class="step-item">
+            <div class="step-num">1</div>
+            <div>
+              <strong>第一步（強制列出 4 個互斥假設，必含「量測假警報」）：</strong> 要求 AI 禁止先下結論，必須先提出 4 個彼此競爭的解釋，其中規定第 4 個假設（H4）永遠保留給<strong>「數據統計口徑改變／埋點漏抓／樣本偏差等假警報」</strong>——這往往能救你免於白忙一場。
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">2</div>
+            <div>
+              <strong>第二步（只餵原始觀察事實，把主觀猜測抽離）：</strong> 把你觀察到的現象編號成 <code>E1, E2, E3...</code>（例如：<code>E1：週二起自然流量沒變，但結帳頁跳出率增 18%</code>；<code>E2：iOS 佔比異常下滑，Android 正常</code>）。注意：先不要把你猜的原因告訴 AI，免得它順著你講。
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">3</div>
+            <div>
+              <strong>第三步（繪製「證據 × 假設」矛盾計分表）：</strong> 要求 AI 產出一張 Markdown 矩陣表格，每一格只能填入 <code>C（相容）</code>、<code>I（不相容／反駁）</code> 或 <code>N（無關）</code>，並寫出一句理由。關鍵心法：<strong>我們只看總計有幾個 <code>I</code>！</strong> 只要出現 1 個硬傷級的 <code>I</code>（例如若原因為廣告疲乏，不可能只有 iOS 用戶跳出率飆高），該假設就直接重傷淘汰。
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">4</div>
+            <div>
+              <strong>第四步（指定「高鑑別度補查測試」）：</strong> 淘汰到最後通常會剩下 1～2 個還沒被推翻的假設。請 AI 明確回答：「所有人都一樣相容的證據沒有鑑別力；請告訴我<strong>下一步只需要去查哪 1 筆真實數據或 Log</strong>，就能把這最後兩個假設一刀劈開？」
+            </div>
+          </li>
+        </ul>
+
+        <div class="pro-tip">
+          <strong>📌 為什麼「看 I 不看 C」威力這麼大？</strong><br>
+          舉例：餐廳營業額掉 20%，「下雨」與「廚師換人」都跟營業額下跌相容（都是 <code>C</code>），但當你發現「外送平台訂單沒掉，只有內用掉」這條證據時，<code>外送沒掉</code> 就成了檢驗「廚師換人」的強力反證（<code>I</code>），立刻把團隊從錯誤的檢討方向拉回來！
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Deep Dive 2 -->
+    <section class="section">
+      <div class="section-header">
+        <span>🗄️</span>
+        <h2>今日實戰主題二：SQLite FTS5 × AI 查詢擴展——單檔打造毫秒級「零向量庫」個人知識搜尋引擎</h2>
+      </div>
+
+      <div class="card">
+        <h3>90% 的個人筆記與開發文件庫，根本不需要開 Docker 架設向量資料庫！</h3>
+        <p>
+          之前我們學過企業級 RAG 與 GraphRAG，但很多個人工作者或開發者想為自己的 500 份 Markdown 筆記、Prompt 庫、客戶會議紀要或歷史報價單做一個「秒找關鍵片段」的系統時，往往被勸退在安裝向量資料庫（Qdrant / Chroma）、切塊調參，以及每筆資料都要先花 Embedding API 費用計算向量上。更尷尬的是，純向量語意搜尋常常<strong>搜不到精準的型號、錯誤碼（如 <code>ERR_409</code>）或人名</strong>！
+        </p>
+        <p style="margin-top: 0.75rem;">
+          其實 Python 標準函式庫內建的 <strong>SQLite</strong> 早就有殺手級全文檢索引擎 <strong>FTS5（Full-Text Search 5）</strong> 與工業級相關度演算法 <strong>BM25</strong>，甚至內建支援繁體中文子字串的 <code>trigram</code> 分詞器！把「確定性毫秒級檢索」交給單一 <code>.db</code> 檔案，再讓 AI 在搜尋前先做<strong>「意圖查詢擴展（Query Expansion）」</strong>與搜尋後的<strong>「片段精讀回答」</strong>，就能零伺服器費跑出神級搜尋體驗！
+        </p>
+
+        <div class="pain-point">
+          <strong>💡 一句話痛點破解：</strong> 讓 SQLite FTS5 負責 <strong>1 毫秒找出含關鍵字與同義詞的真實段落（零幻覺）</strong>，讓 AI 負責在前後兩端「把口語問題翻譯成多組檢索關鍵字」並「整合命中片段回答」——<strong>1 個檔案帶着走、離線也能用、精準度還常贏過純向量 RAG！</strong>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>本機知識檢索方案</th>
+                <th>部署與外部依賴</th>
+                <th>型號 / 專有名詞 / 報錯碼命中率</th>
+                <th>口語同義詞搜尋能力</th>
+                <th>適合場景</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>資料夾硬翻 / <code>grep</code></strong></td>
+                <td>免安裝，但跨數百檔案掃描較慢</td>
+                <td>高（純字面匹配）</td>
+                <td>零（差一個字就找不到）</td>
+                <td>少量程式碼文字比對</td>
+              </tr>
+              <tr>
+                <td><strong>純向量資料庫（Vector RAG）</strong></td>
+                <td>需套件依賴與計算 Embedding 向量</td>
+                <td>偏弱（專有名詞與數字常失焦）</td>
+                <td>高（語意相近就能找到）</td>
+                <td>數十萬筆大型知識庫</td>
+              </tr>
+              <tr>
+                <td><strong>SQLite FTS5 ＋ AI 查詢擴展</strong></td>
+                <td><strong>零外部依賴（Python 內建單一 .db 檔）</strong></td>
+                <td><strong>極高（BM25 精準計分＋高亮片段）</strong></td>
+                <td><strong>高（AI 先自動補齊 5 組同義詞）</strong></td>
+                <td><strong>個人第二大腦、Prompt 庫、MCP 本地工具</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Mermaid Diagram 2 -->
+        <div class="diagram-box">
+          <pre class="mermaid">
+flowchart TD
+    Q["💬 使用者口語提問\n例如: 上次客戶抱怨無法開發票怎麼解？"] --> Exp["🧠 階段一: AI 查詢擴展 (Query Expansion)\n將口語轉成 OR 關鍵字組:\n統一編號 OR 稅籍 OR 發票開立 OR ERR_INV"]
+    Exp --> FTS["⚡ 階段二: SQLite FTS5 本地引擎 (<5ms)\n使用 trigram 分詞與 bm25() 排序\n抽出 Top 8 原文 snippet() 片段"]
+    FTS --> Check{"🔎 2 字短詞是否命中？\n例如: 報價 / 發票"}
+    Check -- "trigram 需 >=3 字元" --> Fallback["🛟 自動降級 LIKE 備援\n確保 2 字短詞不漏網"]
+    Check -- "已命中足夠段落" --> Synth["✨ 階段三: AI 帶引文合成\n附上檔名與段落位置輸出解答"]
+    Fallback --> Synth
+          </pre>
+          <div class="diagram-caption">圖 2：SQLite FTS5 × AI 查詢擴展的「混合零幻覺本機檢索」運作架構</div>
+        </div>
+
+        <h3 style="margin-top: 1.3rem;">Step-by-step 四步驟實戰（含繁體中文 <code>trigram</code> 必踩地雷解法）</h3>
+        <ul class="step-list">
+          <li class="step-item">
+            <div class="step-num">1</div>
+            <div>
+              <strong>第一步：建立啟用 <code>trigram</code> 分詞器的 FTS5 虛擬資料表：</strong>
+              英文預設以空白斷詞，但繁體中文沒有空白！只要在建表時加上 <code>tokenize="trigram"</code>（Python 內建 SQLite 3.34+ 原生支援），不需裝任何第三方中文斷詞庫，就能自動把「<code>政峰AI學習站</code>」切成連續 3 字元索引，實現毫秒級任意中文字串模糊匹配與 <code>bm25()</code> 權重排序。
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">2</div>
+            <div>
+              <strong>第二步：避開「2 字短詞搜尋空窗期」護欄：</strong>
+              這是工程師實戰最容易踩的坑！<code>trigram</code> 索引最少需要 <strong>3 個字元</strong>（例如搜「<code>資料庫</code>」OK，但直接用 FTS5 <code>MATCH</code> 搜「<code>發票</code>」只有 2 個字可能傳回 0 筆）。解法超簡單：在查詢函式寫一條規則——<strong>詞長 &gt;= 3 字元走 <code>FTS5 MATCH</code> 極速排序，詞長 &lt;= 2 字元自動降級成 <code>LIKE '%詞%'</code> 補抓</strong>，雙保險絕不漏檢！
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">3</div>
+            <div>
+              <strong>第三步：加上 AI 查詢擴展（Query Expansion）彌補「叫法不同」：</strong>
+              使用者問「<em>怎麼讓網頁不要破版</em>」，但筆記裡寫的卻是「<em>RWD 響應式、viewport、水平溢出</em>」。在進 SQLite 前，先請極輕量快速模型（或在本機跑的小模型）把原問句展開成 <code>5～8 個精確同義關鍵字</code>，用 <code>OR</code> 組合送進資料庫，就能同時吃到「精準字面命中」與「語意聯想」雙重紅利。
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">4</div>
+            <div>
+              <strong>第四步：用 <code>snippet()</code> 只回傳命中前後文，省下 90% Token 並直接接上 MCP：</strong>
+              不要把整份 20 頁的命中文件都塞給 AI！用 SQLite 內建的 <code>snippet(docs, 1, '【', '】', '...', 24)</code> 函式，資料庫會自動幫你裁出關鍵字前後各二十幾個字元的精華摘要。這個單檔 Python 腳本甚至可以直接包裝成前幾天學過的 <strong>FastMCP 工具</strong>，讓 Claude 或 Cursor 隨時毫秒查閱你的全部私有筆記！
+            </div>
+          </li>
+        </ul>
+
+        <div class="pro-tip">
+          <strong>📌 極簡 SQL 參考模板（標準庫 <code>sqlite3</code> 直接可用）：</strong><br>
+          <code>CREATE VIRTUAL TABLE notes_fts USING fts5(path UNINDEXED, title, body, tokenize="trigram");</code><br>
+          查詢時搭配 <code>SELECT path, title, snippet(notes_fts, 2, '【', '】', '...', 20) FROM notes_fts WHERE notes_fts MATCH ? ORDER BY bm25(notes_fts, 0.0, 3.0, 1.0) LIMIT 8;</code>（把標題權重調成內文的 3 倍，排序立刻專業起來！）。
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Micro-Action & Prompt -->
+    <section class="section">
+      <div class="section-header">
+        <span>💡</span>
+        <h2>今日 5 分鐘實戰練習（Micro-Action）：雙模式「ACH 反駁診斷師 ＆ SQLite FTS5 本機搜尋引擎生成器」</h2>
+      </div>
+
+      <div class="card">
+        <h3>二選一立刻開跑：5 分鐘拆穿棘手問題的假原因，或一鍵生出你的單檔知識搜尋工具！</h3>
+        <p>
+          點擊右上角複製下方模板，依你今天的需求保留 <strong>模式 A（ACH 競爭假設反駁矩陣診斷）</strong> 或 <strong>模式 B（Python + SQLite FTS5 單檔知識搜尋器生成器）</strong>，貼入 ChatGPT、Claude 或 Gemini 即可立刻上手：
+        </p>
+
+        <div class="code-wrapper">
+          <button class="copy-btn" onclick="copyPrompt(this)">📋 複製 Prompt</button>
+          <pre id="dailyPrompt">【任務模式選擇】（請依需求保留「模式 A」或「模式 B」）
+
+=== 模式 A：ACH 競爭假設分析矩陣（反駁淘汰診斷師） ===
+你是一位受過情報分析訓練的資深系統與商業診斷顧問。請嚴格採用 **ACH（Analysis of Competing Hypotheses）競爭假設分析法** 來排查我的異常問題，**嚴禁只挑一個順耳的原因並找理由護航**。
+
+&lt;case_facts&gt;
+- 觀察到的異常現象：[例如：近兩週產品註冊轉換率維持正常，但付費完成率從 12% 掉到 7%]
+- 已知的客觀證據清單（請編號 E1, E2...）：
+  - E1：[例如：手機端下滑最明顯，桌機端幾乎沒變]
+  - E2：[例如：客服反映少數用戶刷卡頁轉圈逾時，但金流商後台顯示成功率正常]
+  - E3：[例如：上週三曾發布過一次新版結帳頁微調]
+&lt;/case_facts&gt;
+
+【強制分析步驟（繁體中文）】
+1. **提出 4 個互斥假設（H1～H4）**：先不要評分；H4 必須保留給「數據統計口徑失真／埋點異常等假警報」。
+2. **繪製 ACH 證據反駁矩陣表格**：橫軸為 H1～H4，縱軸為 E1～E3（如有缺漏可補充建議查證的證據項）。每一格只填入 `I（不相容/直接反駁）`、`C（相容）` 或 `N（無關）` 並附 10 字內理由。
+3. **淘汰賽計分與結算**：統計每個假設被 `I` 反駁的次數，優先淘汰被直接反駁的假設。
+4. **一錘定音測試（Crucial Test）**：針對沒被淘汰的最後 1～2 個假設，告訴我「下一步只要查哪 1 筆具體數據或日誌」，就能徹底分出真兇。
+
+--------------------------------------------------
+
+=== 模式 B：SQLite FTS5 × 查詢擴展「單檔零向量庫搜尋器」生成器 ===
+你是一位精通 Python 標準庫與本機資料庫效能調校的資深工程師。請幫我用 **零外部強制依賴（僅用 Python 內建 sqlite3 + pathlib）** 寫出一支可透過 `python3 search_kb.py` 直接執行的單檔工具，將我指定的資料夾建立成毫秒級全文檢索知識庫。
+
+&lt;kb_requirements&gt;
+- 目標索引資料夾路徑：[例如：./notes 或我的 Obsidian / 工作筆記資料夾]
+- 支援的檔案格式：[例如：.md, .txt]
+- 我最常搜尋的語言與內容型態：[例如：繁體中文工作筆記、英文技術報錯碼、專案名稱]
+&lt;/kb_requirements&gt;
+
+【強制實作規格】
+1. **繁體中文 FTS5 索引**：使用 `tokenize="trigram"` 建立 `FTS5` 虛擬資料表，並實作「檔案修改時間（mtime）比對增量更新」，沒改動的檔案不重複寫入。
+2. **2 字短詞防漏網護欄**：在搜尋函式中自動判斷——長度 &gt;= 3 字元的查詢詞走 `FTS5 MATCH` 搭配 `bm25()` 排序（標題權重 3.0、內文 1.0）並回傳 `snippet()` 高亮片段；長度 &lt;= 2 字元的短詞自動降級為 `LIKE` 備援搜尋，確保繁中兩字詞（如「報價」「發票」）絕不回傳 0 筆。
+3. **AI 查詢擴展接軌設計**：附帶一個可選的 `--expand`（或示範 Prompt）架構說明，示範如何讓 AI 先把口語問題轉成 5 組 `OR` 同義關鍵字再送入 SQLite。
+4. **附上 3 分鐘上手步驟**：告訴我如何建索引、如何下查詢指令，以及未來如何把這支腳本接上 MCP 工具。</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Friday Special YouTube Recommendations -->
+    <section class="section">
+      <div class="section-header">
+        <span>🎬</span>
+        <h2>【週五限定專欄】本週中文 AI YouTube 雙精選（近半年內發布・10~25 分鐘乾貨）</h2>
+      </div>
+      <p style="color: var(--text-secondary); margin-bottom: 1.25rem;">
+        嚴格篩選<strong>過去 6 個月內（2026 年下半年）上傳</strong>、繁體中文發音且片長介於 10～25 分鐘的高含金量影片，一則手把手帶你用 Claude Skill 串接 API 省下高額生圖與影片訂閱費，一則帶你看懂近期 AI 晶片戰局「ASIC 陣營能否挑戰輝達 GPU 霸權」：
+      </p>
+
+      <div class="yt-grid">
+        <!-- Video 1: Type 1 (Tool & Workflow Practical Tutorial) -->
+        <article class="yt-card">
+          <a href="https://www.youtube.com/watch?v=WyJJFzbdjuY" target="_blank" rel="noopener" class="yt-video-container" title="點擊前往 YouTube 觀看影片">
+            <img class="yt-thumb" src="https://i.ytimg.com/vi/WyJJFzbdjuY/hqdefault.jpg" alt="我用一個 Claude Skill (技能) 省下了所有生成圖片和影片的訂閱費用！每個月現省上千元！" />
+            <div class="yt-play-overlay">
+              <div class="yt-play-btn">
+                <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              </div>
+              <span class="yt-duration-badge">13:17</span>
+            </div>
+          </a>
+          <div class="yt-body">
+            <div class="yt-tags">
+              <span class="yt-tag">類型 1｜工具與應用實操教學</span>
+              <span class="yt-tag fresh">🔥 15.0 萬次觀看・2026-08 發布</span>
+            </div>
+            <div class="yt-title">我用一個 Claude Skill (技能) 省下了所有生成圖片和影片的訂閱費用！每個月現省上千元！</div>
+            <div class="yt-meta">📺 頻道：PAPAYA 電腦教室 ｜ ⏱️ 片長：13 分 17 秒 ｜ 📅 2026-08-09 發布</div>
+            <div class="yt-takeaways">
+              <strong>📌 為什麼推薦這支影片：</strong>
+              <ul>
+                <li><strong>把月費變按量計費的極致省錢實戰：</strong> 許多人為了偶爾生圖或生影片同時訂閱好幾個平台，PAPAYA 老師示範用 Claude Skill 串接 FAL AI 按次計費 API，讓 AI 不只幫你寫好提示詞，還能直接在本地資料夾產出圖影成品甚至改造成桌面 App！</li>
+                <li><strong>時間軸重點：</strong>
+                  <br>• <code>00:00</code> 設定專案資料夾與 <code>01:48</code> 取得 FAL AI 金鑰
+                  <br>• <code>04:25</code> 建立生成圖片技能 ＆ <code>07:15</code> 自動優化提示詞
+                  <br>• <code>08:20</code> 加入生成影片技能
+                  <br>• <code>11:13</code> <strong>進階改造：將技能封裝成桌面版 App</strong>
+                </li>
+              </ul>
+            </div>
+            <a href="https://www.youtube.com/watch?v=WyJJFzbdjuY" target="_blank" rel="noopener" class="yt-btn">
+              ▶️ 前往 YouTube 觀看完整影片
+            </a>
+          </div>
+        </article>
+
+        <!-- Video 2: Type 3 (AI Tech News & Trend Deep Commentary) -->
+        <article class="yt-card">
+          <a href="https://www.youtube.com/watch?v=817dP-UVBjs" target="_blank" rel="noopener" class="yt-video-container" title="點擊前往 YouTube 觀看影片">
+            <img class="yt-thumb" src="https://i.ytimg.com/vi/817dP-UVBjs/hqdefault.jpg" alt="GPU 快被取代了？ASIC 陣營有誰能與輝達一戰？" />
+            <div class="yt-play-overlay">
+              <div class="yt-play-btn">
+                <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              </div>
+              <span class="yt-duration-badge">15:43</span>
+            </div>
+          </a>
+          <div class="yt-body">
+            <div class="yt-tags">
+              <span class="yt-tag">類型 3｜AI 科技新聞與趨勢深度評論</span>
+              <span class="yt-tag fresh">🔥 24.9 萬次觀看・2026-12-03（上週最新！）</span>
+            </div>
+            <div class="yt-title">GPU 快被取代了？ASIC 陣營有誰能與輝達一戰？</div>
+            <div class="yt-meta">📺 頻道：PanSci 泛科學 ｜ ⏱️ 片長：15 分 43 秒 ｜ 📅 2026-12-03 發布</div>
+            <div class="yt-takeaways">
+              <strong>📌 為什麼推薦這支影片：</strong>
+              <ul>
+                <li><strong>用白話科學看懂 AI 算力硬體戰局：</strong> 為什麼各大科技巨頭紛紛想擺脫對通用型 GPU 的單一依賴？泛科學從晶片架構出發，拆解通用型 GPU 與客製化晶片（ASIC）在 AI 訓練與推論階段的能效、成本與生態系差異。</li>
+                <li><strong>核心看點整理：</strong>
+                  <br>• 剖析 NVIDIA CUDA 生態護城河為何難以撼動
+                  <br>• 盤點雲端巨頭（Google TPU、AWS Trainium/Inferentia、Meta 自研晶片）與專攻推論加速的晶片挑戰者（Groq、Etched 等）如何分食推論市場
+                  <br>• 理解硬體演進對未來 AI 模型推論降本與回應速度的實質影響
+                </li>
+              </ul>
+            </div>
+            <a href="https://www.youtube.com/watch?v=817dP-UVBjs" target="_blank" rel="noopener" class="yt-btn">
+              ▶️ 前往 YouTube 觀看完整影片
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>政峰AI學習站 Daily AI Learning Hub • 為您量身打造的專屬知識庫</p>
+  </footer>
+
+  <script>
+    // Theme toggle with localStorage persistence
+    function applyPostViewMode(mode) {
+      const effective = (mode === 'auto')
+        ? (window.innerWidth <= 820 ? 'mobile' : 'desktop')
+        : mode;
+      document.documentElement.setAttribute('data-view-mode', effective);
+      const vBtn = document.getElementById('viewModeToggle');
+      if (vBtn) {
+        vBtn.innerHTML = effective === 'mobile' ? '💻 電腦版' : '📱 手機版';
+      }
+    }
+
+    function togglePostViewMode() {
+      const cur = document.documentElement.getAttribute('data-view-mode') || 'desktop';
+      const next = cur === 'mobile' ? 'desktop' : 'mobile';
+      localStorage.setItem('ai-hub-view-mode', next);
+      applyPostViewMode(next);
+    }
+
+    function applyTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      localStorage.setItem('ai-hub-theme', theme);
+      const btn = document.getElementById('themeToggle');
+      if (btn) {
+        btn.innerHTML = theme === 'dark' ? '☀️ 切換淺色' : '🌙 切換深色';
+      }
+    }
+
+    function toggleTheme() {
+      const current = document.documentElement.getAttribute('data-theme') || 'dark';
+      const next = current === 'dark' ? 'light' : 'dark';
+      applyTheme(next);
+    }
+
+    // Initialize saved theme (default dark) & detect if inside index.html iframe
+    (function () {
+      const saved = localStorage.getItem('ai-hub-theme') || 'dark';
+      applyTheme(saved);
+      applyPostViewMode('auto');
+      window.addEventListener('resize', () => applyPostViewMode('auto'));
+      if (window.self !== window.top) {
+        const nav = document.getElementById('postNavbar');
+        if (nav) nav.style.display = 'none';
+      }
+      window.addEventListener('storage', (e) => {
+        if (e.key === 'ai-hub-theme' && e.newValue) {
+          applyTheme(e.newValue);
+        }
+        if (e.key === 'ai-hub-view-mode' && e.newValue) {
+          applyPostViewMode(e.newValue);
+        }
+      });
+    })();
+
+    // Copy Prompt helper
+    function copyPrompt(btn) {
+      const text = document.getElementById('dailyPrompt').innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        const original = btn.innerHTML;
+        btn.innerHTML = '✅ 已複製！';
+        setTimeout(() => { btn.innerHTML = original; }, 2000);
+      });
+    }
+  </script>
+</body>
+</html>
