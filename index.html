@@ -777,7 +777,7 @@
 
     <div class="topbar-right">
       <button class="action-btn qr-btn-desktop" onclick="toggleQrModal(true)" title="手機掃碼連線">📲 手機外網連線</button>
-      <a id="openNewTabLink" href="posts/2026-12-11.html" target="_blank" class="action-btn" title="在新分頁單獨開啟">↗ 單頁</a>
+      <a id="openNewTabLink" href="posts/2026-12-12.html" target="_blank" class="action-btn" title="在新分頁單獨開啟">↗ 單頁</a>
       <button class="action-btn" id="hubThemeBtn" onclick="toggleHubTheme()">☀️ 淺色</button>
     </div>
   </header>
@@ -847,18 +847,18 @@
 
         <div class="sidebar-footer">
           <span>🕗 每日 20:00 自動更新</span>
-          <span id="postCount">共 40 篇</span>
+          <span id="postCount">共 41 篇</span>
         </div>
       </aside>
 
       <!-- Right / Full Main Content Frame -->
       <section class="viewer">
         <div class="viewer-toolbar">
-          <span class="current-post-label" id="currentPostLabel">正在閱讀：2026-12-11（週五）｜別再被 AI 編的「合理故事」騙了！ACH 競爭假設反駁矩陣診斷術 ＆「SQLite FTS5 × AI 查詢擴展」單檔零向量庫搜尋引擎指南</span>
+          <span class="current-post-label" id="currentPostLabel">正在閱讀：2026-12-12（週六）｜別再讓 AI 寫出「一定跳票的夢幻排程」與「過時瞎猜的串接碼」！WBS × 關鍵路徑防爆表排程術 ＆ OpenAPI 契約驅動零幻覺串接流</span>
         </div>
 
         <div class="iframe-scroll-wrapper" id="iframeWrapper">
-          <iframe id="contentFrame" src="posts/2026-12-11.html" title="Daily AI Learning Content" scrolling="yes"></iframe>
+          <iframe id="contentFrame" src="posts/2026-12-12.html" title="Daily AI Learning Content" scrolling="yes"></iframe>
         </div>
 
         <!-- Mobile Bottom Navigation Bar (For iPhone 15 / 15 Pro Max Thumb Reach) -->
@@ -892,6 +892,14 @@
 
     // Daily posts manifest — updated automatically by the daily 20:00 automation
     const POSTS = [
+      {
+        date: "2026-12-12（週六）",
+        title: "別再讓 AI 寫出「一定跳票的夢幻排程」與「過時瞎猜的串接碼」！WBS × 關鍵路徑防爆表排程術 ＆ OpenAPI 契約驅動零幻覺串接流",
+        summary: "破解請 AI 排專案時程總產出忽略卡關依賴與等待時間的「樂觀流水帳」，以及請 AI 寫外部 API 串接程式時憑舊記憶瞎編過時 SDK 參數與錯欄位的兩大實戰痛點！深入拆解「WBS 顆粒化拆解 ➔ 分離實作與外部等待 ➔ 紅燈關鍵路徑 (CPM) 計算 ➔ PERT 三點估算緩衝」防爆表排程術；並手把手示範「鎖定最新 OpenAPI/官方文件 ➔ 一行 curl 實彈探針拿真實 JSON ➔ 樣本驅動生成 Pydantic 契約與分頁重試」零幻覺 API 整合流。",
+        path: "posts/2026-12-12.html",
+        hasYoutube: false,
+        tags: ["WBS", "關鍵路徑", "CPM", "專案排程", "OpenAPI", "curl探針", "Pydantic", "API串接"]
+      },
       {
         date: "2026-12-11（週五）",
         title: "別再被 AI 編的「合理故事」騙了！ACH 競爭假設反駁矩陣診斷術 ＆「SQLite FTS5 × AI 查詢擴展」單檔零向量庫搜尋引擎指南",
