@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>2026-12-13｜政峰AI學習站 Daily AI Learning Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script type="module">
+    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+    window.mermaid = mermaid;
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: document.documentElement.getAttribute('data-theme') === 'light' ? 'default' : 'dark',
+      securityLevel: 'loose',
+      fontFamily: '"Noto Sans TC", "Inter", sans-serif'
+    });
+  </script>
+  <style>
+    :root[data-theme="dark"] {
+      --bg-primary: #0b0f19;
+      --bg-secondary: #111827;
+      --bg-card: #161f33;
+      --bg-card-hover: #1e2942;
+      --bg-code: #090d16;
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --border-color: #1e293b;
+      --accent-primary: #38bdf8;
+      --accent-secondary: #818cf8;
+      --accent-emerald: #34d399;
+      --accent-amber: #fbbf24;
+      --accent-rose: #fb7185;
+      --badge-bg: rgba(56, 189, 248, 0.12);
+      --shadow-card: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+    }
+
+    :root[data-theme="light"] {
+      --bg-primary: #f8fafc;
+      --bg-secondary: #ffffff;
+      --bg-card: #ffffff;
+      --bg-card-hover: #f1f5f9;
+      --bg-code: #0f172a;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --border-color: #e2e8f0;
+      --accent-primary: #0284c7;
+      --accent-secondary: #4f46e5;
+      --accent-emerald: #059669;
+      --accent-amber: #d97706;
+      --accent-rose: #e11d48;
+      --badge-bg: rgba(2, 132, 199, 0.1);
+      --shadow-card: 0 8px 24px -6px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Noto Sans TC', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.75;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* Top Navigation */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--bg-secondary);
+      border-bottom: 1px solid var(--border-color);
+      padding: 0.85rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      backdrop-filter: blur(12px);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: var(--text-primary);
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      padding: 0.45rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: all 0.2s ease;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent-primary);
+      color: var(--accent-primary);
+      background: var(--badge-bg);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 2.2rem 1.5rem 4rem;
+    }
+
+    /* Hero Banner */
+    .hero {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.12), rgba(129, 140, 248, 0.12));
+      border: 1px solid var(--border-color);
+      border-radius: 18px;
+      padding: 2rem 2.2rem;
+      margin-bottom: 2.2rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .badge {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.28rem 0.75rem;
+      border-radius: 999px;
+      background: var(--badge-bg);
+      color: var(--accent-primary);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+    }
+
+    .badge.level {
+      background: rgba(52, 211, 153, 0.14);
+      color: var(--accent-emerald);
+      border-color: rgba(52, 211, 153, 0.3);
+    }
+
+    .badge.topic {
+      background: rgba(129, 140, 248, 0.14);
+      color: var(--accent-secondary);
+      border-color: rgba(129, 140, 248, 0.3);
+    }
+
+    .hero h1 {
+      font-size: 1.85rem;
+      line-height: 1.35;
+      margin-bottom: 0.75rem;
+      letter-spacing: -0.01em;
+    }
+
+    .hero p {
+      color: var(--text-secondary);
+      font-size: 1.02rem;
+    }
+
+    /* Quick Summary Cards */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .kpi-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 1.2rem 1.35rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .kpi-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.35rem;
+    }
+
+    .kpi-value {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 0.25rem;
+    }
+
+    .kpi-sub {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    /* Section Styling */
+    .section {
+      margin-bottom: 2.8rem;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .section-header h2 {
+      font-size: 1.38rem;
+      font-weight: 700;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 1.65rem 1.85rem;
+      margin-bottom: 1.35rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.65rem;
+      color: var(--accent-primary);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .pain-point {
+      background: rgba(251, 191, 36, 0.1);
+      border-left: 4px solid var(--accent-amber);
+      padding: 0.85rem 1.1rem;
+      border-radius: 0 10px 10px 0;
+      margin: 0.9rem 0 1.2rem;
+      font-size: 0.95rem;
+    }
+
+    .pain-point strong {
+      color: var(--accent-amber);
+    }
+
+    .pro-tip {
+      background: rgba(52, 211, 153, 0.1);
+      border-left: 4px solid var(--accent-emerald);
+      padding: 0.9rem 1.15rem;
+      border-radius: 0 10px 10px 0;
+      margin-top: 1.25rem;
+      font-size: 0.94rem;
+    }
+
+    .pro-tip strong {
+      color: var(--accent-emerald);
+    }
+
+    .step-list {
+      list-style: none;
+      display: grid;
+      gap: 0.85rem;
+      margin-top: 1rem;
+    }
+
+    .step-item {
+      display: flex;
+      gap: 0.9rem;
+      align-items: flex-start;
+      background: var(--bg-secondary);
+      padding: 0.95rem 1.15rem;
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+    }
+
+    .step-num {
+      background: var(--accent-primary);
+      color: #0b0f19;
+      font-weight: 700;
+      font-size: 0.82rem;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 0.15rem;
+    }
+
+    /* Inline code styling */
+    code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.86em;
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--accent-primary);
+      padding: 0.12rem 0.4rem;
+      border-radius: 5px;
+    }
+
+    /* Comparison Table */
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 1rem;
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+      background: var(--bg-secondary);
+    }
+
+    th, td {
+      padding: 0.85rem 1rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border-color);
+      vertical-align: top;
+    }
+
+    th {
+      background: rgba(56, 189, 248, 0.08);
+      color: var(--accent-primary);
+      font-weight: 600;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Diagram Container */
+    .diagram-box {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 1.5rem;
+      margin: 1.1rem 0;
+      overflow-x: auto;
+      text-align: center;
+    }
+
+    .diagram-caption {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-top: 0.65rem;
+      text-align: center;
+    }
+
+    /* Code / Prompt Box */
+    .code-wrapper {
+      position: relative;
+      margin-top: 1rem;
+    }
+
+    pre {
+      background: var(--bg-code);
+      color: #e2e8f0;
+      padding: 1.25rem 1.35rem;
+      border-radius: 12px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.88rem;
+      line-height: 1.65;
+      overflow-x: auto;
+      border: 1px solid var(--border-color);
+      white-space: pre-wrap;
+    }
+
+    .copy-btn {
+      position: absolute;
+      top: 0.75rem;
+      right: 0.75rem;
+      background: rgba(255, 255, 255, 0.1);
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 0.35rem 0.75rem;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .copy-btn:hover {
+      background: var(--accent-primary);
+      color: #0b0f19;
+      border-color: var(--accent-primary);
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+      border-top: 1px solid var(--border-color);
+      margin-top: 3rem;
+    }
+
+    @media (max-width: 640px) {
+      .hero h1 {
+        font-size: 1.45rem;
+      }
+      .card {
+        padding: 1.25rem;
+      }
+    }
+
+    /* Mobile & Device Viewport Override Support (iPhone 15: 393px, iPhone 15 Pro Max: 430px) */
+    html[data-view-mode="mobile"] body {
+      font-size: 15px;
+      line-height: 1.68;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    html[data-view-mode="mobile"] .navbar {
+      padding: 0.65rem 0.95rem;
+      padding-top: max(0.65rem, env(safe-area-inset-top));
+    }
+
+    html[data-view-mode="mobile"] .brand {
+      font-size: 0.96rem;
+      gap: 0.5rem;
+    }
+
+    html[data-view-mode="mobile"] .brand-icon {
+      width: 28px;
+      height: 28px;
+      font-size: 0.8rem;
+    }
+
+    html[data-view-mode="mobile"] .btn-outline {
+      padding: 0.35rem 0.65rem;
+      font-size: 0.78rem;
+    }
+
+    html[data-view-mode="mobile"] .container {
+      padding: 1.1rem 0.95rem 3.5rem;
+    }
+
+    html[data-view-mode="mobile"] .hero {
+      padding: 1.25rem 1.15rem;
+      border-radius: 14px;
+      margin-bottom: 1.35rem;
+    }
+
+    html[data-view-mode="mobile"] .hero h1 {
+      font-size: 1.32rem;
+      line-height: 1.4;
+    }
+
+    html[data-view-mode="mobile"] .hero p {
+      font-size: 0.92rem;
+    }
+
+    html[data-view-mode="mobile"] .kpi-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.65rem;
+      margin-bottom: 1.65rem;
+    }
+
+    html[data-view-mode="mobile"] .kpi-card {
+      padding: 0.85rem 0.9rem;
+      border-radius: 12px;
+    }
+
+    html[data-view-mode="mobile"] .kpi-value {
+      font-size: 0.96rem;
+    }
+
+    html[data-view-mode="mobile"] .kpi-sub {
+      font-size: 0.76rem;
+      line-height: 1.4;
+    }
+
+    html[data-view-mode="mobile"] .section-header h2 {
+      font-size: 1.15rem;
+      line-height: 1.38;
+    }
+
+    html[data-view-mode="mobile"] .card {
+      padding: 1.15rem 1.05rem;
+      border-radius: 14px;
+    }
+
+    html[data-view-mode="mobile"] .card h3 {
+      font-size: 1.05rem;
+    }
+
+    html[data-view-mode="mobile"] .step-item {
+      padding: 0.8rem 0.9rem;
+      gap: 0.7rem;
+      font-size: 0.9rem;
+    }
+
+    html[data-view-mode="mobile"] .diagram-box {
+      padding: 0.85rem 0.5rem;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    html[data-view-mode="mobile"] pre {
+      font-size: 0.8rem;
+      padding: 2.3rem 0.9rem 1rem;
+    }
+
+    @media (max-width: 640px) {
+      .navbar {
+        padding: 0.65rem 0.95rem;
+        padding-top: max(0.65rem, env(safe-area-inset-top));
+      }
+      .container {
+        padding: 1.1rem 0.95rem 3.5rem;
+      }
+      .hero {
+        padding: 1.25rem 1.15rem;
+      }
+      .hero h1 {
+        font-size: 1.32rem;
+      }
+      .kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.65rem;
+      }
+      .card {
+        padding: 1.15rem 1.05rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation (Automatically hidden when embedded inside index.html iframe) -->
+  <nav class="navbar" id="postNavbar">
+    <a href="../index.html" target="_top" class="brand">
+      <div class="brand-icon">AI</div>
+      <span>政峰AI學習站</span>
+    </a>
+    <div class="nav-actions">
+      <a href="../index.html" target="_top" class="btn-outline" id="backToHubBtn">📚 歷史學習入口</a>
+      <button class="btn-outline" id="themeToggle" onclick="toggleTheme()">☀️ 切換淺色</button>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- Hero Header -->
+    <header class="hero">
+      <div class="hero-meta">
+        <span class="badge">📅 2026-12-13（週日）</span>
+        <span class="badge level">🎯 入門至進階：工具與實戰應用</span>
+        <span class="badge topic">🧹 零腦補資料清洗 ＆ Streamlit 微型工作台</span>
+      </div>
+      <h1>別再讓 AI「偷偷腦補填表格」或把腳本鎖死在黑框終端機！Dirty-Data Schema-First 零腦補清洗術 ＆「Streamlit 60 行單檔 AI 微型工作台」極速落地流</h1>
+      <p>
+        今天要破解兩個從「個人實驗」跨入「真實職場與團隊協作」最常撞牆的實戰難題：第一是把雜亂的 LINE 接龍、信件報價或收據文字丟給 AI 整理成表格時，AI 為了討好你而默默「猜測缺漏數字」的隱形地雷；第二是寫好了實用的 Python 自動化腳本，卻卡在每次都要開黑框終端機跑指令、沒有一個讓同事或家人點兩下就能上傳檔案操作的網頁介面。今天帶你一次打通這兩關！
+      </p>
+    </header>
+
+    <!-- Quick KPI Overview -->
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">實戰主題一｜Prompt 工程</div>
+        <div class="kpi-value">Schema-First 零腦補清洗術</div>
+        <div class="kpi-sub">原文證據錨定 ＋ 疑問旗標隔離，讓 AI 看不懂就舉手不硬猜</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">實戰主題二｜AI 工具化</div>
+        <div class="kpi-value">Streamlit 60 行單檔工作台</div>
+        <div class="kpi-sub">免寫 HTML/React，純 Python 30 秒把腳本變團隊可用網頁</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">架構圖解與對照</div>
+        <div class="kpi-value">2 張 Mermaid ＋ 2 張比較表</div>
+        <div class="kpi-sub">白話圖解檢疫隔離清洗流程與 Streamlit 防重複燒錢快取架構</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">預估閱讀與實作</div>
+        <div class="kpi-value">10 分鐘閱讀 + 5 分鐘練習</div>
+        <div class="kpi-sub">附雙模式「零腦補清洗師／Streamlit 微型工作台」一鍵複製模板</div>
+      </div>
+    </section>
+
+    <!-- Section 1: Deep Dive 1 -->
+    <section class="section">
+      <div class="section-header">
+        <span>🧹</span>
+        <h2>今日實戰主題一：別再只喊「幫我整理成表格」！Dirty-Data「Schema-First 零腦補清洗術 ＋ 疑問旗標隔離流」</h2>
+      </div>
+
+      <div class="card">
+        <h3>為什麼請 AI 整理聊天紀錄訂單、報價單或混亂名單，表面整齊卻藏滿地雷？</h3>
+        <p>
+          每天都有無數人把幾十則混亂的文字——例如 LINE 群組接龍訂便當、格式不一的廠商報價單、或從不同網頁複製過來的客戶資料——直接丟給 AI 說：「幫我整理成乾淨的 Excel 表格並算好總價」。結果 AI 交出來的表格看起來超級工整，但只要你一對帳就會嚇出一身冷汗：
+        </p>
+        <p style="margin-top: 0.75rem;">
+          原來「王小姐說上次那款兩組」被 AI 默默猜成 <code>200 元</code>；日期 <code>03/04</code> 沒寫清楚年份與月日順序，AI 直接武斷填成 <code>2026-03-04</code>；有人寫「大約 3 萬 5」或沒留電話，AI 為了讓表格看起來沒空格，竟然幫你補上預設值或乾脆漏掉整筆資料！更糟的是，這些<strong>「AI 靠猜填出來的假資料」與「原本寫得很清楚的真資料」混在同一張表裡</strong>，肉眼根本分辨不出來。這就是 LLM 最危險的<strong>「過度貼心猜測本能（Helpful Guessing）」</strong>。
+        </p>
+
+        <div class="pain-point">
+          <strong>💡 一句話痛點破解：</strong> 永遠別叫 AI「整理出完美表格」！要改用資料工程的<strong>「檢疫隔離流（Quarantine Pattern）」</strong>：先鎖死欄位規格（Schema），強制每筆資料附上「原文片段」當作證據，並且明確下令——<strong>看不懂、有歧義或缺少數值一律不准猜，填上 <code>NULL</code> 並貼上 <code>NEEDS_REVIEW</code> 紅燈旗標</strong>，把人類寶貴的注意力精準集中在那 5% 有問題的資料！
+        </div>
+
+        <!-- Mermaid Diagram 1 -->
+        <div class="diagram-box">
+          <pre class="mermaid">
+flowchart LR
+    Raw["📝 混亂原始輸入\nLINE 接龍 / 雜亂報價 / 多格式日期"] --> Schema["📐 步驟一：Schema-First 欄位契約\n固定欄位型別、日期 YYYY-MM-DD、純數字與幣別分離"]
+    Schema --> Anchor["🔗 步驟二：原文錨定與禁猜令\n每列強制附 raw_snippet 原文證據\n禁止心算總金額、不准補全缺漏值"]
+    Anchor --> Gate{"🚦 步驟三：信心檢疫閘門\n欄位是否 100% 明確無歧義？"}
+    Gate -- "完全明確" --> Clean["✅ 乾淨可用列 (CLEAN)\n直接貼入 Excel / Notion / 系統"]
+    Gate -- "缺漏 / 寫法模糊 / 日期歧義" --> Review["🟡 人工複核隔離區 (NEEDS_REVIEW)\n標出具體疑問原因，人類 10 秒快速確認"]
+          </pre>
+          <div class="diagram-caption">圖 1：用「Schema 契約 ＋ 原文錨定 ＋ 紅黃燈隔離閘門」終結 AI 靜默腦補的髒資料清洗流</div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>資料清洗做法</th>
+                <th>面對「數量沒寫／日期歧義」的行為</th>
+                <th>人類覆核成本</th>
+                <th>出錯風險與可追溯性</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>直接問 AI「幫我整理成表格」</strong></td>
+                <td>❌ 默默猜測填空，看起來整齊但暗藏錯誤</td>
+                <td>極高（必須逐筆重對整份原文，否則會帶錯資料）</td>
+                <td>高風險，事後完全看不出哪一格是 AI 瞎猜的</td>
+              </tr>
+              <tr>
+                <td><strong>請 AI 寫死傳統 Regex 規則程式</strong></td>
+                <td>遇到寫法稍微變化（如 <code>3萬5</code>、<code>下週三</code>）就直接抓不到或報錯</td>
+                <td>中等（得不斷修改規則配合新格式）</td>
+                <td>格式一變就漏資料，維護煩躁</td>
+              </tr>
+              <tr>
+                <td><strong>Schema-First ＋ 疑問旗標隔離流</strong></td>
+                <td><strong>明確填入 <code>NULL</code> 並標記 <code>NEEDS_REVIEW</code> 與疑點說明</strong></td>
+                <td><strong>極低（人類只需花 10 秒掃過紅燈隔離列即可）</strong></td>
+                <td><strong>極低，每列都有 <code>raw_snippet</code> 原文證據一秒對帳</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 style="margin-top: 1.3rem;">Step-by-step 四步驟打造「零腦補」資料清洗管線</h3>
+        <ul class="step-list">
+          <li class="step-item">
+            <div class="step-num">1</div>
+            <div>
+              <strong>第一步：先定「Schema-First 欄位與單位字典」，封殺格式混亂：</strong>
+              在貼入髒資料之前，先寫好目標欄位規格。核心原則是<strong>「一格只放一個意義」</strong>：例如不要把「NT$ 35,000（含稅）」塞進同一格，而是拆成 <code>amount</code>（純數字 <code>35000</code>）、<code>currency</code>（<code>TWD</code>）、<code>tax_status</code>（<code>含稅</code>）；日期統一寫成 <code>YYYY-MM-DD</code>，中文口語數字如「兩萬五」或「3.5k」統一規定轉成純整數 <code>25000</code>、<code>3500</code>。
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">2</div>
+            <div>
+              <strong>第二步：加上「雙欄位防幻覺鎖」——<code>raw_snippet</code> ＋ <code>status</code>：</strong>
+              在輸出表格的最後強制多開兩個稽核欄位：<code>raw_snippet</code>（必須一字不改複製原文裡對應的那半句話，用來當證據錨點）與 <code>status</code>（只准填 <code>CLEAN</code> 或 <code>NEEDS_REVIEW</code>）。只要 AI 找不到對應原文，它就無法憑空生出一筆紀錄。
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">3</div>
+            <div>
+              <strong>第三步：下達「禁止貼心猜測」與「算術公式化」鐵律：</strong>
+              在 Prompt 中白紙黑字寫清楚：「<strong>當原文出現『大約』、『另議』、未標註年份的 <code>MM/DD</code>（如無法判斷月/日順序）、或缺少關鍵數量時，嚴禁自行推測！該格必須填入 <code>NULL</code>，將 <code>status</code> 設為 <code>NEEDS_REVIEW</code>，並在 <code>review_note</code> 欄位寫明缺少什麼。</strong>」同時規定：若需要小計或總計，請輸出 Excel 公式字串（例如 <code>=SUM(D2:D50)</code>），不准 AI 自己心算！
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">4</div>
+            <div>
+              <strong>第四步：先吐「待確認紅燈表」，再一鍵匯入乾淨主表：</strong>
+              要求 AI 輸出時先把所有 <code>NEEDS_REVIEW</code> 的項目集中列在最上方，並給出總筆數統計（例如：原始共 42 則訊息 ➔ 38 筆 <code>CLEAN</code>、4 筆 <code>NEEDS_REVIEW</code>）。人類只要用 15 秒補齊那 4 筆紅燈資料，其餘 38 筆直接安心貼進 Excel 或 Notion！
+            </div>
+          </li>
+        </ul>
+
+        <div class="pro-tip">
+          <strong>📌 實戰小撇步（筆數守恆驗收法）：</strong><br>
+          貼入 50 行混亂訊息請 AI 清洗時，最怕 AI 做到第 35 行就偷懶合併或漏掉幾行。記得在 Prompt 加上「<strong>每筆輸入必須對應一個獨立流水號 <code>src_id</code>（#01～#50），即使重複或無效訊息也要保留一列並標記 <code>IGNORED</code></strong>」，最後只要檢查輸出列數是不是剛好等於 50，就能 100% 確保零漏單！
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Deep Dive 2 -->
+    <section class="section">
+      <div class="section-header">
+        <span>🖥️</span>
+        <h2>今日實戰主題二：別再讓好用的 AI 腳本卡在黑框終端機！用「Streamlit 60 行單檔微型工作台」30 秒變出團隊網頁工具</h2>
+      </div>
+
+      <div class="card">
+        <h3>腳本自己跑得很爽，但同事不會開終端機怎麼辦？認識純 Python 的「樂高網頁框架」</h3>
+        <p>
+          這幾週我們學會了用 AI 寫出很多超實用的 Python 小腳本（例如：11/18 的文件轉 Markdown、12/03 的單檔自動化工具、或今天主題一的批次資料清洗腳本）。但實務上你一定遇過這個卡關時刻：每次想用腳本，你得打開黑漆漆的終端機、手動改程式碼裡的檔案路徑、再按執行；更別說想分享給不會寫程式的主管、行銷同事或家人使用，根本不可能教他們裝 Python 和打指令！
+        </p>
+        <p style="margin-top: 0.75rem;">
+          很多人以為「要做一個有上傳按鈕、互動表格和下載鈕的網頁工具」，就得去學 React 前端、FastAPI 後端、CORS 跨網域設定，工程瞬間膨脹 10 倍。其實在 AI 與數據圈，早就有一個殺手級解法叫做 <strong>Streamlit</strong>！它的核心魔法是：<strong>你完全不需要寫半行 HTML、CSS 或 JavaScript，只要在原本的 Python 腳本裡由上往下插入幾行積木函式（如 <code>st.file_uploader</code>、<code>st.data_editor</code>、<code>st.download_button</code>），30 秒就能直接在瀏覽器開出一個專業級、支援深色模式的互動工作台！</strong>
+        </p>
+
+        <div class="pain-point">
+          <strong>💡 一句話痛點破解：</strong> 內部微型工具（Micro-App）不需要殺雞用牛刀搞全端分離！用<strong>「Streamlit 單檔 60 行積木 ＋ <code>@st.cache_data</code> 防重跑快取 ＋ <code>st.data_editor</code> 人類直接改紅燈格」</strong>，把任何 AI Python 腳本秒變成拖拉檔案就能用的團隊工具。
+        </div>
+
+        <!-- Mermaid Diagram 2 -->
+        <div class="diagram-box">
+          <pre class="mermaid">
+flowchart TD
+    UI["🌐 瀏覽器工作台介面 (app.py)\n左側 st.sidebar 選模式 ＋ 中央 st.file_uploader 拖拉傳檔"] --> Form["🚦 點擊「開始 AI 清洗」按鈕\n(使用 st.form 鎖定，沒按下不觸發運算)"]
+    Form --> Cache{"⚡ 檢查 @st.cache_data 快取\n同一份檔案是否已呼叫過 AI？"}
+    Cache -- "未算過：呼叫 AI / Python 引擎" --> Process["🧠 執行 Schema-First 清洗\n回傳含 status 與 raw_snippet 的 DataFrame"]
+    Cache -- "已快取：0 秒秒讀結果" --> Editor
+    Process --> Editor["✏️ 人機協同複核區 (st.data_editor)\n在網頁表格直接點兩下修改 NEEDS_REVIEW 欄位"]
+    Editor --> Download["📥 st.download_button 一鍵匯出\n下載最終乾淨 CSV / Excel（不會重跑 AI！）"]
+          </pre>
+          <div class="diagram-caption">圖 2：結合主題一「紅燈複核」與主題二「Streamlit 快取防重跑」的 60 行單檔 AI 微型工作台架構</div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>把 AI 工具交給人用的方式</th>
+                <th>開發門檻與程式碼量</th>
+                <th>適合場景與核心能力</th>
+                <th>需注意的限制</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>純命令列 Python 腳本 (CLI)</strong></td>
+                <td>低（30～50 行）</td>
+                <td>開發者本人自動化、定時排程背景執行</td>
+                <td>❌ 非技術人員不敢碰，無法視覺化預覽與手動微調表格</td>
+              </tr>
+              <tr>
+                <td><strong>單頁靜態 HTML 小工具</strong><br><small>（11/04 曾介紹的 Chart.js 模式）</small></td>
+                <td>低（免安裝，雙擊開啟）</td>
+                <td>純前端圖表視覺化、離線試算表 ROI 滑桿計算機</td>
+                <td>❌ 無法安全保管伺服器端 API Key，也不便跑 Pandas / PDF 等 Python 生態套件</td>
+              </tr>
+              <tr>
+                <td><strong>Streamlit 單檔微型工作台</strong></td>
+                <td><strong>極低（約 60 行純 Python）</strong></td>
+                <td><strong>上傳真實檔案、呼叫 AI/Pandas 運算、網頁直接改表格再匯出 Excel</strong></td>
+                <td>需留意「每次互動會從頭重跑腳本」的機制（靠快取即可解決）</td>
+              </tr>
+              <tr>
+                <td><strong>React + FastAPI 全端開發</strong></td>
+                <td>高（數百至數千行、多資料夾）</td>
+                <td>高併發對外商業產品、複雜會員系統與客製動畫</td>
+                <td>對內部效率小工具而言嚴重過度設計，維護成本高</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 style="margin-top: 1.3rem;">Step-by-step 四步驟打造「不重複燒錢」的 Streamlit 微型工作台</h3>
+        <ul class="step-list">
+          <li class="step-item">
+            <div class="step-num">1</div>
+            <div>
+              <strong>第一步：用「三段式積木」包住你的 Python 腳本：</strong>
+              請 AI 把你原本的腳本改寫成單一檔案 <code>app.py</code>，結構永遠只有三塊：① <strong>輸入積木</strong>：用 <code>st.file_uploader("拖曳 CSV / TXT", type=["csv","txt"])</code> 或 <code>st.text_area()</code> 取代寫死的檔案路徑；② <strong>進度回饋</strong>：用 <code>with st.spinner("AI 正在清洗資料...")</code> 讓使用者知道程式沒有當機；③ <strong>互動預覽與匯出</strong>：用 <code>st.data_editor(df)</code> 讓使用者在網頁上直接雙擊修改 <code>NEEDS_REVIEW</code> 的欄位，最後接上 <code>st.download_button()</code> 一鍵下載乾淨檔案！
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">2</div>
+            <div>
+              <strong>第二步：破解新手最大地雷——「Streamlit 重跑陷阱（Rerun Trap）」：</strong>
+              Streamlit 有一個新手必踩的特性：<strong>使用者每點一下網頁上的任何按鈕、勾選框或修改一格表格，整個 <code>app.py</code> 就會從第 1 行重新執行一次！</strong> 如果你沒設防線，使用者只是點一下「下載結果」，程式就會傻傻地再打一次 AI API 重新花錢。破解方法只要兩招：① 把呼叫 AI 的函式加上 <code>@st.cache_data</code> 裝飾器（相同輸入直接 秒讀快取不重打 API）；② 把結果存進 <code>st.session_state["clean_df"]</code>，點擊按鈕才寫入狀態。
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">3</div>
+            <div>
+              <strong>第三步：用 <code>uv run</code> 單行無痛啟動 ＋ <code>secrets.toml</code> 鎖死金鑰：</strong>
+              配合 12/03 介紹過的 <code>uv</code> 工具，你甚至不用自己建虛擬環境！只要在終端機跑一行：<br>
+              <code>uv run --with streamlit --with pandas --with openai streamlit run app.py</code><br>
+              幾秒鐘後瀏覽器就會自動彈出你的專屬工作台。若要保管 API Key，千萬別寫在 <code>app.py</code> 裡，請放在同目錄的 <code>.streamlit/secrets.toml</code>，程式裡用 <code>st.secrets["OPENAI_API_KEY"]</code> 讀取，並立刻把 <code>.streamlit/secrets.toml</code> 加進 <code>.gitignore</code>！
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">4</div>
+            <div>
+              <strong>第四步：依資料機密程度，挑選正確的「分享給同事」路線：</strong>
+              自己或公司機密文件使用，保持預設跑在本機 <code>localhost:8501</code> 最安全；如果想讓同一間辦公室連同一個 Wi-Fi 的同事直接用瀏覽器連進來操作，啟動時加上 <code>--server.address 0.0.0.0</code> 即可（公司內網限定，資料不出門）；若只是做公開示範工具、沒有公司敏感個資，才推到免費的 Streamlit Community Cloud 讓使用者自行在左側欄輸入他們自己的 API Key。
+            </div>
+          </li>
+        </ul>
+
+        <div class="pro-tip">
+          <strong>📌 黃金組合技（把主題一與主題二合體！）：</strong><br>
+          把今天學的兩招合起來就是超強的辦公神器：後端用主題一的「Schema-First 清洗流」把雜亂訂單轉成帶 <code>status</code> 欄位的資料表，前端在 Streamlit 用 <code>df.sort_values("status", ascending=False)</code> 自動把所有 <code>NEEDS_REVIEW</code> 黃燈列排在表格最上方，用 <code>st.data_editor</code> 讓同事直接在網頁改完那幾格，按一下下載就變成完美可匯入 ERP 的 Excel！
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Micro-Action & Prompt -->
+    <section class="section">
+      <div class="section-header">
+        <span>💡</span>
+        <h2>今日 5 分鐘實戰練習（Micro-Action）：雙模式「零腦補資料清洗師 ＆ Streamlit 工作台生成器」模板</h2>
+      </div>
+
+      <div class="card">
+        <h3>二選一立刻試跑：5 分鐘把亂七八糟的文字洗成帶證據表格，或把現有腳本升級成網頁工作台！</h3>
+        <p>
+          點擊右上角複製下方模板，依你今天的實戰需求保留 <strong>模式 A（Dirty-Data Schema-First 零腦補清洗器）</strong> 或 <strong>模式 B（Streamlit 防重跑單檔工作台生成器）</strong>，貼入 Claude、ChatGPT 或 Gemini 即可立刻開工：
+        </p>
+
+        <div class="code-wrapper">
+          <button class="copy-btn" onclick="copyPrompt(this)">📋 複製 Prompt</button>
+          <pre id="dailyPrompt">【任務模式選擇】（請依實際需求保留「模式 A」或「模式 B」）
+
+=== 模式 A：Dirty-Data「Schema-First 零腦補清洗 ＋ 疑問旗標隔離器」 ===
+你是一位極度嚴謹的資料工程師。我有一批格式混亂的原始文字，請幫我解析並正規化為結構化表格。請嚴格遵守「絕對禁止貼心腦補猜測」的最高紀律。
+
+&lt;cleaning_spec&gt;
+- 我要抽取的目標欄位（請依你的需求調整）：
+  1. src_id（依原文順序編列 #01, #02...）
+  2. event_date（統一 YYYY-MM-DD；若缺年份或月/日順序有歧義，填 NULL）
+  3. customer_or_item（對象或品項名稱）
+  4. quantity（純數字；未寫則填 NULL，嚴禁預設為 1）
+  5. amount（純整數金額，去除千分位與幣別文字；口語如 2萬5 轉為 25000）
+  6. currency（例如 TWD, USD；未明講且無上下文依據填 NULL）
+  7. status（只准填 CLEAN 或 NEEDS_REVIEW 或 IGNORED）
+  8. review_note（若非 CLEAN，簡短說明缺漏或歧義原因）
+  9. raw_snippet（一字不改複製原文對應片段，作為核對證據）
+- 原始混亂資料：
+"""
+[在此貼上你的 LINE 對話紀錄、雜亂報價清單或信件文字]
+"""
+&lt;/cleaning_spec&gt;
+
+【嚴格輸出規則（繁體中文）】
+1. **先報筆數守恆**：輸出開頭先報告「總處理筆數＝N｜CLEAN＝X｜NEEDS_REVIEW＝Y｜IGNORED＝Z」，確保零漏筆。
+2. **紅燈優先分區**：先列出所有 `NEEDS_REVIEW` 的待確認項目清單（標明 `src_id` 與具體要問人的問題），再輸出完整的可複製 Markdown/CSV 表格。
+3. **禁止心算**：若我需要欄位加總，只能提供對應的 Excel 公式（例如 `=SUM(E2:E20)`），嚴禁自行心算總金額。
+
+--------------------------------------------------
+
+=== 模式 B：Python「Streamlit 60 行防重跑 AI 微型工作台」架構生成器 ===
+你是一位專精 Streamlit 與人機協同工具設計的 Python 工程師。請幫我把以下想法（或現有腳本）改造成一個「單檔 `app.py`」的 Streamlit 互動工作台，讓不會寫程式的同事也能在瀏覽器輕鬆使用。
+
+&lt;micro_app_goal&gt;
+- 這個小工具要解決什麼事：[例如：上傳包含雜亂文本的 CSV/TXT，自動清洗分類後讓人工修訂紅燈欄位並匯出乾淨 Excel]
+- 使用者輸入方式：[例如：拖拽上傳 .txt/.csv 檔，或在多行文字框直接貼上內容]
+- 需要的人機互動環節：[例如：在網頁用 st.data_editor 顯示結果並允許直接修改，篩選只看 NEEDS_REVIEW]
+- 我現有的核心 Python 函式或邏輯（選填）：
+"""
+[若有現成腳本可貼在這裡；若無，可留白請 AI 直接從零實作]
+"""
+&lt;/micro_app_goal&gt;
+
+【嚴格工程與防呆要求（繁體中文）】
+1. **單檔極簡結構**：所有程式集中於單一 `app.py`，使用 `st.set_page_config(layout="wide")` 與三段式排版（左側邊欄參數 ➔ 輸入區 ➔ 可編輯預覽與匯出）。
+2. **徹底破解 Rerun 重跑陷阱**：
+   - 必須用 `st.form` 包住觸發按鈕，並將耗時或付費的處理函式加上 `@st.cache_data` 快取，同時將結果保存於 `st.session_state`。
+   - 確保使用者在 `st.data_editor` 修改儲存格或點擊 `st.download_button` 時，**絕對不會重複觸發運算或重打 API**！
+3. **金鑰安全**：若需 API Key，優先從 `st.secrets.get(...)` 或側邊欄 `type="password"` 輸入框讀取，禁止寫死金鑰。
+4. **交付內容**：輸出完整含繁中註解的 `app.py`，並附上免建環境的 `uv run --with streamlit ...` 一行啟動指令與 `.streamlit/secrets.toml` 設定示範。</pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>政峰AI學習站 Daily AI Learning Hub • 為您量身打造的專屬知識庫</p>
+  </footer>
+
+  <script>
+    // Theme toggle with localStorage persistence
+
+    function applyPostViewMode(mode) {
+      const effective = (mode === 'auto')
+        ? (window.innerWidth <= 820 ? 'mobile' : 'desktop')
+        : mode;
+      document.documentElement.setAttribute('data-view-mode', effective);
+      const vBtn = document.getElementById('viewModeToggle');
+      if (vBtn) {
+        vBtn.innerHTML = effective === 'mobile' ? '💻 電腦版' : '📱 手機版';
+      }
+    }
+
+    function togglePostViewMode() {
+      const cur = document.documentElement.getAttribute('data-view-mode') || 'desktop';
+      const next = cur === 'mobile' ? 'desktop' : 'mobile';
+      localStorage.setItem('ai-hub-view-mode', next);
+      applyPostViewMode(next);
+    }
+
+    function applyTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      localStorage.setItem('ai-hub-theme', theme);
+      const btn = document.getElementById('themeToggle');
+      if (btn) {
+        btn.innerHTML = theme === 'dark' ? '☀️ 切換淺色' : '🌙 切換深色';
+      }
+    }
+
+    function toggleTheme() {
+      const current = document.documentElement.getAttribute('data-theme') || 'dark';
+      const next = current === 'dark' ? 'light' : 'dark';
+      applyTheme(next);
+    }
+
+    // Initialize saved theme (default dark) & detect if inside index.html iframe
+    (function () {
+      const saved = localStorage.getItem('ai-hub-theme') || 'dark';
+      applyTheme(saved);
+      applyPostViewMode('auto');
+      window.addEventListener('resize', () => applyPostViewMode('auto'));
+      if (window.self !== window.top) {
+        const nav = document.getElementById('postNavbar');
+        if (nav) nav.style.display = 'none';
+      }
+      window.addEventListener('storage', (e) => {
+        if (e.key === 'ai-hub-theme' && e.newValue) {
+          applyTheme(e.newValue);
+        }
+        if (e.key === 'ai-hub-view-mode' && e.newValue) {
+          applyPostViewMode(e.newValue);
+        }
+      });
+    })();
+
+    // Copy Prompt helper
+    function copyPrompt(btn) {
+      const text = document.getElementById('dailyPrompt').innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        const original = btn.innerHTML;
+        btn.innerHTML = '✅ 已複製！';
+        setTimeout(() => { btn.innerHTML = original; }, 2000);
+      });
+    }
+  </script>
+</body>
+</html>
