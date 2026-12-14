@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>2026-12-14｜政峰AI學習站 Daily AI Learning Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script type="module">
+    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+    window.mermaid = mermaid;
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: document.documentElement.getAttribute('data-theme') === 'light' ? 'default' : 'dark',
+      securityLevel: 'loose',
+      fontFamily: '"Noto Sans TC", "Inter", sans-serif'
+    });
+  </script>
+  <style>
+    :root[data-theme="dark"] {
+      --bg-primary: #0b0f19;
+      --bg-secondary: #111827;
+      --bg-card: #161f33;
+      --bg-card-hover: #1e2942;
+      --bg-code: #090d16;
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --border-color: #1e293b;
+      --accent-primary: #38bdf8;
+      --accent-secondary: #818cf8;
+      --accent-emerald: #34d399;
+      --accent-amber: #fbbf24;
+      --accent-rose: #fb7185;
+      --badge-bg: rgba(56, 189, 248, 0.12);
+      --shadow-card: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+    }
+
+    :root[data-theme="light"] {
+      --bg-primary: #f8fafc;
+      --bg-secondary: #ffffff;
+      --bg-card: #ffffff;
+      --bg-card-hover: #f1f5f9;
+      --bg-code: #0f172a;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --border-color: #e2e8f0;
+      --accent-primary: #0284c7;
+      --accent-secondary: #4f46e5;
+      --accent-emerald: #059669;
+      --accent-amber: #d97706;
+      --accent-rose: #e11d48;
+      --badge-bg: rgba(2, 132, 199, 0.1);
+      --shadow-card: 0 8px 24px -6px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Noto Sans TC', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.75;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* Top Navigation */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--bg-secondary);
+      border-bottom: 1px solid var(--border-color);
+      padding: 0.85rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      backdrop-filter: blur(12px);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: var(--text-primary);
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      padding: 0.45rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: all 0.2s ease;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent-primary);
+      color: var(--accent-primary);
+      background: var(--badge-bg);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 2.2rem 1.5rem 4rem;
+    }
+
+    /* Hero Banner */
+    .hero {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.12), rgba(129, 140, 248, 0.12));
+      border: 1px solid var(--border-color);
+      border-radius: 18px;
+      padding: 2rem 2.2rem;
+      margin-bottom: 2.2rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .badge {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.28rem 0.75rem;
+      border-radius: 999px;
+      background: var(--badge-bg);
+      color: var(--accent-primary);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+    }
+
+    .badge.level {
+      background: rgba(52, 211, 153, 0.14);
+      color: var(--accent-emerald);
+      border-color: rgba(52, 211, 153, 0.3);
+    }
+
+    .badge.topic {
+      background: rgba(129, 140, 248, 0.14);
+      color: var(--accent-secondary);
+      border-color: rgba(129, 140, 248, 0.3);
+    }
+
+    .hero h1 {
+      font-size: 1.85rem;
+      line-height: 1.35;
+      margin-bottom: 0.75rem;
+      letter-spacing: -0.01em;
+    }
+
+    .hero p {
+      color: var(--text-secondary);
+      font-size: 1.02rem;
+    }
+
+    /* Quick Summary Cards */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .kpi-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 1.2rem 1.35rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .kpi-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.35rem;
+    }
+
+    .kpi-value {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 0.25rem;
+    }
+
+    .kpi-sub {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    /* Section Styling */
+    .section {
+      margin-bottom: 2.8rem;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .section-header h2 {
+      font-size: 1.38rem;
+      font-weight: 700;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 1.65rem 1.85rem;
+      margin-bottom: 1.35rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.65rem;
+      color: var(--accent-primary);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .card p + p {
+      margin-top: 0.75rem;
+    }
+
+    .pain-point {
+      background: rgba(251, 191, 36, 0.1);
+      border-left: 4px solid var(--accent-amber);
+      padding: 0.85rem 1.1rem;
+      border-radius: 0 10px 10px 0;
+      margin: 0.9rem 0 1.2rem;
+      font-size: 0.95rem;
+    }
+
+    .pain-point strong {
+      color: var(--accent-amber);
+    }
+
+    .pro-tip {
+      background: rgba(52, 211, 153, 0.1);
+      border-left: 4px solid var(--accent-emerald);
+      padding: 0.9rem 1.15rem;
+      border-radius: 0 10px 10px 0;
+      margin-top: 1.25rem;
+      font-size: 0.94rem;
+    }
+
+    .pro-tip strong {
+      color: var(--accent-emerald);
+    }
+
+    .step-list {
+      list-style: none;
+      display: grid;
+      gap: 0.85rem;
+      margin-top: 1rem;
+    }
+
+    .step-item {
+      display: flex;
+      gap: 0.9rem;
+      align-items: flex-start;
+      background: var(--bg-secondary);
+      padding: 0.95rem 1.15rem;
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+    }
+
+    .step-num {
+      background: var(--accent-primary);
+      color: #0b0f19;
+      font-weight: 700;
+      font-size: 0.82rem;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 0.15rem;
+    }
+
+    code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.86em;
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--accent-primary);
+      padding: 0.12rem 0.38rem;
+      border-radius: 5px;
+    }
+
+    /* Comparison Table */
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 1rem;
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+      background: var(--bg-secondary);
+    }
+
+    th, td {
+      padding: 0.85rem 1rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border-color);
+      vertical-align: top;
+    }
+
+    th {
+      background: rgba(56, 189, 248, 0.08);
+      color: var(--accent-primary);
+      font-weight: 600;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Diagram Container */
+    .diagram-box {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 1.5rem;
+      margin: 1.1rem 0;
+      overflow-x: auto;
+      text-align: center;
+    }
+
+    .diagram-caption {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-top: 0.65rem;
+      text-align: center;
+    }
+
+    /* Code / Prompt Box */
+    .code-wrapper {
+      position: relative;
+      margin-top: 1rem;
+    }
+
+    pre {
+      background: var(--bg-code);
+      color: #e2e8f0;
+      padding: 1.25rem 1.35rem;
+      border-radius: 12px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.88rem;
+      line-height: 1.65;
+      overflow-x: auto;
+      border: 1px solid var(--border-color);
+      white-space: pre-wrap;
+    }
+
+    .copy-btn {
+      position: absolute;
+      top: 0.75rem;
+      right: 0.75rem;
+      background: rgba(255, 255, 255, 0.1);
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 0.35rem 0.75rem;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .copy-btn:hover {
+      background: var(--accent-primary);
+      color: #0b0f19;
+      border-color: var(--accent-primary);
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+      border-top: 1px solid var(--border-color);
+      margin-top: 3rem;
+    }
+
+    @media (max-width: 640px) {
+      .hero h1 {
+        font-size: 1.45rem;
+      }
+      .card {
+        padding: 1.25rem;
+      }
+    }
+
+    /* Mobile & Device Viewport Override Support (iPhone 15: 393px, iPhone 15 Pro Max: 430px) */
+    html[data-view-mode="mobile"] body {
+      font-size: 15px;
+      line-height: 1.68;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    html[data-view-mode="mobile"] .navbar {
+      padding: 0.65rem 0.95rem;
+      padding-top: max(0.65rem, env(safe-area-inset-top));
+    }
+
+    html[data-view-mode="mobile"] .brand {
+      font-size: 0.96rem;
+      gap: 0.5rem;
+    }
+
+    html[data-view-mode="mobile"] .brand-icon {
+      width: 28px;
+      height: 28px;
+      font-size: 0.8rem;
+    }
+
+    html[data-view-mode="mobile"] .btn-outline {
+      padding: 0.35rem 0.65rem;
+      font-size: 0.78rem;
+    }
+
+    html[data-view-mode="mobile"] .container {
+      padding: 1.1rem 0.95rem 3.5rem;
+    }
+
+    html[data-view-mode="mobile"] .hero {
+      padding: 1.25rem 1.15rem;
+      border-radius: 14px;
+      margin-bottom: 1.35rem;
+    }
+
+    html[data-view-mode="mobile"] .hero h1 {
+      font-size: 1.32rem;
+      line-height: 1.4;
+    }
+
+    html[data-view-mode="mobile"] .hero p {
+      font-size: 0.92rem;
+    }
+
+    html[data-view-mode="mobile"] .kpi-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.65rem;
+      margin-bottom: 1.65rem;
+    }
+
+    html[data-view-mode="mobile"] .kpi-card {
+      padding: 0.85rem 0.9rem;
+      border-radius: 12px;
+    }
+
+    html[data-view-mode="mobile"] .kpi-value {
+      font-size: 0.96rem;
+    }
+
+    html[data-view-mode="mobile"] .kpi-sub {
+      font-size: 0.76rem;
+      line-height: 1.4;
+    }
+
+    html[data-view-mode="mobile"] .section-header h2 {
+      font-size: 1.15rem;
+      line-height: 1.38;
+    }
+
+    html[data-view-mode="mobile"] .card {
+      padding: 1.15rem 1.05rem;
+      border-radius: 14px;
+    }
+
+    html[data-view-mode="mobile"] .card h3 {
+      font-size: 1.05rem;
+    }
+
+    html[data-view-mode="mobile"] .step-item {
+      padding: 0.8rem 0.9rem;
+      gap: 0.7rem;
+      font-size: 0.9rem;
+    }
+
+    html[data-view-mode="mobile"] .diagram-box {
+      padding: 0.85rem 0.5rem;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    html[data-view-mode="mobile"] pre {
+      font-size: 0.8rem;
+      padding: 2.3rem 0.9rem 1rem;
+    }
+
+    @media (max-width: 640px) {
+      .navbar {
+        padding: 0.65rem 0.95rem;
+        padding-top: max(0.65rem, env(safe-area-inset-top));
+      }
+      .container {
+        padding: 1.1rem 0.95rem 3.5rem;
+      }
+      .hero {
+        padding: 1.25rem 1.15rem;
+      }
+      .hero h1 {
+        font-size: 1.32rem;
+      }
+      .kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.65rem;
+      }
+      .card {
+        padding: 1.15rem 1.05rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation (Automatically hidden when embedded inside index.html iframe) -->
+  <nav class="navbar" id="postNavbar">
+    <a href="../index.html" target="_top" class="brand">
+      <div class="brand-icon">AI</div>
+      <span>政峰AI學習站</span>
+    </a>
+    <div class="nav-actions">
+      <a href="../index.html" target="_top" class="btn-outline" id="backToHubBtn">📚 歷史學習入口</a>
+      <button class="btn-outline" id="themeToggle" onclick="toggleTheme()">☀️ 切換淺色</button>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- Hero Header -->
+    <header class="hero">
+      <div class="hero-meta">
+        <span class="badge">📅 2026-12-14（週一）</span>
+        <span class="badge level">🎯 入門至進階：Prompt 實戰 ＆ AI 工具基建</span>
+        <span class="badge topic">💡 立場差分顯影 ＋ 統一多模型閘道</span>
+      </div>
+      <h1>別再讓 AI 寫出「和事佬假共識摘要」或因單一 API 斷線全盤卡死！Stance-Delta 分歧顯影術 ＆「OpenRouter / LiteLLM 統一模型閘道與預算熔斷」實戰指南</h1>
+      <p>
+        週一開工最常撞見兩大隱形地雷：第一，把冗長的 Slack／LINE 討論串丟給 AI「總結重點」，AI 卻為了語氣圓融把關鍵反對意見與名詞錯位通通抹平；第二，自己寫好的 AI 自動化腳本綁死單一廠商 API，半夜遇上 429 限流就整條斷線，甚至在迴圈裡燒穿額度。今天帶你一次掌握「多方討論分歧顯影術」與「統一多模型閘道防爆架構」。
+      </p>
+    </header>
+
+    <!-- Quick KPI Overview -->
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">實戰主題一</div>
+        <div class="kpi-value">Stance-Delta 分歧顯影</div>
+        <div class="kpi-sub">從討好式摘要進化為「立場歸戶 ＋ 假共識拆彈 ＋ 隱含前提掃描」</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">實戰主題二</div>
+        <div class="kpi-value">統一 AI 閘道防爆網</div>
+        <div class="kpi-sub">OpenRouter ＆ LiteLLM：一把端點接全模型＋自動 Fallback＋硬性上限</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">適用對象與場景</div>
+        <div class="kpi-value">跨部門協作 ＆ 工具製作者</div>
+        <div class="kpi-sub">長討論串複盤、跨團隊對齊、Python／n8n／Agent API 抗震部署</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">預估閱讀與實作</div>
+        <div class="kpi-value">10 分鐘閱讀 + 5 分鐘練習</div>
+        <div class="kpi-sub">內含 2 張架構流程圖 + 2 組比較表 + 雙模式一鍵複製 Prompt</div>
+      </div>
+    </section>
+
+    <!-- Section 1: Deep Dive 1 -->
+    <section class="section">
+      <div class="section-header">
+        <span>🔍</span>
+        <h2>今日實戰主題一：終結「和事佬式假共識」！Stance-Delta 多方討論分歧顯影術</h2>
+      </div>
+
+      <div class="card">
+        <h3>為什麼你叫 AI「整理這串討論重點」，反而更容易開會翻車？</h3>
+        <p>
+          當你把 40 則 LINE 群組對話、Slack 討論串或跨部門 Email 往返丟給 AI，下指令「請幫我總結這串討論的結論」，大語言模型基於「追求通順與正向總結」的訓練慣性，極容易產出看起來人人皆大歡喜的<strong>「和事佬式假共識（Artificial Consensus）」</strong>——例如寫出「團隊一致同意加速推進新方案，並將再評估細節」。
+        </p>
+        <p>
+          但真實現場往往藏著三個致命暗礁：第一，業務已經點頭，研發卻留言「這週絕對做不完」卻被 AI 稀釋成「建議評估時程」；第二，兩位主管都說「下週上線」，但甲方指的是「正式環境對外開放」，乙方指的是「內部測試機 Demo」；第三，整串對話建立在一個「沒人確認過的隱含前提」上（例如預設舊資料庫能直接匯出）。
+        </p>
+
+        <div class="pain-point">
+          <strong>💡 一句話痛點破解：</strong> 不要叫 AI「總結共識」，要強制它做<strong>「立場歸戶（Stance Attribution）＋ 假共識名詞拆解（Semantic Mismatch）＋ 未驗證前提探測（Hidden Assumption Radar）」</strong>——先把裂縫照亮，再談推進！
+        </div>
+
+        <!-- Mermaid Diagram 1 -->
+        <div class="diagram-box">
+          <pre class="mermaid">
+flowchart LR
+    A["💬 雜亂多方對話串\nLINE / Slack / Email 往返"] --> B["🏷️ 第一步：發話者立場歸戶\n逐人標記 贊成 / 保留 / 反對 / 轉移"]
+    B --> C{"⚖️ 第二步：三層分流診斷"}
+    C --> D["✅ 真共識\n明確拍板且無異議"]
+    C --> E["⚡ 顯性分歧\n點名誰反對誰、卡在哪個資源"]
+    C --> F["🎭 假共識警報\n用詞相同但定義或時程錯位"]
+    D & E & F --> G["🕳️ 第三步：隱含前提探測器\n抓出沒講出口的危險假設"]
+    G --> H["🎯 第四步：5 分鐘破局提問單\n指定對象與二選一釐清問題"]
+          </pre>
+          <div class="diagram-caption">圖 1：將「扁平摘要」升級為「決策雷達」的 Stance-Delta 四步分歧顯影工作流</div>
+        </div>
+
+        <ul class="step-list">
+          <li class="step-item">
+            <div class="step-num">1</div>
+            <div>
+              <strong>強制「發話者歸戶」，禁用模糊主詞：</strong> 在 Prompt 中明確禁止 AI 使用「大家認為」、「團隊傾向」、「多數人同意」等集體模糊詞，規定每一項主張與擔憂都必須綁定具體姓名或角色（例如 <code>[業務-王經理]</code> 主張、<code>[工程-小陳]</code> 提出反對）。
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">2</div>
+            <div>
+              <strong>獨立開闢「假共識（名詞／邊界錯位）」檢查欄：</strong> 專門命令 AI 獵殺「表面同意、實則雞同鴨講」的片段。舉凡「盡快」、「新版」、「先做一版」、「費用合理」這類沒有數字與邊界的詞，只要兩人理解不同，就必須拉出紅燈警示。
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">3</div>
+            <div>
+              <strong>啟動「隱含前提掃描（Unspoken Assumptions）」：</strong> 請 AI 像老練的專案顧問一樣反問：「要讓這串對話的計畫成立，大家是不是偷偷預設了某個條件（如法務兩天內必過、客戶會提供乾淨 Excel）？」並標註一旦該假設為假時的衝擊程度。
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">4</div>
+            <div>
+              <strong>產出「點名式破局提問單」取代空泛 Next Steps：</strong> 不要寫「後續再討論技術細節」，而是生成最多 3 題可直接複製貼回群組的精準提問——每題鎖定 <code>@特定發話者</code>、提供 A/B 選項與截止時間，把 1 小時會議壓縮成 3 則群組回覆。
+            </div>
+          </li>
+        </ul>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>對比維度</th>
+                <th>傳統「幫我總結重點」Prompt</th>
+                <th>Stance-Delta 分歧顯影術（推薦）</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>對衝突的處理方式</strong></td>
+                <td>用「部分成員提出時程考量」等外交辭令淡化</td>
+                <td>建立<strong>衝突矩陣</strong>：誰 vs 誰、爭執點、各自底線與證據</td>
+              </tr>
+              <tr>
+                <td><strong>主詞精準度</strong></td>
+                <td>充斥「團隊決定、整體而言」等無主句</td>
+                <td>100% 綁定發話者姓名，並區分「拍板者」與「建議者」</td>
+              </tr>
+              <tr>
+                <td><strong>盲區偵測力</strong></td>
+                <td>只重述表面文字，看不出字裡行間的雞同鴨講</td>
+                <td>主動揭露<strong>假共識錯位</strong>與<strong>未驗證隱含前提</strong></td>
+              </tr>
+              <tr>
+                <td><strong>會後推進效率</strong></td>
+                <td>產出「持續追蹤、再行溝通」的無效待辦</td>
+                <td>直接生成可複製發送的 <strong>@點名二選一破局問句</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="pro-tip">
+          <strong>🛡️ 實戰加值小撇步：</strong> 丟長對話給 AI 前，記得連同發話者的<strong>職責角色（例如誰是預算拍板人、誰是執行者）</strong>一起貼在開頭兩行。AI 才會知道某位執行者的一句「好像有點緊」其實是高風險紅燈，而不是可有可無的小抱怨！
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Deep Dive 2 -->
+    <section class="section">
+      <div class="section-header">
+        <span>🛡️</span>
+        <h2>今日實戰主題二：告別單點斷線與帳單爆表！「統一多模型閘道（OpenRouter / LiteLLM）＋ 自動備援熔斷」實戰架構</h2>
+      </div>
+
+      <div class="card">
+        <h3>為什麼寫自動化腳本與 Agent 工作流，絕對不能直接把程式綁死在單一 AI API？</h3>
+        <p>
+          當你從網頁版聊天進階到「用 Python 寫批次工具、在 n8n 串自動化、或在 Cursor／Agent 裡呼叫模型」，很快就會遇到三個血淚現場：第一，<strong>「改換模型就要重寫 SDK」</strong>——今天寫死 OpenAI SDK，明天想換 Claude 或 Gemini 省錢或測效果，整份認證與解析碼都要改；第二，<strong>「單點斷線就整條工作流掛掉」</strong>——半夜自動排程遇到尖峰 <code>429 Rate Limit</code> 或 <code>503 伺服器忙碌</code>，整批任務直接報廢；第三，<strong>「失控迴圈燒穿信用卡」</strong>——測試 Agent 時不小心無限重試或餵進巨無霸檔案，一覺醒來帳單多出數千元。
+        </p>
+        <p>
+          2026 年最成熟的工程解法，是在你的應用程式與各家模型廠商之間，架上一層<strong>「統一多模型閘道（Unified AI Gateway）」</strong>：對內只講同一套標準 OpenAI 相容介面（同一個 URL 與呼叫格式），對外由閘道自動處理模型路由、故障降級（Fallback）與硬性花費天花板（Budget Cap）。
+        </p>
+
+        <div class="pain-point">
+          <strong>💡 一句話痛點破解：</strong> 你的程式或 n8n 永遠只需要認識<strong>「單一閘道入口」</strong>；把「換模型、斷線切換備援、超支自動斷電」全部交給 OpenRouter（雲端免維運）或 LiteLLM（本機／私有化）這層轉接器來扛！
+        </div>
+
+        <!-- Mermaid Diagram 2 -->
+        <div class="diagram-box">
+          <pre class="mermaid">
+flowchart TD
+    App["💻 你的應用 / 自動化腳本 / n8n / IDE\n只呼叫單一 OpenAI 相容端點"] --> Guard{"💰 預算熔斷檢查\n是否超過每日或總額度上限？"}
+    Guard -- "已超支：立即擋下" --> Stop["🛑 觸發 Budget Cap 熔斷\n回傳錯誤並保護信用卡"]
+    Guard -- "額度正常：放行" --> Primary["🚀 主力模型嘗試\n例如 Claude / GPT 旗艦版\n設定 Timeout 15 秒"]
+    Primary -- "HTTP 200 成功" --> Out["✅ 統一標準格式回傳結果\n自動記錄 Token 與花費帳本"]
+    Primary -- "遇 429 限流 / 503 / 超時" --> Fallback1["🔄 自動備援第一順位\n切換 Gemini / DeepSeek 等高性價比模型"]
+    Fallback1 -- "成功" --> Out
+    Fallback1 -- "雲端全掛或斷網" --> Fallback2["🏠 終極保底順位\n本機 Ollama 離線模型繼續撐場"]
+    Fallback2 --> Out
+          </pre>
+          <div class="diagram-caption">圖 2：具備「預算熔斷 ＋ 級聯備援（Cascade Fallback）＋ 統一介面」的 AI 閘道防爆架構</div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>閘道方案比較</th>
+                <th>☁️ OpenRouter（雲端聚合平台）</th>
+                <th>🏠 LiteLLM Proxy（開源本機／自架閘道）</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>適合誰與啟動門檻</strong></td>
+                <td><strong>零基礎～進階皆宜</strong>：免裝伺服器、註冊拿一把 Key 馬上用，直接省去申請 5 家海外帳號與綁多張卡的麻煩</td>
+                <td><strong>Python 開發者／重度隱私控</strong>：本機一行指令啟動（<code>uvx litellm</code>），可把自家 API Key 與本機 Ollama 統一打包成內網端點</td>
+              </tr>
+              <tr>
+                <td><strong>支援模型與整合度</strong></td>
+                <td>單一端點直通數百款雲端商業與開源模型（含免費測試額度模型）</td>
+                <td>支援 100+ 雲端廠商（OpenAI / Anthropic / Gemini / Bedrock 等）＋ 本機 Ollama / vLLM</td>
+              </tr>
+              <tr>
+                <td><strong>斷線備援（Fallback）</strong></td>
+                <td>請求內帶入 <code>models: ["主力", "備援1", "備援2"]</code> 陣列，雲端自動秒切換</td>
+                <td>在 <code>config.yaml</code> 設定 <code>fallbacks</code> 與路由冷卻時間，遇 429/503 自動跳轉</td>
+              </tr>
+              <tr>
+                <td><strong>花費安全鎖（Budget Cap）</strong></td>
+                <td>可在後台替<strong>每把獨立 API Key 設定硬性美金上限</strong>（例如這支實驗腳本最多花 $2）</td>
+                <td>支援為每個 Virtual Key 或團隊設定 <code>max_budget</code> 與每分鐘請求數上限（RPM/TPM）</td>
+              </tr>
+              <tr>
+                <td><strong>額外成本 / 資安特性</strong></td>
+                <td>平台端有透明微幅手續費（或直接儲值按量計費）；對話經由平台轉發</td>
+                <td>軟體免費開源無抽成；金鑰與流量全留在本機或自有伺服器內，最符合企業合規</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <ul class="step-list">
+          <li class="step-item">
+            <div class="step-num">1</div>
+            <div>
+              <strong>第一步（建立單一標準介面）：</strong> 不論用 OpenRouter（<code>https://openrouter.ai/api/v1</code>）還是本機 LiteLLM（<code>http://localhost:4000/v1</code>），在你的 Python 或 n8n 裡永遠只用同一套 <code>OpenAI(base_url=..., api_key=...)</code> 寫法。從此切換模型只需改一個字串，零程式碼重構！
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">2</div>
+            <div>
+              <strong>第二步（為每支小工具發一把「限額子金鑰」）：</strong> 切記不要拿「無上限的主帳號金鑰」跑實驗腳本！在 OpenRouter 建立名為 <code>study-script-cap-2usd</code> 的子金鑰並設硬上限 <code>$2.00</code>，或在 LiteLLM 設定 <code>max_budget</code>，就算程式寫錯進入無窮迴圈也能在幾十塊台幣內自動斷電。
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">3</div>
+            <div>
+              <strong>第三步（掛上三段式級聯 Fallback 與 Timeout）：</strong> 永遠設定「主力高精度模型 ➔ 異廠牌高速高 CP 值備援模型 ➔ 免費或本機 Ollama 模型」三段接力，並為單次請求加上 <code>timeout=20</code> 秒限制，防止自動化排程被單一卡死的連線拖垮。
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">4</div>
+            <div>
+              <strong>第四步（開啟成本帳本與模型標籤分流）：</strong> 替閘道裡的模型別名取「功能導向名稱」而非寫死版本號——例如取名為 <code>smart-reasoner</code>（主力推理）與 <code>fast-extractor</code>（低價抽欄位）。日後只要更新閘道設定檔裡的模型指向，所有舊腳本瞬間無痛升級最新模型！
+            </div>
+          </li>
+        </ul>
+
+        <div class="code-wrapper" style="margin-top: 1.25rem;">
+          <pre><code># 範例 1：OpenRouter 單一請求內建 Fallback（不需額外架站，改一個 base_url 即可）
+from openai import OpenAI
+
+client = OpenAI(
+    base_url="https://openrouter.ai/api/v1",
+    api_key="你的_OPENROUTER_限額子金鑰"
+)
+
+resp = client.chat.completions.create(
+    model="anthropic/claude-sonnet-4.5",   # 主力模型
+    extra_body={
+        "models": [                        # 遇 429/503 自動依序降級備援
+            "anthropic/claude-sonnet-4.5",
+            "google/gemini-2.5-flash",
+            "openai/gpt-4o-mini"
+        ]
+    },
+    messages=[{"role": "user", "content": "請用繁體中文總結這份文件"}],
+    timeout=20
+)</code></pre>
+        </div>
+
+        <div class="code-wrapper" style="margin-top: 1rem;">
+          <pre><code># 範例 2：LiteLLM 本機閘道 config.yaml（把雲端 + 本機 Ollama 綁成功能別名與備援）
+model_list:
+  - model_name: fast-extractor
+    litellm_params:
+      model: gemini/gemini-2.5-flash
+      api_key: os.environ/GEMINI_API_KEY
+  - model_name: local-fallback
+    litellm_params:
+      model: ollama/qwen2.5:14b
+      api_base: http://localhost:11434
+
+router_settings:
+  fallbacks:
+    - fast-extractor: ["local-fallback"]  # 雲端斷線自動改跑本機離線模型
+  num_retries: 2
+  timeout: 20
+
+# 一行免安裝啟動本機統一閘道（需先備妥 uv）：
+# uvx --from 'litellm[proxy]' litellm --config config.yaml --port 4000</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Micro-Action & Prompt -->
+    <section class="section">
+      <div class="section-header">
+        <span>💡</span>
+        <h2>今日 5 分鐘實戰練習（Micro-Action）：雙模式一鍵複製 Prompt</h2>
+      </div>
+
+      <div class="card">
+        <h3>挑一個你今天最需要的場景，直接複製貼上試跑！</h3>
+        <p>
+          下方提供兩組開箱即用的實戰提示詞：<strong>模式 A</strong> 幫你把任何混亂群組或會議討論串瞬間照出「分歧與假共識」；<strong>模式 B</strong> 幫你根據手邊已有的工具與預算，自動生成防斷線、防超支的「統一 AI 閘道」配置與測試程式碼。
+        </p>
+
+        <div class="code-wrapper">
+          <button class="copy-btn" onclick="copyPrompt(this)">📋 複製 Prompt</button>
+          <pre id="dailyPrompt">【任務模式選擇】（請依需求保留「模式 A」或「模式 B」）
+
+=== 模式 A：Stance-Delta「多方討論分歧顯影 ＋ 隱含前提探測器」 ===
+你是一位極度敏銳的跨部門專案稽核顧問。我將貼上一串多方討論紀錄（LINE / Slack / Email / 會議文字），請幫我做「反和事佬」結構化拆解。嚴禁使用「大家認為、團隊普遍同意」等模糊主詞來掩蓋分歧。
+
+&lt;discussion_input&gt;
+- 討論背景／本次要拍板的目標：[例如：決定 Q1 新功能是否趕在月底前上線]
+- 關鍵參與者角色權責（若知道可填）：[例如：王經理=PM拍板人、小陳=後端主責、Lisa=業務窗口]
+- 原始討論串內容：
+"""
+[在此直接貼上你的對話紀錄或會議文字]
+"""
+&lt;/discussion_input&gt;
+
+【嚴格輸出格式（繁體中文）】
+1. **發話者立場總表（Markdown 表格）**：欄位為 `參與者`、`核心主張`、`立場標籤（✅贊成 / ⚠️有條件保留 / ❌反對 / 🔀轉移焦點）`、`關鍵依據或卡點`。
+2. **三層分流診斷**：
+   - **✅ 真共識**：所有相關方明確同意且邊界清晰的事項（限列有白紙黑字依據者）。
+   - **⚡ 顯性分歧**：誰與誰意見衝突、具體爭執點是什麼、各自不能退讓的原因。
+   - **🎭 假共識警報（Semantic Mismatch）**：找出對話中「表面看起來沒人反對，但雙方對名詞、時程、環境或責任歸屬理解其實不同」的模糊地帶。
+3. **🕳️ 隱含前提探測（Unspoken Assumptions）**：列出 2～3 個「對話沒明講、卻被當成理所當然」的危險假設，並標註「若該假設不成立」的衝擊等級（高／中）。
+4. **🎯 明日 5 分鐘破局提問單**：寫出最多 3 題可直接貼回群組的精準問句，每題必須 `@特定發話者` 並提供「A / B 二選一或明確數字填答格式」。
+
+--------------------------------------------------
+
+=== 模式 B：「統一多模型閘道（OpenRouter / LiteLLM）防爆架構生成器」 ===
+你是一位專精 AI 系統韌性與成本控管的工程架構師。我想替我的個人腳本／小工具導入「統一多模型閘道」，徹底解決單一 API 斷線卡死與誤觸迴圈爆帳單的風險。
+
+&lt;gateway_requirements&gt;
+- 我的使用場景：[例如：Python 批次文件清洗腳本 / n8n 自動化工作流 / 本機小助手]
+- 偏好的閘道方案：[選一：A. OpenRouter 雲端免維運 / B. LiteLLM 本機 Proxy 閘道]
+- 想串接的模型組合：
+  - 主力高精度模型：[例如：Claude Sonnet / GPT / Gemini Pro]
+  - 斷線備援模型：[例如：Gemini Flash / DeepSeek / 本機 Ollama]
+- 安全預算上限：[例如：單支腳本每月上限 5 美元，單次請求超時 20 秒]
+&lt;/gateway_requirements&gt;
+
+【嚴格交付內容（繁體中文）】
+1. **架構與路由說明**：用簡明列表說明當主力模型回傳 `429` 或 `503` 時，如何自動切換備援，以及預算上限在哪一層攔截。
+2. **可直接執行的設定與程式碼**：
+   - 若選 OpenRouter：提供標準 `openai` Python SDK（含 `extra_body.models` 自動 Fallback 與 `timeout` 設定）及單筆估算 Token 保護寫法。
+   - 若選 LiteLLM：提供完整 `config.yaml`（含功能別名、`fallbacks`、冷卻與重試參數）、`.env` 範本與 `uvx` 一行啟動指令，外加一段呼叫 `localhost:4000` 的驗證測試腳本。
+3. **上線前 3 項防呆檢查清單**：確保金鑰不外洩、錯誤不靜默吞掉、超支即時停機。</pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>政峰AI學習站 Daily AI Learning Hub • 為您量身打造的專屬知識庫</p>
+  </footer>
+
+  <script>
+    // Theme toggle with localStorage persistence
+
+    function applyPostViewMode(mode) {
+      const effective = (mode === 'auto')
+        ? (window.innerWidth <= 820 ? 'mobile' : 'desktop')
+        : mode;
+      document.documentElement.setAttribute('data-view-mode', effective);
+      const vBtn = document.getElementById('viewModeToggle');
+      if (vBtn) {
+        vBtn.innerHTML = effective === 'mobile' ? '💻 電腦版' : '📱 手機版';
+      }
+    }
+
+    function togglePostViewMode() {
+      const cur = document.documentElement.getAttribute('data-view-mode') || 'desktop';
+      const next = cur === 'mobile' ? 'desktop' : 'mobile';
+      localStorage.setItem('ai-hub-view-mode', next);
+      applyPostViewMode(next);
+    }
+
+    function applyTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      localStorage.setItem('ai-hub-theme', theme);
+      const btn = document.getElementById('themeToggle');
+      if (btn) {
+        btn.innerHTML = theme === 'dark' ? '☀️ 切換淺色' : '🌙 切換深色';
+      }
+    }
+
+    function toggleTheme() {
+      const current = document.documentElement.getAttribute('data-theme') || 'dark';
+      const next = current === 'dark' ? 'light' : 'dark';
+      applyTheme(next);
+    }
+
+    // Initialize saved theme (default dark) & detect if inside index.html iframe
+    (function () {
+      const saved = localStorage.getItem('ai-hub-theme') || 'dark';
+      applyTheme(saved);
+      applyPostViewMode('auto');
+      window.addEventListener('resize', () => applyPostViewMode('auto'));
+      if (window.self !== window.top) {
+        const nav = document.getElementById('postNavbar');
+        if (nav) nav.style.display = 'none';
+      }
+      window.addEventListener('storage', (e) => {
+        if (e.key === 'ai-hub-theme' && e.newValue) {
+          applyTheme(e.newValue);
+        }
+        if (e.key === 'ai-hub-view-mode' && e.newValue) {
+          applyPostViewMode(e.newValue);
+        }
+      });
+    })();
+
+    // Copy Prompt helper
+    function copyPrompt(btn) {
+      const text = document.getElementById('dailyPrompt').innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        const original = btn.innerHTML;
+        btn.innerHTML = '✅ 已複製！';
+        setTimeout(() => { btn.innerHTML = original; }, 2000);
+      });
+    }
+  </script>
+</body>
+</html>
