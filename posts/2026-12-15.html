@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>2026-12-15｜政峰AI學習站 Daily AI Learning Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script type="module">
+    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+    window.mermaid = mermaid;
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: document.documentElement.getAttribute('data-theme') === 'light' ? 'default' : 'dark',
+      securityLevel: 'loose',
+      fontFamily: '"Noto Sans TC", "Inter", sans-serif'
+    });
+  </script>
+  <style>
+    :root[data-theme="dark"] {
+      --bg-primary: #0b0f19;
+      --bg-secondary: #111827;
+      --bg-card: #161f33;
+      --bg-card-hover: #1e2942;
+      --bg-code: #090d16;
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --border-color: #1e293b;
+      --accent-primary: #38bdf8;
+      --accent-secondary: #818cf8;
+      --accent-emerald: #34d399;
+      --accent-amber: #fbbf24;
+      --accent-rose: #fb7185;
+      --badge-bg: rgba(56, 189, 248, 0.12);
+      --shadow-card: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+    }
+
+    :root[data-theme="light"] {
+      --bg-primary: #f8fafc;
+      --bg-secondary: #ffffff;
+      --bg-card: #ffffff;
+      --bg-card-hover: #f1f5f9;
+      --bg-code: #0f172a;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --border-color: #e2e8f0;
+      --accent-primary: #0284c7;
+      --accent-secondary: #4f46e5;
+      --accent-emerald: #059669;
+      --accent-amber: #d97706;
+      --accent-rose: #e11d48;
+      --badge-bg: rgba(2, 132, 199, 0.1);
+      --shadow-card: 0 8px 24px -6px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Noto Sans TC', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.75;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* Top Navigation */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--bg-secondary);
+      border-bottom: 1px solid var(--border-color);
+      padding: 0.85rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      backdrop-filter: blur(12px);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: var(--text-primary);
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      padding: 0.45rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: all 0.2s ease;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent-primary);
+      color: var(--accent-primary);
+      background: var(--badge-bg);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 2.2rem 1.5rem 4rem;
+    }
+
+    /* Hero Banner */
+    .hero {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.12), rgba(129, 140, 248, 0.12));
+      border: 1px solid var(--border-color);
+      border-radius: 18px;
+      padding: 2rem 2.2rem;
+      margin-bottom: 2.2rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .badge {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.28rem 0.75rem;
+      border-radius: 999px;
+      background: var(--badge-bg);
+      color: var(--accent-primary);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+    }
+
+    .badge.level {
+      background: rgba(52, 211, 153, 0.14);
+      color: var(--accent-emerald);
+      border-color: rgba(52, 211, 153, 0.3);
+    }
+
+    .badge.topic {
+      background: rgba(129, 140, 248, 0.14);
+      color: var(--accent-secondary);
+      border-color: rgba(129, 140, 248, 0.3);
+    }
+
+    .hero h1 {
+      font-size: 1.85rem;
+      line-height: 1.35;
+      margin-bottom: 0.75rem;
+      letter-spacing: -0.01em;
+    }
+
+    .hero p {
+      color: var(--text-secondary);
+      font-size: 1.02rem;
+    }
+
+    /* Quick Summary Cards */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .kpi-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 1.2rem 1.35rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .kpi-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.35rem;
+    }
+
+    .kpi-value {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 0.25rem;
+    }
+
+    .kpi-sub {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    /* Section Styling */
+    .section {
+      margin-bottom: 2.8rem;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .section-header h2 {
+      font-size: 1.38rem;
+      font-weight: 700;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 1.65rem 1.85rem;
+      margin-bottom: 1.35rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.65rem;
+      color: var(--accent-primary);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .card p + p {
+      margin-top: 0.75rem;
+    }
+
+    .pain-point {
+      background: rgba(251, 191, 36, 0.1);
+      border-left: 4px solid var(--accent-amber);
+      padding: 0.85rem 1.1rem;
+      border-radius: 0 10px 10px 0;
+      margin: 0.9rem 0 1.2rem;
+      font-size: 0.95rem;
+    }
+
+    .pain-point strong {
+      color: var(--accent-amber);
+    }
+
+    .pro-tip {
+      background: rgba(52, 211, 153, 0.1);
+      border-left: 4px solid var(--accent-emerald);
+      padding: 0.9rem 1.15rem;
+      border-radius: 0 10px 10px 0;
+      margin-top: 1.25rem;
+      font-size: 0.94rem;
+    }
+
+    .pro-tip strong {
+      color: var(--accent-emerald);
+    }
+
+    .step-list {
+      list-style: none;
+      display: grid;
+      gap: 0.85rem;
+      margin-top: 1rem;
+    }
+
+    .step-item {
+      display: flex;
+      gap: 0.9rem;
+      align-items: flex-start;
+      background: var(--bg-secondary);
+      padding: 0.95rem 1.15rem;
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+    }
+
+    .step-num {
+      background: var(--accent-primary);
+      color: #0b0f19;
+      font-weight: 700;
+      font-size: 0.82rem;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 0.15rem;
+    }
+
+    code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.86em;
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--accent-primary);
+      padding: 0.12rem 0.38rem;
+      border-radius: 5px;
+    }
+
+    /* Comparison Table */
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 1rem;
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+      background: var(--bg-secondary);
+    }
+
+    th, td {
+      padding: 0.85rem 1rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border-color);
+      vertical-align: top;
+    }
+
+    th {
+      background: rgba(56, 189, 248, 0.08);
+      color: var(--accent-primary);
+      font-weight: 600;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Diagram Container */
+    .diagram-box {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 1.5rem;
+      margin: 1.1rem 0;
+      overflow-x: auto;
+      text-align: center;
+    }
+
+    .diagram-caption {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-top: 0.65rem;
+      text-align: center;
+    }
+
+    /* Code / Prompt Box */
+    .code-wrapper {
+      position: relative;
+      margin-top: 1rem;
+    }
+
+    pre {
+      background: var(--bg-code);
+      color: #e2e8f0;
+      padding: 1.25rem 1.35rem;
+      border-radius: 12px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.88rem;
+      line-height: 1.65;
+      overflow-x: auto;
+      border: 1px solid var(--border-color);
+      white-space: pre-wrap;
+    }
+
+    .copy-btn {
+      position: absolute;
+      top: 0.75rem;
+      right: 0.75rem;
+      background: rgba(255, 255, 255, 0.1);
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 0.35rem 0.75rem;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .copy-btn:hover {
+      background: var(--accent-primary);
+      color: #0b0f19;
+      border-color: var(--accent-primary);
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+      border-top: 1px solid var(--border-color);
+      margin-top: 3rem;
+    }
+
+    @media (max-width: 640px) {
+      .hero h1 {
+        font-size: 1.45rem;
+      }
+      .card {
+        padding: 1.25rem;
+      }
+    }
+
+    /* Mobile & Device Viewport Override Support (iPhone 15: 393px, iPhone 15 Pro Max: 430px) */
+    html[data-view-mode="mobile"] body {
+      font-size: 15px;
+      line-height: 1.68;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    html[data-view-mode="mobile"] .navbar {
+      padding: 0.65rem 0.95rem;
+      padding-top: max(0.65rem, env(safe-area-inset-top));
+    }
+
+    html[data-view-mode="mobile"] .brand {
+      font-size: 0.96rem;
+      gap: 0.5rem;
+    }
+
+    html[data-view-mode="mobile"] .brand-icon {
+      width: 28px;
+      height: 28px;
+      font-size: 0.8rem;
+    }
+
+    html[data-view-mode="mobile"] .btn-outline {
+      padding: 0.35rem 0.65rem;
+      font-size: 0.78rem;
+    }
+
+    html[data-view-mode="mobile"] .container {
+      padding: 1.1rem 0.95rem 3.5rem;
+    }
+
+    html[data-view-mode="mobile"] .hero {
+      padding: 1.25rem 1.15rem;
+      border-radius: 14px;
+      margin-bottom: 1.35rem;
+    }
+
+    html[data-view-mode="mobile"] .hero h1 {
+      font-size: 1.32rem;
+      line-height: 1.4;
+    }
+
+    html[data-view-mode="mobile"] .hero p {
+      font-size: 0.92rem;
+    }
+
+    html[data-view-mode="mobile"] .kpi-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.65rem;
+      margin-bottom: 1.65rem;
+    }
+
+    html[data-view-mode="mobile"] .kpi-card {
+      padding: 0.85rem 0.9rem;
+      border-radius: 12px;
+    }
+
+    html[data-view-mode="mobile"] .kpi-value {
+      font-size: 0.96rem;
+    }
+
+    html[data-view-mode="mobile"] .kpi-sub {
+      font-size: 0.76rem;
+      line-height: 1.4;
+    }
+
+    html[data-view-mode="mobile"] .section-header h2 {
+      font-size: 1.15rem;
+      line-height: 1.38;
+    }
+
+    html[data-view-mode="mobile"] .card {
+      padding: 1.15rem 1.05rem;
+      border-radius: 14px;
+    }
+
+    html[data-view-mode="mobile"] .card h3 {
+      font-size: 1.05rem;
+    }
+
+    html[data-view-mode="mobile"] .step-item {
+      padding: 0.8rem 0.9rem;
+      gap: 0.7rem;
+      font-size: 0.9rem;
+    }
+
+    html[data-view-mode="mobile"] .diagram-box {
+      padding: 0.85rem 0.5rem;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    html[data-view-mode="mobile"] pre {
+      font-size: 0.8rem;
+      padding: 2.3rem 0.9rem 1rem;
+    }
+
+    @media (max-width: 640px) {
+      .navbar {
+        padding: 0.65rem 0.95rem;
+        padding-top: max(0.65rem, env(safe-area-inset-top));
+      }
+      .container {
+        padding: 1.1rem 0.95rem 3.5rem;
+      }
+      .hero {
+        padding: 1.25rem 1.15rem;
+      }
+      .hero h1 {
+        font-size: 1.32rem;
+      }
+      .kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.65rem;
+      }
+      .card {
+        padding: 1.15rem 1.05rem;
+      }
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation (Automatically hidden when embedded inside index.html iframe) -->
+  <nav class="navbar" id="postNavbar">
+    <a href="../index.html" target="_top" class="brand">
+      <div class="brand-icon">AI</div>
+      <span>政峰AI學習站</span>
+    </a>
+    <div class="nav-actions">
+      <a href="../index.html" target="_top" class="btn-outline" id="backToHubBtn">📚 歷史學習入口</a>
+      <button class="btn-outline" id="themeToggle" onclick="toggleTheme()">☀️ 切換淺色</button>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- Hero Header -->
+    <header class="hero">
+      <div class="hero-meta">
+        <span class="badge">📅 2026-12-15（週二）</span>
+        <span class="badge level">🎯 入門至進階：工具與實戰應用</span>
+        <span class="badge topic">⚙️ 規則編譯 × 批處理降本</span>
+      </div>
+      <h1>別再讓 AI 漏看「但書例外」或傻傻一筆一筆燒 API！IF-THEN 決策表編譯術 ＆「Batch API 5 折批處理 × Hash 指紋快取」實戰指南</h1>
+      <p>
+        今天要破解兩個從「日常辦公」到「自動化批處理」最常見的隱形坑：第一，為什麼把公司報銷辦法、合約條款或客服 SOP 整份丟給 AI 問「這樣算過關嗎？」，AI 總是漏看後半段的例外條款？答案是先做<strong>「IF-THEN 決策表編譯（Policy-to-Decision-Table）」</strong>；第二，當你要處理數百封信件、翻譯文件或貼商品標籤時，別再寫 <code>for</code> 迴圈一筆一筆打即時 API！教你用<strong>「SHA-256 內容指紋快取 ＋ 官方 5 折 Batch API」</strong>，把重複計算歸零、單價直接砍半、還完全不撞限流。
+      </p>
+    </header>
+
+    <!-- Quick KPI Overview -->
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">實戰主題一</div>
+        <div class="kpi-value">IF-THEN 決策表編譯術</div>
+        <div class="kpi-sub">把冗長規章轉成無歧義規則表，順手抓出原文漏洞</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">實戰主題二</div>
+        <div class="kpi-value">Batch API × 指紋快取</div>
+        <div class="kpi-sub">Hash 去重省重跑費 ＋ 官方非同步通道 API 費打 5 折</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">核心應用價值</div>
+        <div class="kpi-value">零漏條款 × 半價批處理</div>
+        <div class="kpi-sub">兼顧規則判讀準確率與大規模任務的帳單安全</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">預估閱讀與實作</div>
+        <div class="kpi-value">10 分鐘閱讀 + 5 分鐘練習</div>
+        <div class="kpi-sub">內含 2 張流程架構圖 ＋ 雙模式即貼即用 Prompt</div>
+      </div>
+    </section>
+
+    <!-- Section 1: Deep Dive 1 -->
+    <section class="section">
+      <div class="section-header">
+        <span>🧩</span>
+        <h2>今日實戰主題一：別再直接拿長規章問「算不算通過？」！IF-THEN 決策表編譯術（Decision-Table Prompting）</h2>
+      </div>
+
+      <div class="card">
+        <h3>為什麼文字規章一遇到「原則上…但若…除外」，AI 判斷就容易出錯？</h3>
+        <p>
+          不管你是人資要算休假與補貼、財務要審核出差報銷、PM 要對齊會員分級優惠，還是客服要判斷退換貨資格，企業文件往往用「一段一段的散文」寫成——第一段寫「滿 1,000 元免運」，第三段括號寫「偏遠地區與冷凍品不適用」，最下面附註又補一句「VIP 會員不在此限」。
+        </p>
+        <p>
+          當你直接把整篇文字丟給 AI 問：「小明是離島 VIP 買了 1,200 元冷凍食品，免運嗎？」AI 在長文本裡做自由聯想時，極容易因為注意力權重偏移而<strong>漏掉其中一條「但書」</strong>，甚至原文根本沒寫清楚「VIP 跟冷凍品打架時誰優先」，AI 卻直接幫你腦補一個看似合理的答案！要根治這個問題，就要用軟體工程與保險精算界經典的<strong>「決策表編譯法（Decision-Table Prompting）」</strong>：<strong>先強迫 AI 把散文「編譯」成結構化 IF-THEN 表格並找出邏輯漏洞，再拿表格來做案例判定。</strong>
+        </p>
+
+        <div class="pain-point">
+          <strong>💡 一句話痛點破解：</strong> 不要讓 AI 用「閱讀測驗」的方式憑感覺回答規章問題；先叫它把條文編譯成<strong>「變數 ➔ 互斥 IF-THEN 規則表 ➔ 原文漏洞掃描」</strong>，從此每一條判例都有明確的規則編號（如 <code>R-03</code>）可追溯！
+        </div>
+
+        <!-- Mermaid Diagram 1 -->
+        <div class="diagram-box">
+          <pre class="mermaid">
+flowchart LR
+    A["📄 散文式規章原文\n報銷辦法 / 合約 / 客服 SOP\n(常夾雜括號與跨段但書)"] --> B["🧩 Step 1：變數與動作抽離\n切出所有條件因子 (身分/金額/區域)\n與最終處置動作"]
+    B --> C["📊 Step 2：編譯 IF-THEN 決策表\n排定優先順序 (例外優先於原則)\n每列附上規則編號 R1..Rn"]
+    C --> D["🔍 Step 3：衝突與盲區掃描\n揪出條文互打處與未定義灰色地帶\n標註需人工拍板項目"]
+    D --> E["🧪 Step 4：邊界案例自測題\n產出 5 題極端測試案例\n驗證規則表與轉寫 Excel/程式"]
+          </pre>
+          <div class="diagram-caption">圖 1：將模糊自然語言規章轉化為零歧義執行規則的「IF-THEN 決策表編譯管線」</div>
+        </div>
+
+        <ul class="step-list">
+          <li class="step-item">
+            <div class="step-num">1</div>
+            <div>
+              <strong>第一步（抽離條件因子與輸出結果）：</strong> 禁止 AI 一上來就總結條文，而是要求它先列出兩份清單——左邊是<strong>「判斷變數（Conditions）」</strong>（例如：客戶等級、金額門檻、申請天數、是否為特殊品項），右邊是<strong>「最終處置（Actions）」</strong>（例如：全額核准、退件補簽、免運／加收運費）。只要變數抓全了，就不會漏看隱藏在附註裡的條件。
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">2</div>
+            <div>
+              <strong>第二步（編譯為「優先序排列」的 IF-THEN 決策表）：</strong> 請 AI 把條件組合成一張 Markdown 表格，加上規則編號 <code>R-01</code>、<code>R-02</code>…，並強制遵守<strong>「特殊例外排最上面、一般原則排最下面」</strong>的短路優先序（就像程式的 <code>if / else if</code>）。每一列還必須附上「原文出處頁數或條號」，做到 100% 有據可查。
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">3</div>
+            <div>
+              <strong>第三步（執行衝突與缺口審計 Gap Audit）：</strong> 這是最值錢的一步！請 AI 刻意扮演「挑毛病測試員」，檢查這張決策表有沒有<strong>「兩條規則同時成立卻結果相反（Rule Conflict）」</strong>，以及有沒有<strong>「某種現實組合在原文完全沒提到（Coverage Gap）」</strong>。往往跑這一步就能幫團隊提前抓出辦法寫得不清不楚的爭議點。
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">4</div>
+            <div>
+              <strong>第四步（產出邊界自測題 ＋ 衍生 Excel／程式公式）：</strong> 決策表定稿後，請 AI 自動生成 5 題最容易踩雷的「極端邊界案例」讓你核對答案；確認無誤後，這張表格還可以直接請 AI 一鍵轉成 Excel <code>IFS()</code> 公式或 Python 函式，讓團隊從「人腦查條文」直接升級為「工具自動判定」。
+            </div>
+          </li>
+        </ul>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>比較面向</th>
+                <th>❌ 傳統做法：直接貼整份規章問個案</th>
+                <th>✅ 進階做法：IF-THEN 決策表編譯術</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>跨段「但書／例外」覆蓋率</strong></td>
+                <td>常只看到前面主條文，忽略散落在備註或附表裡的排除條件</td>
+                <td>先抽齊所有條件變數，且強制<strong>例外規則優先排序</strong>，極難漏判</td>
+              </tr>
+              <tr>
+                <td><strong>原文灰色地帶偵測</strong></td>
+                <td>條文沒寫清楚時，AI 會自動腦補一個聽起來合理的答案</td>
+                <td>主動列出<strong>「規則衝突」與「未定義組合清單」</strong>，絕不擅自幫你拍板</td>
+              </tr>
+              <tr>
+                <td><strong>可追溯性與對齊效率</strong></td>
+                <td>每次問都要重讀長文，同事之間各自解讀容易吵架</td>
+                <td>每個案例都標示命中的規則編號（如 <code>命中 R-02</code>），一秒對齊共識</td>
+              </tr>
+              <tr>
+                <td><strong>後續自動化延伸性</strong></td>
+                <td>只能停在聊天視窗人工一題一題問</td>
+                <td>決策表本身就是工程規格，可直接轉寫成 Excel 公式、n8n 分支或 Python 程式碼</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="pro-tip">
+          <strong>🛡️ 實戰小撇步：</strong> 把決策表定稿後，記得另外存成一份短短的 <code>rules_table.md</code>！下次有任何新同事要問報銷或客服規則，只要把這張精煉過的決策表貼給 AI（而不是貼原本 10 頁的 Word 檔），不但省下 80% Token，回答準確率還會大幅提升！
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Deep Dive 2 -->
+    <section class="section">
+      <div class="section-header">
+        <span>⚡</span>
+        <h2>今日實戰主題二：大規模 AI 任務省錢又穩定的秘密武器！「Batch API 5 折批處理 × SHA-256 指紋快取」管線</h2>
+      </div>
+
+      <div class="card">
+        <h3>別再寫 <code>for</code> 迴圈一筆一筆打即時 API！一次看懂「去重快取 ＋ 官方半價批處理」</h3>
+        <p>
+          當你開始把 AI 用在真實大量作業上——例如替 800 筆客訴自動分類貼標籤、把 400 份產品說明書翻譯並抽取規格、或對上千筆問卷逐一做結構化整理——新手最常做的事，就是叫 AI 寫一個 Python <code>for</code> 迴圈，把資料一筆一筆丟給即時 API（Synchronous API）。
+        </p>
+        <p>
+          這樣跑馬上會遇到三個超痛的現場：第一，跑不到第 50 筆就撞到<strong><code>429 Rate Limit</code> 限流</strong>被踢斷；第二，如果中途斷線或明天新增了 20 筆資料重跑一次，前面沒變過的 800 筆<strong>又重打一次 API，冤枉花兩倍錢</strong>；第三，其實只要是不急著 3 秒內拿到答案的批次工作，<strong>OpenAI、Anthropic（Claude）與 Google Gemini 三大原廠都提供了「Batch API（非同步批處理通道）」——價格直接全面打 5 折（省 50%），還享有超高獨立配額不卡即時限流！</strong>
+        </p>
+
+        <div class="pain-point">
+          <strong>💡 一句話痛點破解：</strong> 大量批次任務請永遠遵循<strong>「先算指紋查快取（重跑變 0 元） ➔ 沒算過的打包進 <code>.jsonl</code> 送官方 Batch API（剩餘費再砍半）」</strong>雙層漏斗，省錢又穩到能睡覺去！
+        </div>
+
+        <!-- Mermaid Diagram 2 -->
+        <div class="diagram-box">
+          <pre class="mermaid">
+flowchart TD
+    Data["📦 1,000 筆待處理資料\n(客訴 / 問卷 / 商品 / 文件段落)"] --> Hash["🔑 Step 1：計算內容指紋\nSHA-256(Prompt版本 + 模型 + 資料原文)"]
+    Hash --> Cache{"💾 Step 2：查詢本機 SQLite 快取\n這個指紋以前算過嗎？"}
+    Cache -- "命中快取 (例如 700 筆沒改)" --> Hit["⚡ 直接秒讀既有結果\n耗時 0ms • API 花費 $0"]
+    Cache -- "未命中 (300 筆新資料)" --> Pack["📝 Step 3：打包成 batch_input.jsonl\n每筆綁定唯一 custom_id 與結構化格式"]
+    Pack --> Submit["🚀 Step 4：送入官方 Batch API\nOpenAI / Claude / Gemini (5 折非同步通道)"]
+    Submit --> Wait["⏳ 雲端離峰排程運算\n不吃即時 RPM 限流 • 費用直降 50%"]
+    Wait --> Reconcile["📥 Step 5：下載 batch_output.jsonl\n依 custom_id 對帳並寫回快取庫"]
+    Reconcile --> Fail{"⚠️ 是否有單筆失敗？"}
+    Fail -- "全部成功" --> Done["✅ 合併快取與新結果輸出總表"]
+    Fail -- "少數失敗筆數" --> Retry["🔄 僅針對失敗 custom_id 單獨重送"]
+          </pre>
+          <div class="diagram-caption">圖 2：結合「SHA-256 指紋去重快取」與「5 折 Batch API 非同步對帳」的零浪費批處理管線</div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>比較維度</th>
+                <th>🐢 傳統即時 API <code>for</code> 迴圈</th>
+                <th>🚀 指紋快取 ＋ 官方 Batch API 管線</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>API 單價費用</strong></td>
+                <td>原價 100% 計費</td>
+                <td><strong>直接打 5 折（省 50%）</strong>（OpenAI / Claude / Gemini 官方皆支援）</td>
+              </tr>
+              <tr>
+                <td><strong>資料微調後重跑成本</strong></td>
+                <td>沒寫快取就全量重跑，重複資料再付一次 100% 費用</td>
+                <td><strong>SHA-256 指紋精準擋下未變資料</strong>，改了 5% 就只付那 5% 的半價</td>
+              </tr>
+              <tr>
+                <td><strong>限流（429）與電腦關機風險</strong></td>
+                <td>電腦不能休眠、網路斷線就得重來，隨時撞 RPM 限流</td>
+                <td>任務上傳雲端後<strong>本機可關機</strong>，且有獨立 Batch 額度不卡即時流</td>
+              </tr>
+              <tr>
+                <td><strong>回傳等待時間</strong></td>
+                <td>即時（每筆 1～5 秒，但千筆排隊可能跑 1 小時且易斷）</td>
+                <td>非同步 SLA 通常為 24 小時內（實務小批常在數分～數十分鐘完成）</td>
+              </tr>
+              <tr>
+                <td><strong>最適用場景</strong></td>
+                <td>聊天機器人、網頁即時按鈕、需要 3 秒內回應的互動</td>
+                <td>每日/每週報表整理、大量資料貼標、文件翻譯、模型評測跑分</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <ul class="step-list">
+          <li class="step-item">
+            <div class="step-num">1</div>
+            <div>
+              <strong>第一步（幫每筆資料算「雙因子指紋」）：</strong> 千萬不要只拿「原文」算 Hash！正確做法是把 <code>Prompt 提示詞版本 ＋ 指定模型名稱 ＋ 原文內容</code> 拼在一起算出 <code>SHA-256</code>。這樣只要你哪天升級了 Prompt 規則或換了更強的模型，指紋就會自動改變，舊快取不會誤擋新測試；但若只改動 10 筆資料，剩下 990 筆就會完美命中快取、半毛錢都不花！
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">2</div>
+            <div>
+              <strong>第二步（打包成標準 <code>.jsonl</code> ＋ 綁定 <code>custom_id</code>）：</strong> Batch API 不吃傳統迴圈，而是要求你把所有請求寫成一個純文字 <code>.jsonl</code> 檔（一行代表一筆獨立請求）。關鍵紀律是每行一定要填寫獨一無二的 <code>custom_id</code>（建議直接用業務主鍵或指紋前 16 碼，例如 <code>ticket_1042__a3f9c2</code>），因為雲端批次處理完<strong>不會保證照原本順序回傳</strong>，全靠 <code>custom_id</code> 精準對號入座！
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">3</div>
+            <div>
+              <strong>第三步（上傳任務並「斷線安心去忙」）：</strong> 呼叫廠商的 Batch 介面送出檔案後，會拿到一組 <code>batch_id</code>。此時你的電腦可以直接關機或去做別的事，等幾十分鐘後用另一個小腳本查詢狀態為 <code>completed</code> 時，再把結果 <code>.jsonl</code> 下載回來即可。
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">4</div>
+            <div>
+              <strong>第四步（對帳入庫 ＋ 失敗筆數自動隔離）：</strong> 下載回來的結果檔會同時包含成功結果與極少數錯誤檔（<code>error_file</code>）。腳本解析後只把成功的結果寫進本機 SQLite 快取表；若有少數失敗筆數，因為沒寫入快取，下次重新執行腳本時就會自動只挑出那幾筆重送，完全無需人工肉眼挑錯！
+            </div>
+          </li>
+        </ul>
+
+        <div class="code-wrapper" style="margin-top: 1.25rem;">
+          <pre><code># 實戰骨架：SHA-256 指紋去重 ＋ 產出標準 Batch API JSONL 任務檔（Python 內建套件即可跑）
+import hashlib
+import json
+import sqlite3
+
+PROMPT_VERSION = "v1.2_classify"
+MODEL_NAME = "gpt-4o-mini"  # 亦可視廠商替換為 Claude / Gemini 對應批處理端點
+
+def make_fingerprint(text: str) -> str:
+    payload = f"{PROMPT_VERSION}||{MODEL_NAME}||{text.strip()}"
+    return hashlib.sha256(payload.encode("utf-8")).hexdigest()
+
+# 1. 初始化本機單檔快取庫 (僅此一個 .db 檔，免架設任何伺服器)
+conn = sqlite3.connect("ai_batch_cache.db")
+conn.execute("""
+    CREATE TABLE IF NOT EXISTS cache (
+        fingerprint TEXT PRIMARY KEY,
+        result_json TEXT NOT NULL
+    )
+""")
+
+rows = [
+    {"id": "order_001", "text": "物流延遲三天，箱子還破掉"},
+    {"id": "order_002", "text": "請問發票可以幫我改開統編嗎？"},
+]
+
+pending_requests = []
+for row in rows:
+    fp = make_fingerprint(row["text"])
+    cached = conn.execute("SELECT result_json FROM cache WHERE fingerprint = ?", (fp,)).fetchone()
+    if cached:
+        print(f"⚡ 快取命中 {row['id']}，成本 $0")
+        continue
+
+    # 2. 未命中的資料才寫入標準 Batch JSONL 格式，綁定 custom_id 方便事後對帳
+    pending_requests.append({
+        "custom_id": f"{row['id']}__{fp[:16]}",
+        "method": "POST",
+        "url": "/v1/chat/completions",
+        "body": {
+            "model": MODEL_NAME,
+            "response_format": {"type": "json_object"},
+            "messages": [
+                {"role": "system", "content": "你是客訴分類器，請輸出 JSON：{\"category\": ..., \"urgency\": \"高|中|低\"}"},
+                {"role": "user", "content": row["text"]}
+            ]
+        }
+    })
+
+with open("batch_input.jsonl", "w", encoding="utf-8") as f:
+    for req in pending_requests:
+        f.write(json.dumps(req, ensure_ascii=False) + "\n")
+
+print(f"📝 已過濾快取，共打包 {len(pending_requests)} 筆新任務準備送往 5 折 Batch API！")</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Micro-Action & Prompt -->
+    <section class="section">
+      <div class="section-header">
+        <span>💡</span>
+        <h2>今日 5 分鐘實戰練習（Micro-Action）：雙模式一鍵複製 Prompt</h2>
+      </div>
+
+      <div class="card">
+        <h3>挑一個你今天最想立刻省時間或省錢的場景，直接複製貼上試跑！</h3>
+        <p>
+          下方提供兩組開箱即用的實戰提示詞：<strong>模式 A</strong> 幫你把任何複雜的辦法、合約或 SOP 條文一鍵編譯成零歧義「IF-THEN 決策表 ＋ 漏洞掃描表」；<strong>模式 B</strong> 幫你自動產出附帶「SHA-256 指紋快取 ＋ 官方 5 折 Batch API 打包與對帳」的完整 Python 執行腳本。
+        </p>
+
+        <div class="code-wrapper">
+          <button class="copy-btn" onclick="copyPrompt(this)">📋 複製 Prompt</button>
+          <pre id="dailyPrompt">【任務模式選擇】（請依需求保留「模式 A」或「模式 B」）
+
+=== 模式 A：IF-THEN 決策表編譯器（把長規章變成零歧義規則 ＋ 抓漏洞） ===
+你是一位極度嚴謹的業務規則架構師與流程稽核員。我將提供一份自然語言撰寫的規章／辦法／合約／SOP 條文，請不要寫散文摘要，而是將它「編譯」成結構化的 IF-THEN 決策表，並找出條文中的矛盾與漏洞。
+
+&lt;policy_input&gt;
+- 規章名稱與適用場景：[例如：公司國內外差旅報銷辦法 / 會員退換貨與免運規則]
+- 我最關心的實務判例（選填）：[例如：離島 VIP 買冷凍食品到底算不算免運？]
+- 規章原文：
+"""
+[在此貼上你的規章、合約條款或 SOP 文字]
+"""
+&lt;/policy_input&gt;
+
+【嚴格輸出格式（繁體中文）】
+1. **條件因子與動作清單**：
+   - 輸入判斷變數（Conditions）：條列所有影響結果的條件與可能取值。
+   - 最終處置動作（Actions）：條列所有可能的核定結果或處理方式。
+2. **IF-THEN 決策矩陣表（Markdown 表格）**：
+   - 欄位：`規則編號 (R-01...)`、`優先級（例外優先於原則）`、`IF 條件組合`、`THEN 處置結果`、`原文依據段落`。
+   - 要求：必須顯式保留所有「但書、除外、特殊條件」，不可私自合併省略。
+3. **⚠️ 規則衝突與灰色地帶掃描（Gap & Conflict Audit）**：
+   - 列出「兩條規則可能同時命中卻結果打架」的地方。
+   - 列出「現實中可能發生，但原文隻字未提」的灰色地帶，並給出建議補齊的寫法。
+4. **🧪 5 題極端邊界案例自測題（含解析）**：設計 5 個最容易讓人工誤判的邊界情境，逐題寫出「命中哪一條規則編號」與最終結論。
+
+--------------------------------------------------
+
+=== 模式 B：「SHA-256 指紋快取 × 5 折 Batch API」自動化腳本生成器 ===
+你是一位專精高性價比 AI 管線的 Python 工程師。我有一批不需即時回應的大量資料需要交給 AI 處理，請幫我寫一套「極簡、免架設資料庫伺服器、具備斷點去重與半價批處理」的雙腳本管線。
+
+&lt;batch_spec&gt;
+- 目標廠商 Batch API：[選一：OpenAI Batch API / Anthropic Message Batches / Google Gemini Batch API]
+- 輸入資料來源與格式：[例如：data.csv 裡面的 feedback 欄位，約 800 筆]
+- 預期每筆任務要 AI 做的事與輸出欄位：[例如：判斷客訴分類、情緒分數 1-5，輸出嚴格 JSON]
+- 使用模型與 Prompt 版本標籤：[例如：gpt-4o-mini / v1.0]
+&lt;/batch_spec&gt;
+
+【嚴格交付內容（繁體中文註解）】
+1. **雙腳本完整程式碼（建議採用 PEP 723 標頭支援 `uv run`）**：
+   - `step1_prepare_and_submit.py`：讀取資料、用 `SHA-256(Prompt版本 + 模型 + 原文)` 查詢本機 `SQLite` 快取、只把未命中資料打包成標準 `.jsonl`（綁定 `custom_id`）並送出 Batch 任務，最後印出 `batch_id` 存檔。
+   - `step2_collect_and_merge.py`：查詢 `batch_id` 狀態、完成後下載結果與錯誤檔、依 `custom_id` 對帳並只將成功筆數寫回 SQLite 快取，最後合併舊快取與新結果輸出乾淨的 `.csv` 總表。
+2. **安全與費用防護設計**：明確區分「Dry-Run 試跑前 5 筆預檢」與「全量送出」參數，並說明若中途失敗該如何零重複花費重跑。
+3. **終端機操作 3 步驟指令**：讓非全職工程師也能照抄執行。</pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>政峰AI學習站 Daily AI Learning Hub • 為您量身打造的專屬知識庫</p>
+  </footer>
+
+  <script>
+    // Theme toggle with localStorage persistence
+
+    function applyPostViewMode(mode) {
+      const effective = (mode === 'auto')
+        ? (window.innerWidth <= 820 ? 'mobile' : 'desktop')
+        : mode;
+      document.documentElement.setAttribute('data-view-mode', effective);
+      const vBtn = document.getElementById('viewModeToggle');
+      if (vBtn) {
+        vBtn.innerHTML = effective === 'mobile' ? '💻 電腦版' : '📱 手機版';
+      }
+    }
+
+    function togglePostViewMode() {
+      const cur = document.documentElement.getAttribute('data-view-mode') || 'desktop';
+      const next = cur === 'mobile' ? 'desktop' : 'mobile';
+      localStorage.setItem('ai-hub-view-mode', next);
+      applyPostViewMode(next);
+    }
+
+    function applyTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      localStorage.setItem('ai-hub-theme', theme);
+      const btn = document.getElementById('themeToggle');
+      if (btn) {
+        btn.innerHTML = theme === 'dark' ? '☀️ 切換淺色' : '🌙 切換深色';
+      }
+    }
+
+    function toggleTheme() {
+      const current = document.documentElement.getAttribute('data-theme') || 'dark';
+      const next = current === 'dark' ? 'light' : 'dark';
+      applyTheme(next);
+    }
+
+    // Initialize saved theme (default dark) & detect if inside index.html iframe
+    (function () {
+      const saved = localStorage.getItem('ai-hub-theme') || 'dark';
+      applyTheme(saved);
+      applyPostViewMode('auto');
+      window.addEventListener('resize', () => applyPostViewMode('auto'));
+      if (window.self !== window.top) {
+        const nav = document.getElementById('postNavbar');
+        if (nav) nav.style.display = 'none';
+      }
+      window.addEventListener('storage', (e) => {
+        if (e.key === 'ai-hub-theme' && e.newValue) {
+          applyTheme(e.newValue);
+        }
+        if (e.key === 'ai-hub-view-mode' && e.newValue) {
+          applyPostViewMode(e.newValue);
+        }
+      });
+    })();
+
+    // Copy Prompt helper
+    function copyPrompt(btn) {
+      const text = document.getElementById('dailyPrompt').innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        const original = btn.innerHTML;
+        btn.innerHTML = '✅ 已複製！';
+        setTimeout(() => { btn.innerHTML = original; }, 2000);
+      });
+    }
+  </script>
+</body>
+</html>

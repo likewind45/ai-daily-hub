@@ -777,7 +777,7 @@
 
     <div class="topbar-right">
       <button class="action-btn qr-btn-desktop" onclick="toggleQrModal(true)" title="手機掃碼連線">📲 手機外網連線</button>
-      <a id="openNewTabLink" href="posts/2026-12-14.html" target="_blank" class="action-btn" title="在新分頁單獨開啟">↗ 單頁</a>
+      <a id="openNewTabLink" href="posts/2026-12-15.html" target="_blank" class="action-btn" title="在新分頁單獨開啟">↗ 單頁</a>
       <button class="action-btn" id="hubThemeBtn" onclick="toggleHubTheme()">☀️ 淺色</button>
     </div>
   </header>
@@ -854,11 +854,11 @@
       <!-- Right / Full Main Content Frame -->
       <section class="viewer">
         <div class="viewer-toolbar">
-          <span class="current-post-label" id="currentPostLabel">正在閱讀：2026-12-14（週一）｜別再讓 AI 寫出「和事佬假共識摘要」或因單一 API 斷線全盤卡死！Stance-Delta 分歧顯影術 ＆「OpenRouter / LiteLLM 統一模型閘道與預算熔斷」實戰指南</span>
+          <span class="current-post-label" id="currentPostLabel">正在閱讀：2026-12-15（週二）｜別再讓 AI 漏看「但書例外」或傻傻一筆一筆燒 API！IF-THEN 決策表編譯術 ＆「Batch API 5 折批處理 × Hash 指紋快取」實戰指南</span>
         </div>
 
         <div class="iframe-scroll-wrapper" id="iframeWrapper">
-          <iframe id="contentFrame" src="posts/2026-12-14.html" title="Daily AI Learning Content" scrolling="yes"></iframe>
+          <iframe id="contentFrame" src="posts/2026-12-15.html" title="Daily AI Learning Content" scrolling="yes"></iframe>
         </div>
 
         <!-- Mobile Bottom Navigation Bar (For iPhone 15 / 15 Pro Max Thumb Reach) -->
@@ -892,6 +892,14 @@
 
     // Daily posts manifest — updated automatically by the daily 20:00 automation
     const POSTS = [
+      {
+        date: "2026-12-15（週二）",
+        title: "別再讓 AI 漏看「但書例外」或傻傻一筆一筆燒 API！IF-THEN 決策表編譯術 ＆「Batch API 5 折批處理 × Hash 指紋快取」實戰指南",
+        summary: "破解把公司報銷辦法、合約條款或客服 SOP 整篇丟給 AI 時常漏看後半段「但書例外」與沒寫清灰色地帶的盲點，以及大量批次任務用迴圈逐筆打即時 API 撞 429 限流又重複花冤枉錢的痛點！深入拆解「條件變數抽離 ➔ 優先序排列 IF-THEN 決策表 ➔ 衝突與盲區掃描 ➔ 5 題邊界案例自測」的決策表編譯術；並手把手示範「SHA-256 雙因子指紋 SQLite 快取（重跑變 0 元） ➔ .jsonl 綁定 custom_id ➔ 官方 5 折 Batch API 非同步通道與對帳隔離」雙層降本提效管線。",
+        path: "posts/2026-12-15.html",
+        hasYoutube: false,
+        tags: ["Decision Table", "IF-THEN決策表", "規則編譯", "Batch API", "SHA-256快取", "5折批處理", "custom_id對帳", "降本提效"]
+      },
       {
         date: "2026-12-14（週一）",
         title: "別再讓 AI 寫出「和事佬假共識摘要」或因單一 API 斷線全盤卡死！Stance-Delta 分歧顯影術 ＆「OpenRouter / LiteLLM 統一模型閘道與預算熔斷」實戰指南",
