@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>2026-12-16｜政峰AI學習站 Daily AI Learning Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script type="module">
+    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+    window.mermaid = mermaid;
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: document.documentElement.getAttribute('data-theme') === 'light' ? 'default' : 'dark',
+      securityLevel: 'loose',
+      fontFamily: '"Noto Sans TC", "Inter", sans-serif'
+    });
+  </script>
+  <style>
+    :root[data-theme="dark"] {
+      --bg-primary: #0b0f19;
+      --bg-secondary: #111827;
+      --bg-card: #161f33;
+      --bg-card-hover: #1e2942;
+      --bg-code: #090d16;
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --border-color: #1e293b;
+      --accent-primary: #38bdf8;
+      --accent-secondary: #818cf8;
+      --accent-emerald: #34d399;
+      --accent-amber: #fbbf24;
+      --accent-rose: #fb7185;
+      --badge-bg: rgba(56, 189, 248, 0.12);
+      --shadow-card: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+    }
+
+    :root[data-theme="light"] {
+      --bg-primary: #f8fafc;
+      --bg-secondary: #ffffff;
+      --bg-card: #ffffff;
+      --bg-card-hover: #f1f5f9;
+      --bg-code: #0f172a;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --border-color: #e2e8f0;
+      --accent-primary: #0284c7;
+      --accent-secondary: #4f46e5;
+      --accent-emerald: #059669;
+      --accent-amber: #d97706;
+      --accent-rose: #e11d48;
+      --badge-bg: rgba(2, 132, 199, 0.1);
+      --shadow-card: 0 8px 24px -6px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Noto Sans TC', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.75;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* Top Navigation */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--bg-secondary);
+      border-bottom: 1px solid var(--border-color);
+      padding: 0.85rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      backdrop-filter: blur(12px);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: var(--text-primary);
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      padding: 0.45rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: all 0.2s ease;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent-primary);
+      color: var(--accent-primary);
+      background: var(--badge-bg);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 2.2rem 1.5rem 4rem;
+    }
+
+    /* Hero Banner */
+    .hero {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.12), rgba(129, 140, 248, 0.12));
+      border: 1px solid var(--border-color);
+      border-radius: 18px;
+      padding: 2rem 2.2rem;
+      margin-bottom: 2.2rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .badge {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.28rem 0.75rem;
+      border-radius: 999px;
+      background: var(--badge-bg);
+      color: var(--accent-primary);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+    }
+
+    .badge.level {
+      background: rgba(52, 211, 153, 0.14);
+      color: var(--accent-emerald);
+      border-color: rgba(52, 211, 153, 0.3);
+    }
+
+    .badge.topic {
+      background: rgba(129, 140, 248, 0.14);
+      color: var(--accent-secondary);
+      border-color: rgba(129, 140, 248, 0.3);
+    }
+
+    .hero h1 {
+      font-size: 1.85rem;
+      line-height: 1.35;
+      margin-bottom: 0.75rem;
+      letter-spacing: -0.01em;
+    }
+
+    .hero p {
+      color: var(--text-secondary);
+      font-size: 1.02rem;
+    }
+
+    /* Quick Summary Cards */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .kpi-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 1.2rem 1.35rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .kpi-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.35rem;
+    }
+
+    .kpi-value {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 0.25rem;
+    }
+
+    .kpi-sub {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    /* Section Styling */
+    .section {
+      margin-bottom: 2.8rem;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .section-header h2 {
+      font-size: 1.38rem;
+      font-weight: 700;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 1.65rem 1.85rem;
+      margin-bottom: 1.35rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.65rem;
+      color: var(--accent-primary);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .card p + p {
+      margin-top: 0.75rem;
+    }
+
+    .pain-point {
+      background: rgba(251, 191, 36, 0.1);
+      border-left: 4px solid var(--accent-amber);
+      padding: 0.85rem 1.1rem;
+      border-radius: 0 10px 10px 0;
+      margin: 0.9rem 0 1.2rem;
+      font-size: 0.95rem;
+    }
+
+    .pain-point strong {
+      color: var(--accent-amber);
+    }
+
+    .pro-tip {
+      background: rgba(52, 211, 153, 0.1);
+      border-left: 4px solid var(--accent-emerald);
+      padding: 0.9rem 1.15rem;
+      border-radius: 0 10px 10px 0;
+      margin-top: 1.25rem;
+      font-size: 0.94rem;
+    }
+
+    .pro-tip strong {
+      color: var(--accent-emerald);
+    }
+
+    .step-list {
+      list-style: none;
+      display: grid;
+      gap: 0.85rem;
+      margin-top: 1rem;
+    }
+
+    .step-item {
+      display: flex;
+      gap: 0.9rem;
+      align-items: flex-start;
+      background: var(--bg-secondary);
+      padding: 0.95rem 1.15rem;
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+    }
+
+    .step-num {
+      background: var(--accent-primary);
+      color: #0b0f19;
+      font-weight: 700;
+      font-size: 0.82rem;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 0.15rem;
+    }
+
+    code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.86em;
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--accent-primary);
+      padding: 0.12rem 0.38rem;
+      border-radius: 5px;
+    }
+
+    /* Comparison Table */
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 1rem;
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+      background: var(--bg-secondary);
+    }
+
+    th, td {
+      padding: 0.85rem 1rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border-color);
+      vertical-align: top;
+    }
+
+    th {
+      background: rgba(56, 189, 248, 0.08);
+      color: var(--accent-primary);
+      font-weight: 600;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Diagram Container */
+    .diagram-box {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 1.5rem;
+      margin: 1.1rem 0;
+      overflow-x: auto;
+      text-align: center;
+    }
+
+    pre.mermaid {
+      background: transparent;
+      border: none;
+      padding: 0;
+      color: inherit;
+      font-family: 'Noto Sans TC', 'Inter', sans-serif;
+    }
+
+    .diagram-caption {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-top: 0.65rem;
+      text-align: center;
+    }
+
+    /* Code / Prompt Box */
+    .code-wrapper {
+      position: relative;
+      margin-top: 1rem;
+    }
+
+    pre {
+      background: var(--bg-code);
+      color: #e2e8f0;
+      padding: 1.25rem 1.35rem;
+      border-radius: 12px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.88rem;
+      line-height: 1.65;
+      overflow-x: auto;
+      border: 1px solid var(--border-color);
+      white-space: pre-wrap;
+    }
+
+    .copy-btn {
+      position: absolute;
+      top: 0.75rem;
+      right: 0.75rem;
+      background: rgba(255, 255, 255, 0.1);
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 0.35rem 0.75rem;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .copy-btn:hover {
+      background: var(--accent-primary);
+      color: #0b0f19;
+      border-color: var(--accent-primary);
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+      border-top: 1px solid var(--border-color);
+      margin-top: 3rem;
+    }
+
+    @media (max-width: 640px) {
+      .hero h1 {
+        font-size: 1.45rem;
+      }
+      .card {
+        padding: 1.25rem;
+      }
+    }
+
+    /* Mobile & Device Viewport Override Support (iPhone 15: 393px, iPhone 15 Pro Max: 430px) */
+    html[data-view-mode="mobile"] body {
+      font-size: 15px;
+      line-height: 1.68;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    html[data-view-mode="mobile"] .navbar {
+      padding: 0.65rem 0.95rem;
+      padding-top: max(0.65rem, env(safe-area-inset-top));
+    }
+
+    html[data-view-mode="mobile"] .brand {
+      font-size: 0.96rem;
+      gap: 0.5rem;
+    }
+
+    html[data-view-mode="mobile"] .brand-icon {
+      width: 28px;
+      height: 28px;
+      font-size: 0.8rem;
+    }
+
+    html[data-view-mode="mobile"] .btn-outline {
+      padding: 0.35rem 0.65rem;
+      font-size: 0.78rem;
+    }
+
+    html[data-view-mode="mobile"] .container {
+      padding: 1.1rem 0.95rem 3.5rem;
+    }
+
+    html[data-view-mode="mobile"] .hero {
+      padding: 1.25rem 1.15rem;
+      border-radius: 14px;
+      margin-bottom: 1.35rem;
+    }
+
+    html[data-view-mode="mobile"] .hero h1 {
+      font-size: 1.32rem;
+      line-height: 1.4;
+    }
+
+    html[data-view-mode="mobile"] .hero p {
+      font-size: 0.92rem;
+    }
+
+    html[data-view-mode="mobile"] .kpi-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.65rem;
+      margin-bottom: 1.65rem;
+    }
+
+    html[data-view-mode="mobile"] .kpi-card {
+      padding: 0.85rem 0.9rem;
+      border-radius: 12px;
+    }
+
+    html[data-view-mode="mobile"] .kpi-value {
+      font-size: 0.96rem;
+    }
+
+    html[data-view-mode="mobile"] .kpi-sub {
+      font-size: 0.76rem;
+      line-height: 1.4;
+    }
+
+    html[data-view-mode="mobile"] .section-header h2 {
+      font-size: 1.15rem;
+      line-height: 1.38;
+    }
+
+    html[data-view-mode="mobile"] .card {
+      padding: 1.15rem 1.05rem;
+      border-radius: 14px;
+    }
+
+    html[data-view-mode="mobile"] .card h3 {
+      font-size: 1.05rem;
+    }
+
+    html[data-view-mode="mobile"] .step-item {
+      padding: 0.8rem 0.9rem;
+      gap: 0.7rem;
+      font-size: 0.9rem;
+    }
+
+    html[data-view-mode="mobile"] .diagram-box {
+      padding: 0.85rem 0.5rem;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    html[data-view-mode="mobile"] pre {
+      font-size: 0.8rem;
+      padding: 2.3rem 0.9rem 1rem;
+    }
+
+    html[data-view-mode="mobile"] pre.mermaid {
+      padding: 0;
+    }
+
+    @media (max-width: 640px) {
+      .navbar {
+        padding: 0.65rem 0.95rem;
+        padding-top: max(0.65rem, env(safe-area-inset-top));
+      }
+      .container {
+        padding: 1.1rem 0.95rem 3.5rem;
+      }
+      .hero {
+        padding: 1.25rem 1.15rem;
+      }
+      .hero h1 {
+        font-size: 1.32rem;
+      }
+      .kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.65rem;
+      }
+      .card {
+        padding: 1.15rem 1.05rem;
+      }
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation (Automatically hidden when embedded inside index.html iframe) -->
+  <nav class="navbar" id="postNavbar">
+    <a href="../index.html" target="_top" class="brand">
+      <div class="brand-icon">AI</div>
+      <span>政峰AI學習站</span>
+    </a>
+    <div class="nav-actions">
+      <a href="../index.html" target="_top" class="btn-outline" id="backToHubBtn">📚 歷史學習入口</a>
+      <button class="btn-outline" id="themeToggle" onclick="toggleTheme()">☀️ 切換淺色</button>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- Hero Header -->
+    <header class="hero">
+      <div class="hero-meta">
+        <span class="badge">📅 2026-12-16（週三）</span>
+        <span class="badge level">🎯 入門至進階：工具與實戰應用</span>
+        <span class="badge topic">🧪 案例驅動規格 × 上線雙層安檢</span>
+      </div>
+      <h1>別再用 500 字跟 AI 越描越黑！Example-First 案例驅動規格術 ＆「Vibe Coding 上線前雙層安檢門（金鑰防外洩 × AI 增量審查）」實戰指南</h1>
+      <p>
+        今天聚焦兩個從「需求下達」到「安全發布」最常救命的實戰技巧：第一，為什麼請 AI 寫 Excel 公式、商業折扣或自動化條件時，寫了五百字還是算錯邊界？答案是改用<strong>「Example-First 案例驅動規格術」</strong>——用 5 列具體輸入/輸出考題釘死規則，讓 AI 先試算通過再交卷；第二，用 Cursor / Claude Code 寫好網頁與腳本要推上 GitHub 時，最怕誤推 API 金鑰 1 分鐘被爬蟲盜刷，或把壞掉的標籤推上線！教你 3 分鐘裝好<strong>「Git Pre-Commit 雙層安檢門」</strong>。
+      </p>
+    </header>
+
+    <!-- Quick KPI Overview -->
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">今日 Prompt 心法</div>
+        <div class="kpi-value">Example-First 規格術</div>
+        <div class="kpi-sub">用 5 列「輸入 ➔ 預期輸出」考題取代抽象長文描述</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">適用實戰場景</div>
+        <div class="kpi-value">Excel・規則・自動化</div>
+        <div class="kpi-sub">消滅壓線門檻、缺值與條件衝突等隱性 Bug</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Vibe Coding 防線</div>
+        <div class="kpi-value">Pre-Commit 雙層安檢</div>
+        <div class="kpi-sub">0 秒 Regex 攔截私鑰 ＋ 輕量 AI 增量 Diff 健檢</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">預估閱讀與實作</div>
+        <div class="kpi-value">10 分鐘閱讀 + 5 分鐘練習</div>
+        <div class="kpi-sub">內含 2 張架構流程圖 + 2 張比較表 + 1 組雙模式 Prompt</div>
+      </div>
+    </section>
+
+    <!-- Section 1: Deep Dive 1 -->
+    <section class="section">
+      <div class="section-header">
+        <span>🧪</span>
+        <h2>今日實戰主題一：別再用 500 字越描越黑！Example-First 案例驅動規格術（Specification by Example）</h2>
+      </div>
+
+      <div class="card">
+        <h3>為什麼你寫了超詳細的需求，AI 寫出來的公式或程式還是算錯？</h3>
+        <p>
+          想像你請 AI 幫忙寫一條 Google Sheets 獎金公式或電商自動化規則：「<em>單筆買滿 3,000 打 9 折，但如果裡面有特價品就不能打折，有 VIP 卡的再折 100，退貨的不算</em>。」這段話人類讀起來好像很順，但其實充滿語言地雷：是「整筆訂單只要含 1 件特價品就不打 9 折」，還是「僅特價品不打折、其餘正價品照打」？「滿 3,000」是指折前還是扣除特價品之後？如果只寫文字，AI 只好自己猜一個最常見的意思默默寫下去，等你上線對帳才發現金額全錯！
+        </p>
+
+        <div class="pain-point">
+          <strong>💡 一句話痛點破解：</strong> 人的語言天生模糊，<strong>具體數字與案例從不說謊</strong>。不要用 500 字形容詞跟 AI 猜心，改給「5 列黃金輸入/輸出案例表」，強迫 AI 先拿你的考題試算過關、揪出還沒說清的歧義，最後才准產出公式或程式碼！
+        </div>
+
+        <!-- Mermaid Diagram 1 -->
+        <div class="diagram-box">
+          <pre class="mermaid">
+flowchart LR
+    subgraph Bad["傳統文字描述流（容易越改越亂）"]
+        direction LR
+        A1["📝 寫 500 字抽象規則\n（充滿未定義詞彙）"] --> A2["🤖 AI 自行腦補一種解釋\n（不告訴你它猜了什麼）"]
+        A2 --> A3["⚙️ 直接產出公式／程式碼"]
+        A3 --> A4["💥 上線遇到特價品或空白欄\n才發現結果不如預期"]
+    end
+    subgraph Good["Example-First 案例驅動流（一次釘死邊界）"]
+        direction LR
+        B1["🎯 1 句話目標 ＋\n5 列具體 Input/Output 考題"] --> B2["🔍 AI 反推規則順序\n並先問你未定義的歧義"]
+        B2 --> B3["🧪 逐題跑通 5 個考題\n（100% 命中才過關）"]
+        B3 --> B4["✅ 產出最終公式／程式\n並附帶可驗收測試列"]
+    end
+          </pre>
+          <div class="diagram-caption">圖 1：「文字瞎猜流」與「Example-First 案例驅動規格術」對比——用具體數字把隱性假設提前攤在陽光下</div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>黃金 5 題考題配方</th>
+                <th>設計目的（專抓哪種漏洞）</th>
+                <th>實務舉例（以「滿額折扣」為例）</th>
+                <th>AI 若沒考這題常犯的錯</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>第 1 題：典型正常單</strong></td>
+                <td>對齊主流程基本期望</td>
+                <td>正價 3,500、非 VIP ➔ 輸出 <code>3,150</code></td>
+                <td>主幹邏輯確認，通常不會錯</td>
+              </tr>
+              <tr>
+                <td><strong>第 2 題：剛好壓線值</strong></td>
+                <td>鎖定「大於」vs「大於等於」邊界</td>
+                <td>正價剛好 <code>3,000</code> ➔ 輸出 <code>2,700</code>（或確認 3,001 才算）</td>
+                <td>最常把 <code>&gt;=</code> 寫成 <code>&gt;</code>，少算剛好達標的人</td>
+              </tr>
+              <tr>
+                <td><strong>第 3 題：規則打架衝突單</strong></td>
+                <td>逼出計算先後順序與排他範圍</td>
+                <td>正價 2,800 ＋ 特價 500 ＋ VIP ➔ 到底算滿 3,000 嗎？先折還是後折？</td>
+                <td>AI 默默選一種寫法，和財務口徑差好幾百元</td>
+              </tr>
+              <tr>
+                <td><strong>第 4 題：髒資料與缺值</strong></td>
+                <td>測試空儲存格、0 元或負數退貨</td>
+                <td>金額空白或 <code>-500</code>（退貨） ＋ VIP ➔ 不可倒貼變 <code>-600</code>！</td>
+                <td>公式直接把負數再減 100 或噴出 <code>#VALUE!</code> 錯誤</td>
+              </tr>
+              <tr>
+                <td><strong>第 5 題：極端複數情境</strong></td>
+                <td>檢驗優惠上限或四捨五入規則</td>
+                <td>金額 <code>3,333</code> ＋ 9 折 ＝ <code>2,999.7</code> ➔ 無條件捨去還是四捨五入？</td>
+                <td>前後端或不同報表對小數點進位標準不一致</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <ul class="step-list">
+          <li class="step-item">
+            <div class="step-num">1</div>
+            <div>
+              <strong>第一步（一句話交代大背景，別急著寫作文）：</strong> 告訴 AI 你要解決的場景與目標工具即可（例如：「我要用 Excel / Python 計算業務員月度獎金」），把原本想寫五百字解釋的時間省下來。
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">2</div>
+            <div>
+              <strong>第二步（照「黃金 5 題配方」填寫輸入與預期輸出）：</strong> 不會寫程式沒關係，只要像出小學數學題一樣，寫下「輸入數字是什麼、你用計算機按出來的正確答案應該是多少」。不確定怎麼算的那一格，直接標記 <code>[我不確定，請幫我分析選項]</code>。
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">3</div>
+            <div>
+              <strong>第三步（下令「先反推邏輯＋點出歧義」，禁止直接吐公式）：</strong> 要求 AI 根據你的 5 題案例，先條列「1. 我推導出的計算優先順序；2. 第 X 題在實務上可能有 A/B 兩種解釋，請確認」。這個反問步驟只要 15 秒，卻能避免日後 80% 的返工。
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">4</div>
+            <div>
+              <strong>第四步（全數對齊後，把 5 題一起轉成「自動驗收欄」）：</strong> 確認規則無誤後，才請 AI 生成最終的 Excel 公式、n8n 條件節點或 Python 函式，並要求它把這 5 題做成一鍵測試表（Excel 貼上測試列或 Python <code>assert</code>），當場跑出 5 個 PASS 再交付！
+            </div>
+          </li>
+        </ul>
+
+        <div class="pro-tip">
+          <strong>🔗 和昨天的「IF-THEN 決策表編譯術」怎麼搭配？</strong>
+          <br>兩者完美互補！當你手上有<strong>「別人已經寫好的 10 頁報銷辦法或合約」</strong>時，用昨天的「IF-THEN 決策表」去拆解原文與抓漏洞；而當你要<strong>「從零發明新規則、寫複雜 Excel 公式或做自動化功能」</strong>時，用今天的「Example-First 案例驅動」最直覺、最不會有語言模糊地帶！
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Deep Dive 2 -->
+    <section class="section">
+      <div class="section-header">
+        <span>🛡️</span>
+        <h2>今日實戰主題二：終結 Vibe Coding 誤推 API Key 慘案！「Git Pre-Commit 雙層安檢門」實戰指南</h2>
+      </div>
+
+      <div class="card">
+        <h3>AI 幫你 5 分鐘寫好網頁與腳本，但 `git push` 的那一秒安全嗎？</h3>
+        <p>
+          現在不論工程師還是非技術工作者，都習慣用 Cursor、Claude Code 或 ChatGPT 寫完小工具、個人網站或自動化腳本後，直接推上 GitHub（或發布成 GitHub Pages）。但 2026 年最常見的科技災難就是：測試時為了方便把 <code>sk-proj-...</code> 或 <code>AIzaSy...</code> API 金鑰暫時寫在程式碼裡，忘記刪掉就執行 <code>git push</code>！公開 Repo 上傳後 <strong>60 秒內就會被全網掃描爬蟲抓走金鑰</strong>，隔天帳單直接暴衝；或者改壞一個括號就把線上網頁弄掛。
+        </p>
+
+        <div class="pain-point">
+          <strong>💡 一句話痛點破解：</strong> 千萬不要依賴「我每次送出前會自己注意看」這種意志力防線！在專案資料夾的 <code>.git/hooks/pre-commit</code> 裝一道<strong>「雙層自動安檢門」</strong>：第一關 0 毫秒抓出金鑰與敏感檔案直接攔截；第二關只拿這次改動的幾十行 Diff 給輕量 AI 做 3 秒上線前安檢。
+        </div>
+
+        <!-- Mermaid Diagram 2 -->
+        <div class="diagram-box">
+          <pre class="mermaid">
+flowchart TD
+    Cmd["⌨️ 執行 git commit（準備打包進版本庫）"] --> Stage1["⚡ 第一關：0 毫秒確定性安檢（純本機腳本・$0 成本）\n1. 禁止提交 .env / *.pem / 私鑰檔名\n2. Regex 掃描 sk- / AIza / ghp_ / PRIVATE KEY\n3. 檢查單檔過大（&gt;5MB）與 JSON/HTML 基本語法"]
+    Stage1 -- "❌ 命中紅線特徵" --> Block1["🔴 立即阻斷 Commit！\n印出檔名與行號，金鑰絕不出電腦"]
+    Stage1 -- "✅ 通過第一關（確認無外洩風險）" --> Stage2["🤖 第二關：輕量 AI 增量快檢（只看 git diff --cached）\n僅擷取本次變動行（上限 200 行）送輕量模型\n只抓：明顯邏輯漏洞、硬寫帳密、壞掉的連結或標籤"]
+    Stage2 -- "⚠️ 發現高風險 Bug" --> Block2["🟡 提示修復建議並攔截\n（若確定誤報可用 --no-verify 緊急放行）"]
+    Stage2 -- "🟢 全綠燈通過" --> Pass["🚀 安全寫入 Git 歷史\n安心執行 git push origin main 上線！"]
+          </pre>
+          <div class="diagram-caption">圖 2：Vibe Coding 本機「Git Pre-Commit 雙層安檢門」運作流程——第一關絕不外送敏感資訊，第二關精準省費快檢</div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>防呆機制比較</th>
+                <th>觸發時機與速度</th>
+                <th>費用與隱私風險</th>
+                <th>最擅長抓什麼問題</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>靠自己肉眼看</strong><br>（無防護裸奔）</td>
+                <td>靠記憶力，趕時間最容易漏看</td>
+                <td>$0，但一旦漏看就是幾萬塊帳單風險</td>
+                <td>心情好時抓得到大錯，累的時候完全失效</td>
+              </tr>
+              <tr>
+                <td><strong>第一關：確定性掃描</strong><br>（Regex / Gitleaks）</td>
+                <td>每次 <code>git commit</code> 瞬間（&lt; 0.1 秒）</td>
+                <td><strong>$0 且 100% 離線本機</strong>，零隱私外洩</td>
+                <td>精準攔截 <code>sk-</code>、<code>AIza</code>、<code>.env</code>、大檔誤傳、JSON 解析錯誤</td>
+              </tr>
+              <tr>
+                <td><strong>第二關：AI 增量快檢</strong><br>（只讀 <code>git diff --cached</code>）</td>
+                <td>第一關通過後觸發（約 2～4 秒）</td>
+                <td>極低（只送變動行；敏感資料已被第一關擋下）</td>
+                <td>抓出「誤把測試網址寫死」、「忘記處理空值」、「HTML 標籤漏關」等語意錯</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <ul class="step-list">
+          <li class="step-item">
+            <div class="step-num">1</div>
+            <div>
+              <strong>第一步（先把金鑰趕出程式碼，鎖死在 <code>.gitignore</code>）：</strong> 永遠只在專案根目錄的 <code>.env</code> 檔存放 API 金鑰，並確認 <code>.gitignore</code> 第一時間就寫入了 <code>.env</code> 與 <code>*.key</code>。如果是發布在 GitHub Pages 的純前端靜態網站，切記前端程式碼所有人都能打開 F12 看見，絕對不可放入任何付費私鑰。
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">2</div>
+            <div>
+              <strong>第二步（在 <code>.git/hooks/pre-commit</code> 啟動 0 毫秒第一關）：</strong> Git 內建了一個超好用卻常被忽略的機制：只要在隱藏資料夾 <code>.git/hooks/</code> 裡放一支名為 <code>pre-commit</code> 的可執行腳本（<code>chmod +x</code>），每次你或 AI 工具執行 <code>git commit</code> 前，系統都會強迫先跑完它，回傳非 0 就自動取消提交！
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">3</div>
+            <div>
+              <strong>第三步（第二關只送「變動行 Diff」並設定行數上限）：</strong> 不要把整個專案幾千行都丟給 AI 重審（又慢又貴）。用 <code>git diff --cached</code> 只抓「這次準備提交的增減行數」，超過 250 行就只跑快速摘要或略過，確保日常開發流暢不卡頓。
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">4</div>
+            <div>
+              <strong>第四步（不會寫腳本？直接讓 AI 幫你裝好並實測假金鑰！）：</strong> 使用下方實戰練習的模式 B，讓你的 Cursor / Claude Code 在 30 秒內幫現有專案裝好這道門，並故意建一個假的測試字串確認它真的會紅燈攔截，才算驗收完成！
+            </div>
+          </li>
+        </ul>
+
+        <div class="code-wrapper" style="margin-top: 1.25rem;">
+          <pre><code>#!/usr/bin/env python3
+# 範例：極簡 .git/hooks/pre-commit 雙層安檢門（存檔後需執行 chmod +x .git/hooks/pre-commit）
+import json, re, subprocess, sys
+from pathlib import Path
+
+def get_staged_files():
+    out = subprocess.check_output(["git", "diff", "--cached", "--name-only", "--diff-filter=ACM"], text=True)
+    return [f for f in out.splitlines() if f.strip()]
+
+SECRET_PATTERNS = [
+    ("OpenAI Key", r"sk-(?:proj-|live-|test-)?[A-Za-z0-9_-]{20,}"),
+    ("Google/Gemini Key", r"AIza[0-9A-Za-z_-]{35}"),
+    ("GitHub Token", r"gh[pousr]_[A-Za-z0-9]{20,}"),
+    ("Private Key Header", r"-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----"),
+]
+
+# === 第一關：0 毫秒確定性安檢（純本機、無須任何 API 費用）===
+files = get_staged_files()
+for f in files:
+    name = Path(f).name
+    if name == ".env" or name.startswith(".env.") and name != ".env.example":
+        print(f"🔴 [安檢攔截] 禁止將機密環境檔提交至 Git：{f}")
+        sys.exit(1)
+
+    diff_text = subprocess.check_output(["git", "diff", "--cached", "-U0", "--", f], text=True, errors="ignore")
+    added_lines = [line[1:] for line in diff_text.splitlines() if line.startswith("+") and not line.startswith("+++")]
+    for idx, line in enumerate(added_lines, 1):
+        for label, pat in SECRET_PATTERNS:
+            if re.search(pat, line):
+                print(f"🔴 [安檢攔截] 在 {f} 偵測到疑似「{label}」！請改用環境變數後再 commit。")
+                sys.exit(1)
+
+    if f.endswith(".json") and Path(f).exists():
+        try:
+            json.loads(Path(f).read_text(encoding="utf-8"))
+        except Exception as e:
+            print(f"🔴 [語法攔截] {f} JSON 格式錯誤：{e}")
+            sys.exit(1)
+
+print("🟢 第一關確定性安檢通過（無外洩金鑰、JSON 語法正常）。")
+# === 第二關（選配）：將 git diff --cached 送給輕量本機 Ollama 或低價 Flash 模型做 3 秒語意快檢 ===</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Micro-Action & Prompt -->
+    <section class="section">
+      <div class="section-header">
+        <span>💡</span>
+        <h2>今日 5 分鐘實戰練習（Micro-Action）：雙模式一鍵複製 Prompt</h2>
+      </div>
+
+      <div class="card">
+        <h3>挑一個你今天最想馬上用上的場景，複製貼上立即驗證效果！</h3>
+        <p>
+          <strong>模式 A</strong> 專治「需求講半天 AI 還是算錯邊界」——幫你把模糊想法先轉成 5 題黃金輸入/輸出案例表，跑通才給公式或程式；<strong>模式 B</strong> 專治「Vibe Coding 擔心誤推金鑰或壞檔上 GitHub」——直接貼給你的 Coding 助理，30 秒幫專案裝好並實測 Pre-Commit 雙層安檢門。
+        </p>
+
+        <div class="code-wrapper">
+          <button class="copy-btn" onclick="copyPrompt(this)">📋 複製 Prompt</button>
+          <pre id="dailyPrompt">【任務模式選擇】（請依需求保留「模式 A」或「模式 B」）
+
+=== 模式 A：Example-First 案例驅動規格生成器（寫公式／商業邏輯／自動化專用） ===
+你是一位專精「Specification by Example（案例驅動規格）」的系統分析師。在我讓你寫任何公式或程式碼之前，請先幫我把模糊需求鎖定成具體的輸入/輸出案例表，並找出隱藏歧義。
+
+&lt;task_input&gt;
+- 我想完成的工具與場景：[例如：Google Sheets 業務獎金計算表 / Python 電商折扣腳本]
+- 一句話大方向：[例如：依業績達標率與退貨金額計算當月獎金]
+- 我目前想到的 2～3 個初步例子（含不確定的地方）：
+  1. [例如：業績 10 萬、無退貨 ➔ 獎金 5,000]
+  2. [例如：業績 10 萬、但有退貨 2 萬 ➔ 不確定要先扣退貨再算級距，還是算完再扣]
+  3. [例如：遇到空白欄位或新手試用期]
+&lt;/task_input&gt;
+
+【嚴格兩階段互動要求（繁體中文）】
+請先輸出「第一階段校準結果」，**先不要急著寫完整程式碼**：
+1. **黃金 5 題輸入/輸出考題表（Markdown 表格）**：幫我補齊為 5 列案例（涵蓋：典型正常、剛好壓線門檻、雙條件打架衝突、空白/負數髒資料、小數點進位邊界），欄位：`編號`、`輸入條件`、`目前推論輸出`、`測試重點`。
+2. **⚠️ 關鍵歧義確認清單（最多 3 題選擇題）**：針對我寫「不確定」或文字上有多重解釋的地方，列出 A/B 選項讓我秒選。
+3. 等我回覆選項（或直接說「確認無誤請實作」）後，你再輸出最終公式／程式碼，並附帶「這 5 題逐一驗證 PASS 的測試表」。
+
+--------------------------------------------------
+
+=== 模式 B：為目前專案安裝「Git Pre-Commit 雙層安檢門」 ===
+請協助我為目前的 Git 專案資料夾安裝一套「不拖慢開發、零重複漏推金鑰、可防低級語法錯」的本機 `.git/hooks/pre-commit` 安檢腳本。
+
+&lt;repo_guard_spec&gt;
+- 專案主要語言／檔案類型：[例如：純前端 HTML/JS 靜態站 / Python 自動化腳本 / Node.js]
+- 是否啟用第二關 AI Diff 快檢：[選一：僅啟用第一關 0 秒本機安檢 / 啟用第一關 ＋ 第二關本機 Ollama 或 Gemini Flash Diff 快檢]
+&lt;/repo_guard_spec&gt;
+
+【嚴格實作步驟】
+1. **盤點與加固 `.gitignore`**：檢查是否已忽略 `.env`、`.env.*`（保留 `.env.example`）、`*.pem`、`*.key` 與暫存檔，若缺漏請先補齊。
+2. **建立 `.git/hooks/pre-commit`（並設定可執行權限 `chmod +x`）**：
+   - **第一關（0 毫秒確定性安檢）**：只掃描待提交區（`git diff --cached`），攔截機密檔名、常見 API 金鑰前綴（`sk-`, `AIza`, `ghp_`, `PRIVATE KEY`）、超過 5MB 的單一大檔，以及對有變更的 `.json` / `.py` / `.html` 做基本語法預檢。
+   - **第二關（若選擇啟用）**：僅在第一關全綠燈通過、且變動行數 &lt;= 200 行時，將 `git diff --cached` 送給指定輕量模型做 3 秒紅線健檢（只抓邏輯漏洞、壞連結或漏關標籤）；失敗時給具體修正行號。
+3. **實彈自我測試（Dry-Run Test）**：用暫存測試檔模擬一次包含假字串 `AIzaSyDummyTestKey...` 的 `git commit`，確認安檢門成功紅燈攔截後再清除測試檔，回報驗證結果給我。</pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>政峰AI學習站 Daily AI Learning Hub • 為您量身打造的專屬知識庫</p>
+  </footer>
+
+  <script>
+    // Theme toggle with localStorage persistence
+
+    function applyPostViewMode(mode) {
+      const effective = (mode === 'auto')
+        ? (window.innerWidth <= 820 ? 'mobile' : 'desktop')
+        : mode;
+      document.documentElement.setAttribute('data-view-mode', effective);
+      const vBtn = document.getElementById('viewModeToggle');
+      if (vBtn) {
+        vBtn.innerHTML = effective === 'mobile' ? '💻 電腦版' : '📱 手機版';
+      }
+    }
+
+    function togglePostViewMode() {
+      const cur = document.documentElement.getAttribute('data-view-mode') || 'desktop';
+      const next = cur === 'mobile' ? 'desktop' : 'mobile';
+      localStorage.setItem('ai-hub-view-mode', next);
+      applyPostViewMode(next);
+    }
+
+    function applyTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      localStorage.setItem('ai-hub-theme', theme);
+      const btn = document.getElementById('themeToggle');
+      if (btn) {
+        btn.innerHTML = theme === 'dark' ? '☀️ 切換淺色' : '🌙 切換深色';
+      }
+    }
+
+    function toggleTheme() {
+      const current = document.documentElement.getAttribute('data-theme') || 'dark';
+      const next = current === 'dark' ? 'light' : 'dark';
+      applyTheme(next);
+    }
+
+    // Initialize saved theme (default dark) & detect if inside index.html iframe
+    (function () {
+      const saved = localStorage.getItem('ai-hub-theme') || 'dark';
+      applyTheme(saved);
+      applyPostViewMode('auto');
+      window.addEventListener('resize', () => applyPostViewMode('auto'));
+      if (window.self !== window.top) {
+        const nav = document.getElementById('postNavbar');
+        if (nav) nav.style.display = 'none';
+      }
+      window.addEventListener('storage', (e) => {
+        if (e.key === 'ai-hub-theme' && e.newValue) {
+          applyTheme(e.newValue);
+        }
+        if (e.key === 'ai-hub-view-mode' && e.newValue) {
+          applyPostViewMode(e.newValue);
+        }
+      });
+    })();
+
+    // Copy Prompt helper
+    function copyPrompt(btn) {
+      const text = document.getElementById('dailyPrompt').innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        const original = btn.innerHTML;
+        btn.innerHTML = '✅ 已複製！';
+        setTimeout(() => { btn.innerHTML = original; }, 2000);
+      });
+    }
+  </script>
+</body>
+</html>

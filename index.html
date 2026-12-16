@@ -777,7 +777,7 @@
 
     <div class="topbar-right">
       <button class="action-btn qr-btn-desktop" onclick="toggleQrModal(true)" title="手機掃碼連線">📲 手機外網連線</button>
-      <a id="openNewTabLink" href="posts/2026-12-15.html" target="_blank" class="action-btn" title="在新分頁單獨開啟">↗ 單頁</a>
+      <a id="openNewTabLink" href="posts/2026-12-16.html" target="_blank" class="action-btn" title="在新分頁單獨開啟">↗ 單頁</a>
       <button class="action-btn" id="hubThemeBtn" onclick="toggleHubTheme()">☀️ 淺色</button>
     </div>
   </header>
@@ -854,11 +854,11 @@
       <!-- Right / Full Main Content Frame -->
       <section class="viewer">
         <div class="viewer-toolbar">
-          <span class="current-post-label" id="currentPostLabel">正在閱讀：2026-12-15（週二）｜別再讓 AI 漏看「但書例外」或傻傻一筆一筆燒 API！IF-THEN 決策表編譯術 ＆「Batch API 5 折批處理 × Hash 指紋快取」實戰指南</span>
+          <span class="current-post-label" id="currentPostLabel">正在閱讀：2026-12-16（週三）｜別再用 500 字跟 AI 越描越黑！Example-First 案例驅動規格術 ＆「Vibe Coding 上線前雙層安檢門（金鑰防外洩 × AI 增量審查）」實戰指南</span>
         </div>
 
         <div class="iframe-scroll-wrapper" id="iframeWrapper">
-          <iframe id="contentFrame" src="posts/2026-12-15.html" title="Daily AI Learning Content" scrolling="yes"></iframe>
+          <iframe id="contentFrame" src="posts/2026-12-16.html" title="Daily AI Learning Content" scrolling="yes"></iframe>
         </div>
 
         <!-- Mobile Bottom Navigation Bar (For iPhone 15 / 15 Pro Max Thumb Reach) -->
@@ -892,6 +892,14 @@
 
     // Daily posts manifest — updated automatically by the daily 20:00 automation
     const POSTS = [
+      {
+        date: "2026-12-16（週三）",
+        title: "別再用 500 字跟 AI 越描越黑！Example-First 案例驅動規格術 ＆「Vibe Coding 上線前雙層安檢門（金鑰防外洩 × AI 增量審查）」實戰指南",
+        summary: "破解請 AI 寫 Excel 公式或商業規則時寫了 500 字卻還是漏掉壓線門檻、負數退貨與衝突順序的文字歧義陷阱，以及 Vibe Coding 推上 GitHub 時誤推 API Key 60 秒被盜刷或壞檔上線的安全隱憂！深入拆解「1 句話目標 ＋ 黃金 5 題 Input/Output 考題表 ➔ 反推邏輯並先問歧義 ➔ 全數命中再交卷」Example-First 案例驅動規格術；並手把手示範在本機 .git/hooks/pre-commit 安裝「0 毫秒確定性金鑰與語法攔截 ＋ 輕量 AI git diff --cached 增量快檢」雙層安檢門。",
+        path: "posts/2026-12-16.html",
+        hasYoutube: false,
+        tags: ["Example-First", "Specification by Example", "案例驅動", "Prompt技巧", "Pre-Commit", "金鑰防外洩", "Git Hook", "Vibe Coding安全"]
+      },
       {
         date: "2026-12-15（週二）",
         title: "別再讓 AI 漏看「但書例外」或傻傻一筆一筆燒 API！IF-THEN 決策表編譯術 ＆「Batch API 5 折批處理 × Hash 指紋快取」實戰指南",
