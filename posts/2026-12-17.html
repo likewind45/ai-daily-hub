@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>2026-12-17｜政峰AI學習站 Daily AI Learning Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script type="module">
+    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+    window.mermaid = mermaid;
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: document.documentElement.getAttribute('data-theme') === 'light' ? 'default' : 'dark',
+      securityLevel: 'loose',
+      fontFamily: '"Noto Sans TC", "Inter", sans-serif'
+    });
+  </script>
+  <style>
+    :root[data-theme="dark"] {
+      --bg-primary: #0b0f19;
+      --bg-secondary: #111827;
+      --bg-card: #161f33;
+      --bg-card-hover: #1e2942;
+      --bg-code: #090d16;
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --border-color: #1e293b;
+      --accent-primary: #38bdf8;
+      --accent-secondary: #818cf8;
+      --accent-emerald: #34d399;
+      --accent-amber: #fbbf24;
+      --accent-rose: #fb7185;
+      --badge-bg: rgba(56, 189, 248, 0.12);
+      --shadow-card: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+    }
+
+    :root[data-theme="light"] {
+      --bg-primary: #f8fafc;
+      --bg-secondary: #ffffff;
+      --bg-card: #ffffff;
+      --bg-card-hover: #f1f5f9;
+      --bg-code: #0f172a;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --border-color: #e2e8f0;
+      --accent-primary: #0284c7;
+      --accent-secondary: #4f46e5;
+      --accent-emerald: #059669;
+      --accent-amber: #d97706;
+      --accent-rose: #e11d48;
+      --badge-bg: rgba(2, 132, 199, 0.1);
+      --shadow-card: 0 8px 24px -6px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Noto Sans TC', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.75;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* Top Navigation */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--bg-secondary);
+      border-bottom: 1px solid var(--border-color);
+      padding: 0.85rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      backdrop-filter: blur(12px);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: var(--text-primary);
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      padding: 0.45rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: all 0.2s ease;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent-primary);
+      color: var(--accent-primary);
+      background: var(--badge-bg);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 2.2rem 1.5rem 4rem;
+    }
+
+    /* Hero Banner */
+    .hero {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.12), rgba(129, 140, 248, 0.12));
+      border: 1px solid var(--border-color);
+      border-radius: 18px;
+      padding: 2rem 2.2rem;
+      margin-bottom: 2.2rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .badge {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.28rem 0.75rem;
+      border-radius: 999px;
+      background: var(--badge-bg);
+      color: var(--accent-primary);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+    }
+
+    .badge.level {
+      background: rgba(52, 211, 153, 0.14);
+      color: var(--accent-emerald);
+      border-color: rgba(52, 211, 153, 0.3);
+    }
+
+    .badge.topic {
+      background: rgba(129, 140, 248, 0.14);
+      color: var(--accent-secondary);
+      border-color: rgba(129, 140, 248, 0.3);
+    }
+
+    .hero h1 {
+      font-size: 1.85rem;
+      line-height: 1.35;
+      margin-bottom: 0.75rem;
+      letter-spacing: -0.01em;
+    }
+
+    .hero p {
+      color: var(--text-secondary);
+      font-size: 1.02rem;
+    }
+
+    /* Quick Summary Cards */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .kpi-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 1.2rem 1.35rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .kpi-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.35rem;
+    }
+
+    .kpi-value {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 0.25rem;
+    }
+
+    .kpi-sub {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    /* Section Styling */
+    .section {
+      margin-bottom: 2.8rem;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .section-header h2 {
+      font-size: 1.38rem;
+      font-weight: 700;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 1.65rem 1.85rem;
+      margin-bottom: 1.35rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.65rem;
+      color: var(--accent-primary);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .card p + p {
+      margin-top: 0.75rem;
+    }
+
+    code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.86em;
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--accent-primary);
+      padding: 0.12rem 0.4rem;
+      border-radius: 5px;
+    }
+
+    .pain-point {
+      background: rgba(251, 191, 36, 0.1);
+      border-left: 4px solid var(--accent-amber);
+      padding: 0.85rem 1.1rem;
+      border-radius: 0 10px 10px 0;
+      margin: 0.9rem 0 1.2rem;
+      font-size: 0.95rem;
+    }
+
+    .pain-point strong {
+      color: var(--accent-amber);
+    }
+
+    .tip-box {
+      background: rgba(52, 211, 153, 0.08);
+      border-left: 4px solid var(--accent-emerald);
+      padding: 0.85rem 1.1rem;
+      border-radius: 0 10px 10px 0;
+      margin: 1rem 0;
+      font-size: 0.94rem;
+    }
+
+    .tip-box strong {
+      color: var(--accent-emerald);
+    }
+
+    .step-list {
+      list-style: none;
+      display: grid;
+      gap: 0.85rem;
+      margin-top: 1rem;
+    }
+
+    .step-item {
+      display: flex;
+      gap: 0.9rem;
+      align-items: flex-start;
+      background: var(--bg-secondary);
+      padding: 0.95rem 1.15rem;
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+    }
+
+    .step-num {
+      background: var(--accent-primary);
+      color: #0b0f19;
+      font-weight: 700;
+      font-size: 0.82rem;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 0.15rem;
+    }
+
+    /* Comparison Table */
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 1rem;
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+      background: var(--bg-secondary);
+    }
+
+    th, td {
+      padding: 0.85rem 1rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border-color);
+      vertical-align: top;
+    }
+
+    th {
+      background: rgba(56, 189, 248, 0.08);
+      color: var(--accent-primary);
+      font-weight: 600;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Diagram Container */
+    .diagram-box {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 1.5rem;
+      margin: 1.1rem 0;
+      overflow-x: auto;
+      text-align: center;
+    }
+
+    .diagram-caption {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-top: 0.65rem;
+      text-align: center;
+    }
+
+    /* Code / Prompt Box */
+    .code-wrapper {
+      position: relative;
+      margin-top: 1rem;
+    }
+
+    pre {
+      background: var(--bg-code);
+      color: #e2e8f0;
+      padding: 1.25rem 1.35rem;
+      border-radius: 12px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.88rem;
+      line-height: 1.65;
+      overflow-x: auto;
+      border: 1px solid var(--border-color);
+      white-space: pre-wrap;
+    }
+
+    pre code {
+      background: transparent;
+      color: inherit;
+      padding: 0;
+      font-size: inherit;
+    }
+
+    .copy-btn {
+      position: absolute;
+      top: 0.75rem;
+      right: 0.75rem;
+      background: rgba(255, 255, 255, 0.1);
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 0.35rem 0.75rem;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .copy-btn:hover {
+      background: var(--accent-primary);
+      color: #0b0f19;
+      border-color: var(--accent-primary);
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+      border-top: 1px solid var(--border-color);
+      margin-top: 3rem;
+    }
+
+    @media (max-width: 640px) {
+      .hero h1 {
+        font-size: 1.45rem;
+      }
+      .card {
+        padding: 1.25rem;
+      }
+    }
+
+    /* Mobile & Device Viewport Override Support (iPhone 15: 393px, iPhone 15 Pro Max: 430px) */
+    html[data-view-mode="mobile"] body {
+      font-size: 15px;
+      line-height: 1.68;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    html[data-view-mode="mobile"] .navbar {
+      padding: 0.65rem 0.95rem;
+      padding-top: max(0.65rem, env(safe-area-inset-top));
+    }
+
+    html[data-view-mode="mobile"] .brand {
+      font-size: 0.96rem;
+      gap: 0.5rem;
+    }
+
+    html[data-view-mode="mobile"] .brand-icon {
+      width: 28px;
+      height: 28px;
+      font-size: 0.8rem;
+    }
+
+    html[data-view-mode="mobile"] .btn-outline {
+      padding: 0.35rem 0.65rem;
+      font-size: 0.78rem;
+    }
+
+    html[data-view-mode="mobile"] .container {
+      padding: 1.1rem 0.95rem 3.5rem;
+    }
+
+    html[data-view-mode="mobile"] .hero {
+      padding: 1.25rem 1.15rem;
+      border-radius: 14px;
+      margin-bottom: 1.35rem;
+    }
+
+    html[data-view-mode="mobile"] .hero h1 {
+      font-size: 1.32rem;
+      line-height: 1.4;
+    }
+
+    html[data-view-mode="mobile"] .hero p {
+      font-size: 0.92rem;
+    }
+
+    html[data-view-mode="mobile"] .kpi-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.65rem;
+      margin-bottom: 1.65rem;
+    }
+
+    html[data-view-mode="mobile"] .kpi-card {
+      padding: 0.85rem 0.9rem;
+      border-radius: 12px;
+    }
+
+    html[data-view-mode="mobile"] .kpi-value {
+      font-size: 0.96rem;
+    }
+
+    html[data-view-mode="mobile"] .kpi-sub {
+      font-size: 0.76rem;
+      line-height: 1.4;
+    }
+
+    html[data-view-mode="mobile"] .section-header h2 {
+      font-size: 1.15rem;
+      line-height: 1.38;
+    }
+
+    html[data-view-mode="mobile"] .card {
+      padding: 1.15rem 1.05rem;
+      border-radius: 14px;
+    }
+
+    html[data-view-mode="mobile"] .card h3 {
+      font-size: 1.05rem;
+    }
+
+    html[data-view-mode="mobile"] .step-item {
+      padding: 0.8rem 0.9rem;
+      gap: 0.7rem;
+      font-size: 0.9rem;
+    }
+
+    html[data-view-mode="mobile"] .diagram-box {
+      padding: 0.85rem 0.5rem;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    html[data-view-mode="mobile"] pre {
+      font-size: 0.8rem;
+      padding: 2.3rem 0.9rem 1rem;
+    }
+
+    @media (max-width: 640px) {
+      .navbar {
+        padding: 0.65rem 0.95rem;
+        padding-top: max(0.65rem, env(safe-area-inset-top));
+      }
+      .container {
+        padding: 1.1rem 0.95rem 3.5rem;
+      }
+      .hero {
+        padding: 1.25rem 1.15rem;
+      }
+      .hero h1 {
+        font-size: 1.32rem;
+      }
+      .kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.65rem;
+      }
+      .card {
+        padding: 1.15rem 1.05rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation (Automatically hidden when embedded inside index.html iframe) -->
+  <nav class="navbar" id="postNavbar">
+    <a href="../index.html" target="_top" class="brand">
+      <div class="brand-icon">AI</div>
+      <span>政峰AI學習站</span>
+    </a>
+    <div class="nav-actions">
+      <a href="../index.html" target="_top" class="btn-outline" id="backToHubBtn">📚 歷史學習入口</a>
+      <button class="btn-outline" id="themeToggle" onclick="toggleTheme()">☀️ 切換淺色</button>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- Hero Header -->
+    <header class="hero">
+      <div class="hero-meta">
+        <span class="badge">📅 2026-12-17（週四）</span>
+        <span class="badge level">🎯 入門至進階：工具與實戰應用</span>
+        <span class="badge topic">🧭 精準翻譯控詞 × 零過時文件寫碼</span>
+      </div>
+      <h1>別再讓 AI 翻錯專有名詞或盲寫過時舊語法！Glossary-Locked 雙階段術語鎖定翻譯術 ＆「llms.txt × Context7 MCP」零過時文件寫碼流</h1>
+      <p>
+        今天解決兩個天天在職場與寫碼現場發生的隱形耗時陷阱：第一，把英文文件或介面文案丟給 AI 翻譯時，為什麼同一個名詞前後譯法打架、還偷偷混入「代碼、內存」等非台灣用語？第二，用 Cursor、Claude Code 或 ChatGPT 寫程式時，為什麼 AI 總是自信寫出半年前已淘汰的舊版 API？帶你一次掌握<strong>「術語鎖定雙階段翻譯」</strong>與<strong>「即時最新官方文件通道」</strong>！
+      </p>
+    </header>
+
+    <!-- Quick KPI Overview -->
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">主題一核心心法</div>
+        <div class="kpi-value">Glossary-Locked 兩段譯</div>
+        <div class="kpi-sub">先鎖字典忠實直譯＋佔位符隔離，再做台灣在地化順稿</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">主題二核心武器</div>
+        <div class="kpi-value">llms.txt × Context7</div>
+        <div class="kpi-sub">讓 AI 帶「今天最新版開書小抄」寫碼，終結舊語法報錯</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">最立竿見影效果</div>
+        <div class="kpi-value">零撞牆・一次對齊</div>
+        <div class="kpi-sub">譯名 100% 統一、SDK 版本對準官方最新規格</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">預估閱讀與實作</div>
+        <div class="kpi-value">10 分鐘閱讀 + 5 分鐘練習</div>
+        <div class="kpi-sub">內含 2 張架構流程圖 + 雙模式一鍵複製 Prompt</div>
+      </div>
+    </section>
+
+    <!-- Section 1: Deep Dive 1 -->
+    <section class="section">
+      <div class="section-header">
+        <span>🌐</span>
+        <h2>今日實戰主題一：告別「同詞三譯、大陸用語混入」——Glossary-Locked 雙階段術語鎖定翻譯術</h2>
+      </div>
+
+      <div class="card">
+        <h3>為什麼直接說「請翻譯成台灣繁體中文」，AI 還是翻得破綻百出？</h3>
+        <p>
+          當我們把英文技術白皮書、產品操作手冊、合約條款或網頁介面（i18n JSON）整段丟給 AI，只留下一句「請幫我翻成道地的台灣繁體中文」，幾乎必定踩中三個地雷：<strong>① 譯名精神分裂</strong>（同一份檔案裡 <code>Agent</code> 第一段翻「代理」、第三段翻「智能體」、第五段又留英文）；<strong>② 語境混血</strong>（偶爾冒出「調用接口、代碼塊、配置文檔」）；<strong>③ 誤殺結構與漏譯</strong>（把程式碼變數 <code>{user_name}</code> 一起翻成中文，或是為了文章「讀起來順」而偷偷刪掉原句裡的負面但書）。
+        </p>
+
+        <div class="pain-point">
+          <strong>💡 一句話痛點破解：</strong> 專業翻譯最忌諱「邊讀邊自由發揮」！請把 AI 當成<strong>「先查字典、後潤文句」的雙階段流水線</strong>：先遞給它一張不可違背的<strong>「詞彙鎖定表（Glossary Lock）」</strong>與禁譯白名單，要求 <strong>Pass 1 嚴格直譯 ＋ 舉手回報新術語</strong>，最後才跑 <strong>Pass 2 台灣職場順稿與雙向漏譯檢查</strong>。
+        </div>
+
+        <!-- Mermaid Diagram 1 -->
+        <div class="diagram-box">
+          <pre class="mermaid">
+flowchart LR
+    In["📄 原文輸入\n白皮書 / 合約 / UI JSON"] --> Dict["🔒 詞彙鎖定與禁譯護欄\n1. Glossary 必用譯名對照\n2. 台灣詞彙黑名單替換\n3. 變數與標籤原封不動"]
+    Dict --> P1["⚙️ Pass 1：零腦補結構直譯\n逐句對應原文事實與但書\n順手標記未收錄的新專有名詞"]
+    P1 --> P2["✨ Pass 2：台灣語感在地化\n保留鎖定詞彙與變數\n消除英文倒裝與翻譯腔"]
+    P2 --> Check["🔎 自我核對清單\n檢查有無漏句、刪減數字\n或違反術語表"]
+    Check --> Out["✅ 交付成果\n定稿譯文 + 新增術語建議表"]
+          </pre>
+          <div class="diagram-caption">圖 1：Glossary-Locked 雙階段術語鎖定翻譯架構——把「正確性」與「流暢度」拆開處理才不會互搶注意力</div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>翻譯做法</th>
+                <th>術語前後一致性</th>
+                <th>程式變數 / 格式安全</th>
+                <th>漏譯與改寫風險</th>
+                <th>最推薦的使用場景</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>一句話盲翻</strong><br>（「幫我翻成繁體中文」）</td>
+                <td>低（靠模型當下隨機機率挑字）</td>
+                <td>危險（常把 <code>{{count}}</code> 或 <code>API Key</code> 硬翻）</td>
+                <td>高（為了順暢常自己簡化條件）</td>
+                <td>只看大意的隨手讀新聞</td>
+              </tr>
+              <tr>
+                <td><strong>單段加字數提示</strong><br>（「請用台灣用語」）</td>
+                <td>中（長文超過 1,000 字後就容易飄掉）</td>
+                <td>普通（沒有明確禁譯規則仍偶爾誤動）</td>
+                <td>中（文采越好，越容易過度意譯）</td>
+                <td>一般對外社群貼文、輕鬆電子報</td>
+              </tr>
+              <tr>
+                <td><strong>Glossary-Locked 雙階段流</strong><br>（鎖字典 ➔ 直譯 ➔ 在地化）</td>
+                <td><strong>極高（強制查表）</strong></td>
+                <td><strong>100% 鎖死保護</strong></td>
+                <td><strong>極低（Pass 1 錨定事實）</strong></td>
+                <td>產品手冊、合約條款、技術文章、軟體多語系檔</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <ul class="step-list">
+          <li class="step-item">
+            <div class="step-num">1</div>
+            <div>
+              <strong>第一步（建立 10 行「專案術語鎖定表 ＋ 台灣詞彙矯正表」）：</strong> 不需要一開始就建龐大資料庫！每次翻譯同一系列文件前，寫下 5～15 個關鍵詞規定（例如：<code>Prompt ➔ 提示詞（或保留英文）</code>、<code>Context Window ➔ 上下文視窗</code>、<code>Latency ➔ 延遲</code>），再加一行「禁譯／防大陸用語規則」（禁止出現<code>調用、代碼、內存、缺省、優化為</code>，改用<code>呼叫、程式碼、記憶體、預設</code>）。
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">2</div>
+            <div>
+              <strong>第二步（劃定「禁譯安全區」保護變數與結構）：</strong> 如果原文裡有 Markdown 語法、程式碼區塊 <code>`...`</code>、網址或模板佔位符（如 <code>{username}</code>、<code>%s</code>），務必明確寫出規則：<strong>「凡是反引號、大括號、XML 標籤內的文字，一律逐字原樣保留，嚴禁翻譯或調整空格」</strong>。
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">3</div>
+            <div>
+              <strong>第三步（Pass 1 忠實直譯 ＋ 「未定術語捕手」）：</strong> 要求 AI 第一步先只管「語意零遺漏」直譯，並且如果遇到詞彙表裡沒寫到的關鍵專有名詞，不要自己亂取名，而是列入文末的「新發現術語建議表」，讓你 10 秒確認後直接追加進字典，越翻越準！
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">4</div>
+            <div>
+              <strong>第四步（Pass 2 台灣讀者視角順稿）：</strong> 在同一回合要求 AI 對照剛才的 Pass 1 直譯稿，消除英文長句硬翻的「因為……所以當……之時」翻譯腔，但嚴禁更改數字、條件順序與術語表詞彙，最後輸出定稿。
+            </div>
+          </li>
+        </ul>
+
+        <div class="tip-box">
+          <strong>🎯 小白立即可用的秘密：</strong> 只要把這份「Glossary 詞彙小抄」存成筆記本裡的一段文字（或放進專案的 <code>AGENTS.md</code> / Claude Project 知識庫），以後每份海外教材、產品更新日誌（Release Notes）只要一貼上去，全團隊對外講話的專業詞彙都會完全一致！
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Deep Dive 2 -->
+    <section class="section">
+      <div class="section-header">
+        <span>📚</span>
+        <h2>今日實戰主題二：終結 AI 寫出過時舊語法！「llms.txt × Context7 MCP」零過時文件寫碼流</h2>
+      </div>
+
+      <div class="card">
+        <h3>為什麼 AI 幫你寫的新專案程式碼，一執行就噴 <code>AttributeError</code> 或「已棄用警告」？</h3>
+        <p>
+          不論是工程師還是剛接觸 Vibe Coding 的實踐者，一定遇過這種挫折：請 AI 幫你串接 Google Gemini SDK、寫 Next.js 新版路由、Tailwind CSS v4 或 Pydantic v2，AI 寫得頭頭是道，結果複製貼上跑起來卻直接報錯「找不到這個函式」！原因很單純：<strong>所有大模型都有「知識截止日（Training Cutoff）」</strong>，而且網路上舊版教學文章數量遠多於最新版，導致模型閉著眼睛背出了「兩年前的舊寫法」。
+        </p>
+
+        <div class="pain-point">
+          <strong>💡 一句話痛點破解：</strong> 不要逼 AI 靠「去年舊課本的記憶」硬寫考卷！請替它準備<strong>「今天最新版本的開書小抄」</strong>：在網頁聊天時善用越來越多官方文件內建的 <strong><code>/llms.txt</code></strong>；在 Cursor、Claude Code 等編輯器／Agent 寫碼時，直接掛上免費開源的 <strong><code>Context7 MCP</code></strong>，讓 AI 寫碼前自己先去查對版本！
+        </div>
+
+        <!-- Mermaid Diagram 2 -->
+        <div class="diagram-box">
+          <pre class="mermaid">
+flowchart TD
+    Req["💻 收到寫碼或自動化需求\n例如：用最新版 SDK 寫一個腳本"] --> Choice{"使用哪種 AI 工具環境？"}
+    Choice -- "網頁聊天版\n(ChatGPT / Claude / Gemini Web)" --> PathA["📄 通道 A：官方 /llms.txt 精簡地圖\n1. 在官方文件網址後方加上 /llms.txt\n2. 挑出對應的 .md 純文字頁或 /llms-full.txt\n3. 直接貼進對話框當作唯一參考標準"]
+    Choice -- "開發工具 / CLI Agent\n(Cursor / Claude Code / VS Code)" --> PathB["🔌 通道 B：Context7 MCP 自動檢索\n1. Prompt 加上一句 use context7\n2. Agent 呼叫 resolve-library-id 鎖定套件\n3. 再呼叫 query-docs 抓出最新版範例"]
+    PathA --> Gen["⚙️ AI 依據「最新官方語法」生成程式碼\n嚴禁混用訓練記憶中的已棄用舊 API"]
+    PathB --> Gen
+    Gen --> Pass["✅ 一次貼上執行成功\n大幅減少來回貼錯誤 Log 除錯的時間"]
+          </pre>
+          <div class="diagram-caption">圖 2：「llms.txt（人工網頁投餵）× Context7 MCP（工具自動拉取）」雙通道零過時寫碼閉環</div>
+        </div>
+
+        <h3 style="margin-top: 1.5rem;">白話搞懂兩大現代標準：`llms.txt` 與 `Context7` 差在哪？</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>取得最新文件方式</th>
+                <th>白話比喻</th>
+                <th>Token 浪費與雜訊</th>
+                <th>設定難度</th>
+                <th>最適合誰與什麼場景</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>靠模型內建記憶盲寫</strong></td>
+                <td>靠背去年課本硬考</td>
+                <td>無額外輸入，但錯了要修 5 輪</td>
+                <td>零設定</td>
+                <td>只適合非常穩定老舊的基礎語法（如標準 Python <code>os</code>、<code>json</code>）</td>
+              </tr>
+              <tr>
+                <td><strong>手動複製官網網頁貼上</strong></td>
+                <td>把整本百科連廣告影印</td>
+                <td>極高（夾雜大量側邊欄 HTML 與導覽雜訊）</td>
+                <td>簡單但很累</td>
+                <td>偶爾一頁簡短說明尚可，多頁就爆視窗</td>
+              </tr>
+              <tr>
+                <td><strong>官方 <code>/llms.txt</code> 與 <code>.md</code> 切片</strong></td>
+                <td>官網專門幫 AI 印好的「極簡目錄＋純文字講義」</td>
+                <td><strong>極低（純 Markdown，零排版廢話）</strong></td>
+                <td><strong>零門檻（網址後加 <code>/llms.txt</code> 即可）</strong></td>
+                <td>網頁版 ChatGPT / Claude / Gemini 使用者、快速讀懂某個新工具 API</td>
+              </tr>
+              <tr>
+                <td><strong>Context7 MCP 伺服器</strong><br>（<code>@upstash/context7-mcp</code>）</td>
+                <td>坐在你旁邊、自己會翻最新手冊的 AI 助教</td>
+                <td><strong>精準按需切片（只抓問到的那段語法）</strong></td>
+                <td><strong>1 分鐘貼入 5 行 JSON 設定</strong></td>
+                <td>Cursor、Claude Code、Antigravity、VS Code Copilot 等全自動寫碼助手</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <ul class="step-list">
+          <li class="step-item">
+            <div class="step-num">1</div>
+            <div>
+              <strong>認識 <code>/llms.txt</code> 黃金捷徑（任何 AI 聊天視窗都能用）：</strong> 由 Answer.AI 提出的 <code>llms.txt</code> 標準（<a href="https://llmstxt.org" target="_blank" rel="noopener" style="color: var(--accent-primary);">llmstxt.org</a>）已經成為 Anthropic、Cloudflare、Hugging Face 與主流開源套件文件的標配。下次看到不熟悉的官方文件網站（例如 <code>https://docs.example.com</code>），試著在網域後方輸入 <code>/llms.txt</code>，你會看到一張極乾淨的 Markdown 目錄，點開其中對應的 <code>.md</code> 連結或 <code>/llms-full.txt</code>，全選貼給 AI，它立刻變身該框架的當日專家！
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">2</div>
+            <div>
+              <strong>幫 Cursor / Claude Code 裝上 Context7 MCP（免手動找網址）：</strong> 如果你每天都在 IDE 或終端機寫程式，手動去翻 <code>llms.txt</code> 還是嫌麻煩，這時只要裝上 Upstash 開源維護的 <strong>Context7 MCP</strong>。它在底層把各大熱門開源庫的最新官方文件做成即時索引，當 AI 寫碼前會先依序呼叫兩個工具：<code>resolve-library-id</code>（把模糊的套件名稱對應到準確的官方專案 ID）➔ <code>query-docs</code>（抓取指定功能或版本的最新範例片段）。
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">3</div>
+            <div>
+              <strong>在 Prompt 裡下達「強制查冊口訣」：</strong> 裝好 Context7 MCP 後，記得在你的提問結尾加上一句 <code>use context7</code>（或是寫進專案憲法 <code>AGENTS.md</code> / <code>.cursorrules</code>：「凡涉及外部套件 SDK、CLI 指令或框架設定，動手前必須先呼叫 Context7 查核最新語法，嚴禁憑記憶盲寫」），就能讓每次開發自動先查表再下筆！
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">4</div>
+            <div>
+              <strong>雙重保險：指定版本號 ＋ 貼出 `requirements.txt` / `package.json`：</strong> 查文件最怕查錯大版本（例如 Python 的 Pydantic v1 與 v2 語法截然不同）。提問時順手貼上你電腦裡實際安裝的版本號，請 AI 連同版本號一起向 Context7 或 <code>llms.txt</code> 查核，準確率幾乎可達 99%。
+            </div>
+          </li>
+        </ul>
+
+        <div class="code-wrapper" style="margin-top: 1.25rem;">
+          <pre><code>// 在 Cursor / Claude Desktop / VS Code 的 mcpServers 設定檔加入以下片段即可啟用 Context7 MCP：
+// （本機執行需有 Node.js；或可改用遠端端點 https://mcp.context7.com/mcp）
+{
+  "mcpServers": {
+    "context7": {
+      "command": "npx",
+      "args": ["-y", "@upstash/context7-mcp"]
+    }
+  }
+}
+
+// 提示：若使用頻率高，可至 context7.com 申請免費 API Key，並在 args 加上 "--api-key", "你的KEY" 以提高速率上限。</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Micro-Action & Prompt -->
+    <section class="section">
+      <div class="section-header">
+        <span>💡</span>
+        <h2>今日 5 分鐘實戰練習（Micro-Action）：雙模式一鍵複製 Prompt</h2>
+      </div>
+
+      <div class="card">
+        <h3>挑一個你今天最想馬上體驗的任務，複製貼上直接開跑！</h3>
+        <p>
+          <strong>模式 A</strong> 給你一套「Glossary-Locked 雙階段精準翻譯模板」，丟進一段英文公告或技術教學，親眼看 AI 如何乖乖遵守台灣術語、不亂動變數並幫你抓出新詞；<strong>模式 B</strong> 則是一段「零過時文件寫碼啟動指令」，搭配你的 <code>llms.txt</code> 片段或 <code>Context7 MCP</code>，從此告別舊版 API 報錯地獄。
+        </p>
+
+        <div class="code-wrapper">
+          <button class="copy-btn" onclick="copyPrompt(this)">📋 複製 Prompt</button>
+          <pre id="dailyPrompt">【任務模式選擇】（請依需求保留「模式 A」或「模式 B」）
+
+=== 模式 A：Glossary-Locked 雙階段術語鎖定翻譯引擎 ===
+你是一位專精台灣科技與商業領域的資深在地化總編。請嚴格執行「詞彙鎖定 ➔ Pass 1 結構直譯 ➔ Pass 2 台灣語感順稿」流程，絕對不可擅自刪減原文條件或破壞格式。
+
+&lt;glossary_and_rules&gt;
+1. 【必用術語鎖定表】（全文必須 100% 一致，禁止同詞異譯）：
+   - Prompt ➔ 提示詞
+   - Agent ➔ AI 代理
+   - Context Window ➔ 上下文視窗
+   - Latency ➔ 延遲
+   - [自行增補 2~3 個你的專案專有名詞]
+2. 【台灣詞彙護欄】：嚴禁出現中國大陸用語（如：調用、代碼、內存、配置、缺省、優化為、質量），請改用台灣慣用語（呼叫、程式碼、記憶體、設定、預設、最佳化、品質）。
+3. 【禁譯安全區】：凡是程式碼反引號 `...`、網址、HTML/XML 標籤與大括號佔位符（如 {user_name}、{{count}}），一律原封不動保留。
+&lt;/glossary_and_rules&gt;
+
+&lt;source_text&gt;
+[在這裡貼上你要翻譯的英文文章、產品說明書或 UI 文案]
+&lt;/source_text&gt;
+
+【請依序輸出以下 3 個區塊】
+1. **Pass 1 忠實直譯 ＋ 新術語捕手**：先逐句忠實直譯確保無漏譯；若文中出現「術語表尚未收錄、但全文反覆出現的關鍵專有名詞」，請標記 `[新詞]`。
+2. **Pass 2 台灣在地化定稿**：在不違反上述術語表與事實條件的前提下，消除英文倒裝與翻譯腔，產出自然流暢的最終繁體中文版本。
+3. **詞彙校驗與新增建議表（Markdown 表格）**：列出本次出現的 `[新詞]` 與建議台灣譯名，方便我存入下次的術語表。
+
+--------------------------------------------------
+
+=== 模式 B：零過時文件寫碼啟動指令（搭配 llms.txt 或 Context7 MCP） ===
+你是一位嚴謹的資深全端工程師。在這次任務中，**嚴禁憑藉訓練記憶盲寫可能已過時的套件 API 或 CLI 參數**，一切必須以最新官方文件為準。
+
+&lt;coding_task&gt;
+- 我想實作的功能：[例如：用 Python google-genai SDK 寫一個圖片分析腳本 / 用 Next.js 寫一個表單]
+- 我本機已安裝的關鍵套件與版本：[例如：Python 3.12、google-genai 最新版 / Node 22]
+- 參考文件來源（二選一）：
+  * 方式 1（已掛載 Context7 MCP）：請先依序呼叫 `resolve-library-id` 與 `query-docs` 查出最新官方用法（use context7）。
+  * 方式 2（我手動貼上官方 /llms.txt 或 .md 切片）：請僅依據下方 `&lt;official_docs&gt;` 內容撰寫。
+&lt;/coding_task&gt;
+
+&lt;official_docs&gt;
+[若使用方式 2，請將官網 /llms.txt 或相關 .md 文件內容貼在此處；使用 Context7 則可留空]
+&lt;/official_docs&gt;
+
+【嚴格交付要求】
+1. **先做版本與 API 核對摘要（3 行內）**：先說明你查到的最新套件名稱、寫法與容易踩雷的「舊版棄用寫法（請勿使用）」。
+2. **再輸出完整可執行的程式碼**：附上最小依賴安裝指令與執行驗證步驟。
+3. 若官方文件片段不足以確認某個參數，請明確標註 `[需查證]` 並告訴我去哪個檔案/網址確認，絕不瞎編參數名稱。</pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>政峰AI學習站 Daily AI Learning Hub • 為您量身打造的專屬知識庫</p>
+  </footer>
+
+  <script>
+    // Theme toggle with localStorage persistence
+
+    function applyPostViewMode(mode) {
+      const effective = (mode === 'auto')
+        ? (window.innerWidth <= 820 ? 'mobile' : 'desktop')
+        : mode;
+      document.documentElement.setAttribute('data-view-mode', effective);
+      const vBtn = document.getElementById('viewModeToggle');
+      if (vBtn) {
+        vBtn.innerHTML = effective === 'mobile' ? '💻 電腦版' : '📱 手機版';
+      }
+    }
+
+    function togglePostViewMode() {
+      const cur = document.documentElement.getAttribute('data-view-mode') || 'desktop';
+      const next = cur === 'mobile' ? 'desktop' : 'mobile';
+      localStorage.setItem('ai-hub-view-mode', next);
+      applyPostViewMode(next);
+    }
+
+    function applyTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      localStorage.setItem('ai-hub-theme', theme);
+      const btn = document.getElementById('themeToggle');
+      if (btn) {
+        btn.innerHTML = theme === 'dark' ? '☀️ 切換淺色' : '🌙 切換深色';
+      }
+    }
+
+    function toggleTheme() {
+      const current = document.documentElement.getAttribute('data-theme') || 'dark';
+      const next = current === 'dark' ? 'light' : 'dark';
+      applyTheme(next);
+    }
+
+    // Initialize saved theme (default dark) & detect if inside index.html iframe
+    (function () {
+      const saved = localStorage.getItem('ai-hub-theme') || 'dark';
+      applyTheme(saved);
+      applyPostViewMode('auto');
+      window.addEventListener('resize', () => applyPostViewMode('auto'));
+      if (window.self !== window.top) {
+        const nav = document.getElementById('postNavbar');
+        if (nav) nav.style.display = 'none';
+      }
+      window.addEventListener('storage', (e) => {
+        if (e.key === 'ai-hub-theme' && e.newValue) {
+          applyTheme(e.newValue);
+        }
+        if (e.key === 'ai-hub-view-mode' && e.newValue) {
+          applyPostViewMode(e.newValue);
+        }
+      });
+    })();
+
+    // Copy Prompt helper
+    function copyPrompt(btn) {
+      const text = document.getElementById('dailyPrompt').innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        const original = btn.innerHTML;
+        btn.innerHTML = '✅ 已複製！';
+        setTimeout(() => { btn.innerHTML = original; }, 2000);
+      });
+    }
+  </script>
+</body>
+</html>
