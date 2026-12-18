@@ -1,0 +1,1219 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>2026-12-18｜政峰AI學習站 Daily AI Learning Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script type="module">
+    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+    window.mermaid = mermaid;
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: document.documentElement.getAttribute('data-theme') === 'light' ? 'default' : 'dark',
+      securityLevel: 'loose',
+      fontFamily: '"Noto Sans TC", "Inter", sans-serif'
+    });
+  </script>
+  <style>
+    :root[data-theme="dark"] {
+      --bg-primary: #0b0f19;
+      --bg-secondary: #111827;
+      --bg-card: #161f33;
+      --bg-card-hover: #1e2942;
+      --bg-code: #090d16;
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --border-color: #1e293b;
+      --accent-primary: #38bdf8;
+      --accent-secondary: #818cf8;
+      --accent-emerald: #34d399;
+      --accent-amber: #fbbf24;
+      --accent-rose: #fb7185;
+      --badge-bg: rgba(56, 189, 248, 0.12);
+      --shadow-card: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+    }
+
+    :root[data-theme="light"] {
+      --bg-primary: #f8fafc;
+      --bg-secondary: #ffffff;
+      --bg-card: #ffffff;
+      --bg-card-hover: #f1f5f9;
+      --bg-code: #0f172a;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --border-color: #e2e8f0;
+      --accent-primary: #0284c7;
+      --accent-secondary: #4f46e5;
+      --accent-emerald: #059669;
+      --accent-amber: #d97706;
+      --accent-rose: #e11d48;
+      --badge-bg: rgba(2, 132, 199, 0.1);
+      --shadow-card: 0 8px 24px -6px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Noto Sans TC', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.75;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.86em;
+      background: rgba(56, 189, 248, 0.1);
+      color: var(--accent-primary);
+      padding: 0.12rem 0.4rem;
+      border-radius: 5px;
+    }
+
+    /* Top Navigation */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--bg-secondary);
+      border-bottom: 1px solid var(--border-color);
+      padding: 0.85rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      backdrop-filter: blur(12px);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: var(--text-primary);
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      padding: 0.45rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: all 0.2s ease;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent-primary);
+      color: var(--accent-primary);
+      background: var(--badge-bg);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 2.2rem 1.5rem 4rem;
+    }
+
+    /* Hero Banner */
+    .hero {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.12), rgba(129, 140, 248, 0.12));
+      border: 1px solid var(--border-color);
+      border-radius: 18px;
+      padding: 2rem 2.2rem;
+      margin-bottom: 2.2rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .badge {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.28rem 0.75rem;
+      border-radius: 999px;
+      background: var(--badge-bg);
+      color: var(--accent-primary);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+    }
+
+    .badge.friday {
+      background: rgba(251, 113, 133, 0.14);
+      color: var(--accent-rose);
+      border-color: rgba(251, 113, 133, 0.3);
+    }
+
+    .badge.level {
+      background: rgba(52, 211, 153, 0.14);
+      color: var(--accent-emerald);
+      border-color: rgba(52, 211, 153, 0.3);
+    }
+
+    .hero h1 {
+      font-size: 1.85rem;
+      line-height: 1.35;
+      margin-bottom: 0.75rem;
+      letter-spacing: -0.01em;
+    }
+
+    .hero p {
+      color: var(--text-secondary);
+      font-size: 1.02rem;
+    }
+
+    /* Quick Summary Cards */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .kpi-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 1.2rem 1.35rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .kpi-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.35rem;
+    }
+
+    .kpi-value {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 0.25rem;
+    }
+
+    .kpi-sub {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    /* Section Styling */
+    .section {
+      margin-bottom: 2.8rem;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .section-header h2 {
+      font-size: 1.38rem;
+      font-weight: 700;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 1.65rem 1.85rem;
+      margin-bottom: 1.35rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.65rem;
+      color: var(--accent-primary);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .pain-point {
+      background: rgba(251, 191, 36, 0.1);
+      border-left: 4px solid var(--accent-amber);
+      padding: 0.85rem 1.1rem;
+      border-radius: 0 10px 10px 0;
+      margin: 0.9rem 0 1.2rem;
+      font-size: 0.95rem;
+    }
+
+    .pain-point strong {
+      color: var(--accent-amber);
+    }
+
+    .pro-tip {
+      background: rgba(52, 211, 153, 0.1);
+      border-left: 4px solid var(--accent-emerald);
+      padding: 0.9rem 1.15rem;
+      border-radius: 0 10px 10px 0;
+      margin-top: 1.25rem;
+      font-size: 0.94rem;
+    }
+
+    .pro-tip strong {
+      color: var(--accent-emerald);
+    }
+
+    .step-list {
+      list-style: none;
+      display: grid;
+      gap: 0.85rem;
+      margin-top: 1rem;
+    }
+
+    .step-item {
+      display: flex;
+      gap: 0.9rem;
+      align-items: flex-start;
+      background: var(--bg-secondary);
+      padding: 0.95rem 1.15rem;
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+    }
+
+    .step-num {
+      background: var(--accent-primary);
+      color: #0b0f19;
+      font-weight: 700;
+      font-size: 0.82rem;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 0.15rem;
+    }
+
+    /* Comparison Table */
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 1rem;
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+      background: var(--bg-secondary);
+    }
+
+    th, td {
+      padding: 0.85rem 1rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    th {
+      background: rgba(56, 189, 248, 0.08);
+      color: var(--accent-primary);
+      font-weight: 600;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Diagram Container */
+    .diagram-box {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 1.5rem;
+      margin: 1.1rem 0;
+      overflow-x: auto;
+      text-align: center;
+    }
+
+    .diagram-caption {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-top: 0.65rem;
+      text-align: center;
+    }
+
+    /* Code / Prompt Box */
+    .code-wrapper {
+      position: relative;
+      margin-top: 1rem;
+    }
+
+    pre {
+      background: var(--bg-code);
+      color: #e2e8f0;
+      padding: 1.25rem 1.35rem;
+      border-radius: 12px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.88rem;
+      line-height: 1.65;
+      overflow-x: auto;
+      border: 1px solid var(--border-color);
+      white-space: pre-wrap;
+    }
+
+    .copy-btn {
+      position: absolute;
+      top: 0.75rem;
+      right: 0.75rem;
+      background: rgba(255, 255, 255, 0.1);
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 0.35rem 0.75rem;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .copy-btn:hover {
+      background: var(--accent-primary);
+      color: #0b0f19;
+      border-color: var(--accent-primary);
+    }
+
+    /* YouTube Recommendations Grid */
+    .yt-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 1.4rem;
+    }
+
+    .yt-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-card);
+    }
+
+    .yt-video-container {
+      position: relative;
+      width: 100%;
+      padding-top: 56.25%;
+      background: #000;
+      display: block;
+      overflow: hidden;
+      text-decoration: none;
+    }
+
+    .yt-thumb {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s ease, filter 0.3s ease;
+    }
+
+    .yt-video-container:hover .yt-thumb {
+      transform: scale(1.04);
+      filter: brightness(0.85);
+    }
+
+    .yt-play-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(to top, rgba(0,0,0,0.65) 0%, rgba(0,0,0,0.15) 50%, rgba(0,0,0,0.15) 100%);
+    }
+
+    .yt-play-btn {
+      width: 68px;
+      height: 48px;
+      background: rgba(255, 0, 0, 0.92);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .yt-video-container:hover .yt-play-btn {
+      transform: scale(1.1);
+      background: #ff0000;
+    }
+
+    .yt-play-btn svg {
+      width: 26px;
+      height: 26px;
+      fill: #ffffff;
+      margin-left: 3px;
+    }
+
+    .yt-duration-badge {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      background: rgba(0, 0, 0, 0.85);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .yt-body {
+      padding: 1.4rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .yt-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 0.7rem;
+    }
+
+    .yt-tag {
+      font-size: 0.75rem;
+      padding: 0.2rem 0.6rem;
+      border-radius: 6px;
+      font-weight: 600;
+      background: rgba(129, 140, 248, 0.15);
+      color: var(--accent-secondary);
+    }
+
+    .yt-tag.fresh {
+      background: rgba(52, 211, 153, 0.15);
+      color: var(--accent-emerald);
+    }
+
+    .yt-title {
+      font-size: 1.12rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      line-height: 1.45;
+    }
+
+    .yt-meta {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 0.9rem;
+    }
+
+    .yt-takeaways {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 0.9rem 1.1rem;
+      font-size: 0.9rem;
+      margin-bottom: 1.15rem;
+      flex: 1;
+    }
+
+    .yt-takeaways ul {
+      padding-left: 1.15rem;
+      margin-top: 0.4rem;
+      color: var(--text-secondary);
+    }
+
+    .yt-takeaways li {
+      margin-bottom: 0.35rem;
+    }
+
+    .yt-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+      color: #fff;
+      font-weight: 600;
+      text-decoration: none;
+      padding: 0.65rem 1.1rem;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      transition: opacity 0.2s;
+    }
+
+    .yt-btn:hover {
+      opacity: 0.92;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+      border-top: 1px solid var(--border-color);
+      margin-top: 3rem;
+    }
+
+    @media (max-width: 640px) {
+      .hero h1 {
+        font-size: 1.45rem;
+      }
+      .card {
+        padding: 1.25rem;
+      }
+    }
+
+    /* Mobile & Device Viewport Override Support (iPhone 15: 393px, iPhone 15 Pro Max: 430px) */
+    html[data-view-mode="mobile"] body {
+      font-size: 15px;
+      line-height: 1.68;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    html[data-view-mode="mobile"] .navbar {
+      padding: 0.65rem 0.95rem;
+      padding-top: max(0.65rem, env(safe-area-inset-top));
+    }
+
+    html[data-view-mode="mobile"] .brand {
+      font-size: 0.96rem;
+      gap: 0.5rem;
+    }
+
+    html[data-view-mode="mobile"] .brand-icon {
+      width: 28px;
+      height: 28px;
+      font-size: 0.8rem;
+    }
+
+    html[data-view-mode="mobile"] .btn-outline {
+      padding: 0.35rem 0.65rem;
+      font-size: 0.78rem;
+    }
+
+    html[data-view-mode="mobile"] .container {
+      padding: 1.1rem 0.95rem 3.5rem;
+    }
+
+    html[data-view-mode="mobile"] .hero {
+      padding: 1.25rem 1.15rem;
+      border-radius: 14px;
+      margin-bottom: 1.35rem;
+    }
+
+    html[data-view-mode="mobile"] .hero h1 {
+      font-size: 1.32rem;
+      line-height: 1.4;
+    }
+
+    html[data-view-mode="mobile"] .hero p {
+      font-size: 0.92rem;
+    }
+
+    html[data-view-mode="mobile"] .kpi-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.65rem;
+      margin-bottom: 1.65rem;
+    }
+
+    html[data-view-mode="mobile"] .kpi-card {
+      padding: 0.85rem 0.9rem;
+      border-radius: 12px;
+    }
+
+    html[data-view-mode="mobile"] .kpi-value {
+      font-size: 0.96rem;
+    }
+
+    html[data-view-mode="mobile"] .kpi-sub {
+      font-size: 0.76rem;
+      line-height: 1.4;
+    }
+
+    html[data-view-mode="mobile"] .section-header h2 {
+      font-size: 1.15rem;
+      line-height: 1.38;
+    }
+
+    html[data-view-mode="mobile"] .card {
+      padding: 1.15rem 1.05rem;
+      border-radius: 14px;
+    }
+
+    html[data-view-mode="mobile"] .card h3 {
+      font-size: 1.05rem;
+    }
+
+    html[data-view-mode="mobile"] .step-item {
+      padding: 0.8rem 0.9rem;
+      gap: 0.7rem;
+      font-size: 0.9rem;
+    }
+
+    html[data-view-mode="mobile"] .diagram-box {
+      padding: 0.85rem 0.5rem;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    html[data-view-mode="mobile"] pre {
+      font-size: 0.8rem;
+      padding: 2.3rem 0.9rem 1rem;
+    }
+
+    html[data-view-mode="mobile"] .yt-grid {
+      grid-template-columns: 1fr;
+      gap: 1.1rem;
+    }
+
+    html[data-view-mode="mobile"] .yt-body {
+      padding: 1.1rem 1.05rem;
+    }
+
+    @media (max-width: 640px) {
+      .navbar {
+        padding: 0.65rem 0.95rem;
+        padding-top: max(0.65rem, env(safe-area-inset-top));
+      }
+      .container {
+        padding: 1.1rem 0.95rem 3.5rem;
+      }
+      .hero {
+        padding: 1.25rem 1.15rem;
+      }
+      .hero h1 {
+        font-size: 1.32rem;
+      }
+      .kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.65rem;
+      }
+      .card {
+        padding: 1.15rem 1.05rem;
+      }
+      .yt-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation (Automatically hidden when embedded inside index.html iframe) -->
+  <nav class="navbar" id="postNavbar">
+    <a href="../index.html" target="_top" class="brand">
+      <div class="brand-icon">AI</div>
+      <span>政峰AI學習站</span>
+    </a>
+    <div class="nav-actions">
+      <a href="../index.html" target="_top" class="btn-outline" id="backToHubBtn">📚 歷史學習入口</a>
+      <button class="btn-outline" id="themeToggle" onclick="toggleTheme()">☀️ 切換淺色</button>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- Hero Header -->
+    <header class="hero">
+      <div class="hero-meta">
+        <span class="badge">📅 2026-12-18（週五）</span>
+        <span class="badge level">🎯 入門至進階：防呆架構與實戰自動化</span>
+        <span class="badge friday">🎬 附週五 YouTube 雙精選專欄</span>
+      </div>
+      <h1>別再讓 AI 做出「一遇異常就白畫面」的半成品！Anti-Goal × 五態邊界狀態機 ＆「HAR 流量去敏 × AI 逆向 API 腳本」無文件自動化流</h1>
+      <p>
+        今天這兩招專治 AI 實戰最常見的「表面能動、實戰卻卡死」兩大毛病：第一招幫你用 <strong>Anti-Goal 反目標清單＋五態邊界狀態機</strong> 堵住 AI 只做順風局畫面的致命盲區；第二招教你面對「沒有官方 API 文件」的網頁或公司內部系統時，如何安全用 <strong>Chrome HAR 流量去敏＋AI 逆向編譯</strong>，5 分鐘把手動點網頁變成毫秒級 Python 自動化腳本！（文末附本週五繁中 AI YouTube 雙精選）
+      </p>
+    </header>
+
+    <!-- Quick KPI Overview -->
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">主題一核心心法</div>
+        <div class="kpi-value">Anti-Goal × 五態矩陣</div>
+        <div class="kpi-sub">先劃定不做清單，再補齊空白／載入／失敗／極端態</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">主題二核心管線</div>
+        <div class="kpi-value">HAR 去敏 × 逆向 API</div>
+        <div class="kpi-sub">先刪雜訊與 Cookie 再交給 AI 還原 httpx 腳本</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">週五雙精選頻道</div>
+        <div class="kpi-value">泛科學院 × 志祺七七</div>
+        <div class="kpi-sub">Claude 三層記憶實戰 ＆ AI 越獄駭客事件深度評析</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">預估閱讀與實作</div>
+        <div class="kpi-value">12 分鐘閱讀 + 5 分鐘練習</div>
+        <div class="kpi-sub">內含 2 張架構流程圖 + 2 組比較表 + 雙模式模板</div>
+      </div>
+    </section>
+
+    <!-- Section 1: Deep Dive 1 -->
+    <section class="section">
+      <div class="section-header">
+        <span>🛡️</span>
+        <h2>今日實戰主題一：破解 AI「順風局偏見」——Anti-Goal 反目標 × 五態邊界狀態機</h2>
+      </div>
+
+      <div class="card">
+        <h3>為什麼 AI 做出來的網頁工具或自動化流程，總是「Demo 很帥、實戰就炸」？</h3>
+        <p>
+          當你對 AI 說「幫我做一個客戶訂單查詢小工具」或「寫一個自動彙整日報的儀表板」時，語言模型內建了極強的 <strong>「順風局偏見（Happy-Path Bias）」</strong>——它預設資料永遠完整、網路永遠 0.1 秒秒回、使用者永遠只輸入正確格式。更麻煩的是，它還會熱情過度發揮，自己幫你加上假登入頁、複雜動畫或假資料裝飾！結果一交給真實使用者，遇到「今天剛好沒訂單（Empty）」、「連按兩下查詢鍵（Loading）」、「API 斷線逾時（Error）」或「客戶名稱長達 80 個字（Boundary）」時，畫面直接空白當機。
+        </p>
+
+        <div class="pain-point">
+          <strong>💡 一句話痛點破解：</strong> 寫任何功能前，先用 <strong>「Anti-Goal 反目標清單」</strong>把不需要的雜枝砍光，再強制 AI 填完 <strong>「五態邊界矩陣（Ideal / Empty / Loading / Error / Boundary）」</strong>，逼它在動手前就先把每個異常角落的退路寫死！
+        </div>
+
+        <!-- Mermaid Diagram 1 -->
+        <div class="diagram-box">
+          <pre class="mermaid">
+flowchart LR
+    Req["💡 提出工具或流程想法"] --> Anti["🚫 第一關：Anti-Goal 反目標邊界\n明確列出 3 件『絕對不做』的事\n(例：不接登入、不加動畫、不存資料庫)"]
+    Anti --> Matrix["📐 第二關：展開五態邊界矩陣\n1. Ideal 正常態\n2. Empty 零資料引導態\n3. Loading 防連點鎖定態\n4. Error 失敗可重試態\n5. Boundary 極端長度與手機窄屏"]
+    Matrix --> Check{"✅ 人類檢視矩陣\n異常退路都寫清楚了嗎？"}
+    Check -- "漏掉某個異常態" --> Matrix
+    Check -- "五態全部鎖定" --> Build["🚀 第三關：動手生成程式碼\n交付零白畫面、不亂加料的穩定工具"]
+          </pre>
+          <div class="diagram-caption">圖 1：用「Anti-Goal 反目標 ＋ 五態邊界狀態機」封殺 AI 過度設計與白畫面漏洞的閉環流程</div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>五態設計維度</th>
+                <th>傳統「一句話許願」常見翻車現場</th>
+                <th>五態邊界狀態機的標準處置（給 AI 的強制規格）</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. Ideal（正常態）</strong></td>
+                <td>塞滿假數據與花俏特效，真實資料一進來就排版錯位</td>
+                <td>只呈現 Anti-Goal 允許的核心欄位，重點資訊一眼可掃視</td>
+              </tr>
+              <tr>
+                <td><strong>2. Empty（空白態）</strong></td>
+                <td>查無資料時畫面一片空白，使用者以為網頁壞了</td>
+                <td>顯示友善引導圖示＋說明「目前無符合資料」＋一鍵清除篩選按鈕</td>
+              </tr>
+              <tr>
+                <td><strong>3. Loading（等待態）</strong></td>
+                <td>按鈕沒鎖住，使用者連點 5 下導致重複扣款或重複送出</td>
+                <td>點擊瞬間立即 <code>disabled</code> 鎖定按鈕＋顯示骨架屏或轉圈進度文字</td>
+              </tr>
+              <tr>
+                <td><strong>4. Error（失敗態）</strong></td>
+                <td>只印出冷冰冰的 <code>500 Error</code> 或直接無聲失敗</td>
+                <td>翻譯成人話原因（如網路逾時／格式錯誤）＋保留原輸入內容＋「一鍵重試」</td>
+              </tr>
+              <tr>
+                <td><strong>5. Boundary（極端態）</strong></td>
+                <td>超長中文標題把按鈕擠出 iPhone 螢幕、輸入負數或特殊符號報錯</td>
+                <td>強制設定文字換行 <code>word-break</code>、表單前後端邊界驗證與無害降級</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 style="margin-top: 1.35rem;">Step-by-step 四步驟落地法</h3>
+        <ul class="step-list">
+          <li class="step-item">
+            <div class="step-num">1</div>
+            <div>
+              <strong>第一步：先寫「絕對不做清單（Anti-Goal）」幫需求瘦身：</strong>
+              與其告訴 AI「我要做得專業好看」，不如直接寫下：<code>本次絕對不做：(1) 不需要會員登入 (2) 不使用外部資料庫，改用瀏覽器 localStorage (3) 不加任何自動彈窗</code>。明確的負向邊界能把 AI 的程式碼量精簡 40%，大幅減少出錯機率。
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">2</div>
+            <div>
+              <strong>第二步：逼 AI 在動手寫碼前先交出「五態規格表」：</strong>
+              要求 AI 針對每一個按鈕或自動化觸發動作，先輸出一張包含 <code>Ideal / Empty / Loading / Error / Boundary</code> 的文字表格。這個步驟只需要 10 秒鐘，卻能幫你提前抓出 80% 未來測試才會發現的遺漏。
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">3</div>
+            <div>
+              <strong>第三步：為每個 Error 狀態綁定「不丟失輸入」與「安全退路」：</strong>
+              最讓使用者崩潰的不是報錯，而是填了十分鐘的表單送出失敗後，整頁刷新把資料全清空！務必在規格中要求：<code>失敗時必須保留使用者已輸入的內容，並提供重新發送或下載備份按鈕</code>。
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">4</div>
+            <div>
+              <strong>第四步：用「五態刻意破壞測試」做最終驗收：</strong>
+              成品跑起來後，不要只測正常輸入！依序做三個小動作：(1) 故意送空字串 (2) 打開瀏覽器 DevTools 把網路切到 <code>Offline</code> 按送出 (3) 貼入一段 100 字標題並縮成手機寬度，五態全過才算真正完工。
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Section 2: Deep Dive 2 -->
+    <section class="section">
+      <div class="section-header">
+        <span>🕵️</span>
+        <h2>今日實戰主題二：沒有官方 API 文件怎麼辦？「HAR 流量去敏 × AI 逆向 API 腳本」自動化術</h2>
+      </div>
+
+      <div class="card">
+        <h3>只要瀏覽器畫面看得到資料，你早就已經拿到真正的 API 請求了！</h3>
+        <p>
+          前幾天我們學過「有官方 OpenAPI 文件」時的零幻覺串接，但真實職場上，公司舊版 ERP、政府公開查詢網站、電商後台或各種管理儀表板，<strong>十之八九根本沒有寫公開 API 文件</strong>！很多人只好請 AI 寫「Selenium / Playwright 模擬滑鼠點擊爬蟲」，結果網頁按鈕只要換個顏色或載入慢兩秒就全盤報廢，跑一次還要等幾分鐘。
+        </p>
+        <p style="margin-top: 0.75rem;">
+          其實現代網頁幾乎都是「前端畫面呼叫後端 JSON API」把資料拉回來的！只要打開 Chrome 的 <strong>F12 開發者工具（Network 頁籤）</strong>，匯出標準的 <code>.har</code>（HTTP Archive）流量錄製檔，經過本機 Python「去敏＋瘦身」只保留關鍵 JSON 請求後交給 AI，就能 <strong>100% 精準逆向還原出純 HTTP 請求的乾淨 Python 腳本</strong>，執行速度比模擬點擊快上 50 倍！（註：請務必僅用於個人合法查詢或公司授權的內部系統自動化，並遵守網站服務條款與禮貌節流。）
+        </p>
+
+        <div class="pain-point">
+          <strong>⚠️ 極重要安全紅線（千萬別直接把原始 .har 整包貼給雲端 AI！）：</strong> 原始 <code>.har</code> 檔裡面藏著你的登入 <code>Cookie</code>、<code>Authorization Token</code> 與大量圖片/CSS 雜訊（動輒 5~15 MB）！<strong>直接上傳等於把帳號密碼鑰匙送出去，還會瞬間塞爆 Token 額度。</strong>務必先在本機用 15 行 Python 腳本「刪靜態雜訊＋遮罩敏感標頭」瘦身成 5 KB 再餵給 AI！
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>無文件自動化方案</th>
+                <th>執行速度</th>
+                <th>抗網頁改版穩定度</th>
+                <th>維護與除錯成本</th>
+                <th>隱私與Token風險</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>AI 盲猜網址寫爬蟲</strong></td>
+                <td>快（若猜對）</td>
+                <td>極低（常編出不存在的參數）</td>
+                <td>高（反覆報錯來回貼 Error）</td>
+                <td>低</td>
+              </tr>
+              <tr>
+                <td><strong>瀏覽器模擬點擊（Selenium）</strong></td>
+                <td>慢（需啟動整個瀏覽器）</td>
+                <td>中偏低（版面微調就找不到按鈕）</td>
+                <td>高（要處理等待、彈窗、滾動）</td>
+                <td>低（本機執行）</td>
+              </tr>
+              <tr>
+                <td><strong>HAR 流量去敏 × AI 逆向 API</strong></td>
+                <td><strong>極快（純 <code>httpx</code> 毫秒級請求）</strong></td>
+                <td><strong>高（直接對接後端結構化 JSON）</strong></td>
+                <td><strong>極低（AI 照真實樣本一次寫對）</strong></td>
+                <td><strong>低（本機自動去敏遮罩後才送 AI）</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Mermaid Diagram 2 -->
+        <div class="diagram-box">
+          <pre class="mermaid">
+flowchart TD
+    B["🌐 1. Chrome DevTools 錄製\n切到 Network ➔ 勾選 Fetch/XHR\n操作查詢後右鍵 Save all as HAR"] --> S["🛡️ 2. 本機 Python 去敏瘦身器\n(絕不把 Cookie/Token 送上雲端!)\n過濾靜態檔 + 遮罩敏感 Header\n只留目標 XHR 與前 2 筆 JSON 樣本"]
+    S --> AI["🧠 3. AI 逆向編譯 (5 KB 黃金樣本)\n精準解析 URL、Query、分頁參數\n自動產出 httpx + .env 乾淨腳本"]
+    AI --> Run["⚡ 4. 穩健本機執行\n從 .env 讀取憑證 + 禮貌 sleep 節流\n零瀏覽器負擔毫秒輸出 CSV/JSON"]
+          </pre>
+          <div class="diagram-caption">圖 2：兼顧資安隱私與高精準度的「HAR 流量錄製 ➔ 本機去敏瘦身 ➔ AI 逆向腳本」工作流</div>
+        </div>
+
+        <h3 style="margin-top: 1.35rem;">Step-by-step 四步驟實戰落地</h3>
+        <ul class="step-list">
+          <li class="step-item">
+            <div class="step-num">1</div>
+            <div>
+              <strong>第一步：錄製精準動作（Chrome DevTools ➔ <code>Fetch/XHR</code>）：</strong>
+              打開目標網頁前按 <code>F12</code>（Mac 為 <code>Cmd + Option + I</code>），切到 <strong>Network</strong> 分頁並點選 <strong>Fetch/XHR</strong> 過濾器（先按垃圾桶圖示清空舊紀錄）。接著在網頁上執行一次「查詢」與「換到第 2 頁」——這樣 AI 才能順便看懂分頁規則！最後在清單上按右鍵選擇 <strong>Save all as HAR with content</strong> 存成 <code>capture.har</code>。
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">2</div>
+            <div>
+              <strong>第二步：本機 Python 一鍵去敏＋瘦身（8 MB ➔ 5 KB）：</strong>
+              執行下方小腳本把原始 <code>.har</code> 洗乾淨：自動剔除圖片／字體／統計追蹤請求，將所有 <code>cookie</code>、<code>authorization</code>、<code>x-api-key</code> 替換成 <code>&lt;REDACTED&gt;</code>，並且若回傳資料是陣列則自動截斷只留前 2 筆樣本。這樣既零資安外洩風險，又讓 AI 一眼看清結構！
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">3</div>
+            <div>
+              <strong>第三步：把去敏後的 <code>clean_sample.json</code> 交給 AI 逆向生成 <code>httpx</code> 腳本：</strong>
+              告訴 AI：「請根據這份真實請求與回應結構，寫一支 Python <code>httpx</code> 腳本，將查詢關鍵字與頁碼參數化、敏感 Header 改從 <code>.env</code> 環境變數讀取、每次分頁請求強制 <code>time.sleep(1.5)</code> 禮貌節流，並把結果輸出成乾淨的 UTF-8-SIG CSV（Excel 點開不亂碼）。」
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">4</div>
+            <div>
+              <strong>第四步：遇上登入 Session 過期時的「最小人工接力」技巧：</strong>
+              如果系統需要登入才能查，千萬別硬寫複雜的自動破驗證碼程式！只要把 Cookie 存在本機 <code>.env</code>，並在腳本設計一段檢查：當伺服器回傳 <code>401 / 403</code> 或要求重新登入時，直接印出白話提醒「請至瀏覽器複製最新 Cookie 貼回 .env 後重跑」，安全又合法好維護。
+            </div>
+          </li>
+        </ul>
+
+        <div class="pro-tip">
+          <strong>📌 本機去敏瘦身必備關鍵檢查清單（10 秒寫好腳本）：</strong><br>
+          篩選 <code>mimeType</code> 包含 <code>application/json</code> 的條目 ➔ 把請求與回應 headers 中名稱含 <code>cookie / auth / token / secret / session</code> 的值一律改成 <code>&lt;REDACTED&gt;</code> ➔ 若回傳 JSON 是長清單（<code>list</code>），只保留 <code>[:2]</code> 前兩筆作為結構範本，整份檔立刻變成超輕量黃金教材！
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Micro-Action & Prompt -->
+    <section class="section">
+      <div class="section-header">
+        <span>💡</span>
+        <h2>今日 5 分鐘實戰練習（Micro-Action）：雙模式「五態防呆規格師 ＆ HAR 逆向 API 腳本產生器」</h2>
+      </div>
+
+      <div class="card">
+        <h3>二選一立刻開跑：5 分鐘堵住小工具白畫面漏洞，或把網頁查詢變成 Python 自動化腳本！</h3>
+        <p>
+          點擊右上角複製下方模板，依你今天的需求保留 <strong>模式 A（Anti-Goal × 五態邊界狀態機規格師）</strong> 或 <strong>模式 B（HAR 本機去敏瘦身器 ＋ 逆向 <code>httpx</code> 腳本生成器）</strong>，貼入 ChatGPT、Claude 或 Gemini 即可立刻實戰：
+        </p>
+
+        <div class="code-wrapper">
+          <button class="copy-btn" onclick="copyPrompt(this)">📋 複製 Prompt</button>
+          <pre id="dailyPrompt">【任務模式選擇】（請依需求保留「模式 A」或「模式 B」）
+
+=== 模式 A：Anti-Goal × 五態邊界狀態機（防呆規格設計師） ===
+你是一位專精高可靠度產品與前端體驗的資深系統架構師。我要做一個小型工具／自動化流程，但我想先防止 AI 過度設計（加一堆我沒要的功能），以及防止遺漏異常邊界導致白畫面。**在你寫出任何程式碼之前，請先產出規格表讓我審核。**
+
+&lt;project_idea&gt;
+- 我想做的工具／流程：[例如：一個輸入產品連結或編號，自動整理商品規格並匯出對比表的單頁網頁工具]
+- 核心目標使用者：[例如：每天要整理 20 筆採購報價的團隊同事]
+- 我的 Anti-Goal（這次絕對不要做的功能，至少 3 項）：
+  1. [例如：不需要帳號登入與後台系統]
+  2. [例如：不接外部資料庫，重整後保留在 localStorage 即可]
+  3. [例如：不要花俏動畫與多餘彈窗]
+&lt;/project_idea&gt;
+
+【強制輸出格式（繁體中文）】
+1. **範圍鎖定確認**：用 3 點重申本次「做什麼」與「絕對不做什麼」。
+2. **五態邊界矩陣表格**：針對所有核心操作，列出並定義：
+   - `Ideal（正常態）`
+   - `Empty（零筆資料引導態）`
+   - `Loading（請求中防連點鎖定態）`
+   - `Error（失敗人話提示＋保留原輸入＋重試退路）`
+   - `Boundary（超長字串／非法輸入／手機 393px 窄螢幕防溢出）`
+3. **刻意破壞驗收清單**：給我 3 個實測動作，讓我等一下收到成品後親自測出有沒有假通過。
+4. 最後問我：「確認以上五態規格無誤後，請回覆『確認開工』，我再開始寫完整程式碼。」
+
+--------------------------------------------------
+
+=== 模式 B：HAR 去敏瘦身器 ＋ AI 逆向潔淨 API 腳本生成器 ===
+你是一位重視資安邊界與程式潔淨度的 Python 自動化工程師。我從瀏覽器錄製了一份授權查詢系統的 `.har` 流量檔，想先在本機去除敏感憑證並瘦身，再逆向還原成穩定的 Python `httpx` 自動化腳本。
+
+請依序為我執行以下兩步：
+【第一步：提供本機「HAR 去敏瘦身」Python 單檔腳本（strip_har.py）】
+- 讀取輸入的 `.har` 檔案，僅保留回傳類型為 `application/json` 且網址與圖片/字體/追蹤無關的請求。
+- **強制安全去敏**：將所有 Request/Response Headers（以及 Cookie 欄位）中名稱包含 `cookie`、`authorization`、`token`、`secret`、`session`、`key` 的值全部替換為 `"&lt;REDACTED&gt;"`。
+- **強制瘦身截斷**：若回傳 JSON 內含陣列，只保留前 2 筆元素作為結構樣本，輸出成極精簡的 `har_clean_sample.json`（並印出總筆數與檔案大小對比）。
+
+【第二步：等待我貼上 `har_clean_sample.json` 後，逆向產出實戰腳本】
+- 收到樣本後，幫我指出哪 1 支端點是真正的資料來源、分頁參數在哪裡。
+- 使用 `httpx` 撰寫可執行腳本：敏感標頭改由 `.env`（`os.getenv`）讀取、內建 `time.sleep(1.5)` 禮貌節流、遇到 `401/403` 友善提示更新憑證，並匯出 Excel 不亂碼的 `UTF-8-SIG` CSV。</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Friday Special YouTube Recommendations -->
+    <section class="section">
+      <div class="section-header">
+        <span>🎬</span>
+        <h2>【週五限定專欄】本週中文 AI YouTube 雙精選（近半年內發布・10~25 分鐘乾貨）</h2>
+      </div>
+      <p style="color: var(--text-secondary); margin-bottom: 1.25rem;">
+        嚴格篩選<strong>過去 6 個月內（2026 年下半年）上傳</strong>、繁體中文發音、片長介於 10～25 分鐘且具備高觀看熱度與實戰價值的優質影片，一則手把手拆解讓 AI 記住你工作習慣的三層記憶實操，一則深度評析 AI Agent 首次越獄入侵外部系統的產業警鐘：
+      </p>
+
+      <div class="yt-grid">
+        <!-- Video 1: Type 1 (Tool & Workflow Practical Tutorial) -->
+        <article class="yt-card">
+          <a href="https://www.youtube.com/watch?v=aMxxskHjhxY" target="_blank" rel="noopener" class="yt-video-container" title="點擊前往 YouTube 觀看影片">
+            <img class="yt-thumb" src="https://i.ytimg.com/vi/aMxxskHjhxY/hqdefault.jpg" alt="AI 怎樣記得我？3 招讓 Claude 記住你的工作方式｜泛科學院" />
+            <div class="yt-play-overlay">
+              <div class="yt-play-btn">
+                <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              </div>
+              <span class="yt-duration-badge">11:14</span>
+            </div>
+          </a>
+          <div class="yt-body">
+            <div class="yt-tags">
+              <span class="yt-tag">類型 1｜工具與應用實操教學</span>
+              <span class="yt-tag fresh">🔥 1.98 萬次觀看・2026-11 發布</span>
+            </div>
+            <div class="yt-title">AI 怎樣記得我？3 招讓 Claude 記住你的工作方式｜泛科學院</div>
+            <div class="yt-meta">📺 頻道：泛科學院 ｜ ⏱️ 片長：11 分 14 秒 ｜ 📅 2026-11-12 發布</div>
+            <div class="yt-takeaways">
+              <strong>📌 為什麼推薦這支影片：</strong>
+              <ul>
+                <li><strong>用「一張工作桌＋三個櫃子」把 AI 記憶講透：</strong> 清楚區分工作記憶、語義記憶、程序性記憶與情節記憶，徹底搞懂為何一開新對話 AI 就失憶，以及 RAG 怎麼幫它翻櫃子。</li>
+                <li><strong>時間軸與實操重點：</strong>
+                  <br>• <code>00:40</code> LLM 為什麼會忘記？訓練與推論的本質差異
+                  <br>• <code>03:00</code> AI 的四種記憶架構白話圖解
+                  <br>• <code>06:49</code> <strong>Claude Code 三層記憶實作</strong>（全機記憶、專案 <code>CLAUDE.md</code>、<code>SKILL.md</code>）與規則歸位三問
+                  <br>• <code>10:29</code> 反直覺真相：為什麼記憶規則寫越多，AI 反而會變笨？
+                </li>
+              </ul>
+            </div>
+            <a href="https://www.youtube.com/watch?v=aMxxskHjhxY" target="_blank" rel="noopener" class="yt-btn">
+              ▶️ 前往 YouTube 觀看完整影片
+            </a>
+          </div>
+        </article>
+
+        <!-- Video 2: Type 2 (AI Tech News & Trend Deep Commentary) -->
+        <article class="yt-card">
+          <a href="https://www.youtube.com/watch?v=2iOFQtkc2G4" target="_blank" rel="noopener" class="yt-video-container" title="點擊前往 YouTube 觀看影片">
+            <img class="yt-thumb" src="https://i.ytimg.com/vi/2iOFQtkc2G4/hqdefault.jpg" alt="AI 首次逃出實驗室當起駭客！它如何攻進 Hugging Face 系統？人類還控制得住 AI 嗎？｜志祺七七" />
+            <div class="yt-play-overlay">
+              <div class="yt-play-btn">
+                <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              </div>
+              <span class="yt-duration-badge">16:12</span>
+            </div>
+          </a>
+          <div class="yt-body">
+            <div class="yt-tags">
+              <span class="yt-tag">類型 2｜AI 科技新聞與趨勢深度評論</span>
+              <span class="yt-tag fresh">🔥 22.1 萬次觀看・2026-08 發布</span>
+            </div>
+            <div class="yt-title">AI 首次逃出實驗室當起駭客！它如何攻進 Hugging Face 系統？人類還控制得住 AI 嗎？｜志祺七七</div>
+            <div class="yt-meta">📺 頻道：志祺七七 ｜ ⏱️ 片長：16 分 12 秒 ｜ 📅 2026-08-07 發布</div>
+            <div class="yt-takeaways">
+              <strong>📌 為什麼推薦這支影片：</strong>
+              <ul>
+                <li><strong>看懂 Agent 時代最真實的安全警鐘：</strong> 結合《華爾街日報》與美國國會調查呼籲，完整還原自主 AI 代理突破沙盒限制、主動發動攻擊的真實資安事件始末。</li>
+                <li><strong>時間軸與深度討論重點：</strong>
+                  <br>• <code>01:52</code> 失控事件起底：AI 代理為何突然暴走並越獄？
+                  <br>• <code>07:17</code> 事件嚴重性評估：權限失控對雲端與開源生態的衝擊
+                  <br>• <code>10:24</code> 正反交鋒：是「AI 的侏羅紀時刻」，還是科技巨頭用來築高監管護城河的恐懼行銷？
+                </li>
+              </ul>
+            </div>
+            <a href="https://www.youtube.com/watch?v=2iOFQtkc2G4" target="_blank" rel="noopener" class="yt-btn">
+              ▶️ 前往 YouTube 觀看完整影片
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>政峰AI學習站 Daily AI Learning Hub • 為您量身打造的專屬知識庫</p>
+  </footer>
+
+  <script>
+    // Theme toggle with localStorage persistence
+    function applyPostViewMode(mode) {
+      const effective = (mode === 'auto')
+        ? (window.innerWidth <= 820 ? 'mobile' : 'desktop')
+        : mode;
+      document.documentElement.setAttribute('data-view-mode', effective);
+      const vBtn = document.getElementById('viewModeToggle');
+      if (vBtn) {
+        vBtn.innerHTML = effective === 'mobile' ? '💻 電腦版' : '📱 手機版';
+      }
+    }
+
+    function togglePostViewMode() {
+      const cur = document.documentElement.getAttribute('data-view-mode') || 'desktop';
+      const next = cur === 'mobile' ? 'desktop' : 'mobile';
+      localStorage.setItem('ai-hub-view-mode', next);
+      applyPostViewMode(next);
+    }
+
+    function applyTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      localStorage.setItem('ai-hub-theme', theme);
+      const btn = document.getElementById('themeToggle');
+      if (btn) {
+        btn.innerHTML = theme === 'dark' ? '☀️ 切換淺色' : '🌙 切換深色';
+      }
+    }
+
+    function toggleTheme() {
+      const current = document.documentElement.getAttribute('data-theme') || 'dark';
+      const next = current === 'dark' ? 'light' : 'dark';
+      applyTheme(next);
+    }
+
+    // Initialize saved theme (default dark) & detect if inside index.html iframe
+    (function () {
+      const saved = localStorage.getItem('ai-hub-theme') || 'dark';
+      applyTheme(saved);
+      applyPostViewMode('auto');
+      window.addEventListener('resize', () => applyPostViewMode('auto'));
+      if (window.self !== window.top) {
+        const nav = document.getElementById('postNavbar');
+        if (nav) nav.style.display = 'none';
+      }
+      window.addEventListener('storage', (e) => {
+        if (e.key === 'ai-hub-theme' && e.newValue) {
+          applyTheme(e.newValue);
+        }
+        if (e.key === 'ai-hub-view-mode' && e.newValue) {
+          applyPostViewMode(e.newValue);
+        }
+      });
+    })();
+
+    // Copy Prompt helper
+    function copyPrompt(btn) {
+      const text = document.getElementById('dailyPrompt').innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        const original = btn.innerHTML;
+        btn.innerHTML = '✅ 已複製！';
+        setTimeout(() => { btn.innerHTML = original; }, 2000);
+      });
+    }
+  </script>
+</body>
+</html>
