@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>2026-12-19｜政峰AI學習站 Daily AI Learning Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script type="module">
+    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+    window.mermaid = mermaid;
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: document.documentElement.getAttribute('data-theme') === 'light' ? 'default' : 'dark',
+      securityLevel: 'loose',
+      fontFamily: '"Noto Sans TC", "Inter", sans-serif'
+    });
+  </script>
+  <style>
+    :root[data-theme="dark"] {
+      --bg-primary: #0b0f19;
+      --bg-secondary: #111827;
+      --bg-card: #161f33;
+      --bg-card-hover: #1e2942;
+      --bg-code: #090d16;
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --border-color: #1e293b;
+      --accent-primary: #38bdf8;
+      --accent-secondary: #818cf8;
+      --accent-emerald: #34d399;
+      --accent-amber: #fbbf24;
+      --accent-rose: #fb7185;
+      --badge-bg: rgba(56, 189, 248, 0.12);
+      --shadow-card: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+    }
+
+    :root[data-theme="light"] {
+      --bg-primary: #f8fafc;
+      --bg-secondary: #ffffff;
+      --bg-card: #ffffff;
+      --bg-card-hover: #f1f5f9;
+      --bg-code: #0f172a;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --border-color: #e2e8f0;
+      --accent-primary: #0284c7;
+      --accent-secondary: #4f46e5;
+      --accent-emerald: #059669;
+      --accent-amber: #d97706;
+      --accent-rose: #e11d48;
+      --badge-bg: rgba(2, 132, 199, 0.1);
+      --shadow-card: 0 8px 24px -6px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Noto Sans TC', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.75;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* Top Navigation */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--bg-secondary);
+      border-bottom: 1px solid var(--border-color);
+      padding: 0.85rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      backdrop-filter: blur(12px);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: var(--text-primary);
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      padding: 0.45rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: all 0.2s ease;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent-primary);
+      color: var(--accent-primary);
+      background: var(--badge-bg);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 2.2rem 1.5rem 4rem;
+    }
+
+    /* Hero Banner */
+    .hero {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.12), rgba(129, 140, 248, 0.12));
+      border: 1px solid var(--border-color);
+      border-radius: 18px;
+      padding: 2rem 2.2rem;
+      margin-bottom: 2.2rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .badge {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.28rem 0.75rem;
+      border-radius: 999px;
+      background: var(--badge-bg);
+      color: var(--accent-primary);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+    }
+
+    .badge.topic {
+      background: rgba(129, 140, 248, 0.14);
+      color: var(--accent-secondary);
+      border-color: rgba(129, 140, 248, 0.3);
+    }
+
+    .badge.level {
+      background: rgba(52, 211, 153, 0.14);
+      color: var(--accent-emerald);
+      border-color: rgba(52, 211, 153, 0.3);
+    }
+
+    .hero h1 {
+      font-size: 1.85rem;
+      line-height: 1.35;
+      margin-bottom: 0.75rem;
+      letter-spacing: -0.01em;
+    }
+
+    .hero p {
+      color: var(--text-secondary);
+      font-size: 1.02rem;
+    }
+
+    /* Quick Summary Cards */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .kpi-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 1.2rem 1.35rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .kpi-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.35rem;
+    }
+
+    .kpi-value {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 0.25rem;
+    }
+
+    .kpi-sub {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    /* Section Styling */
+    .section {
+      margin-bottom: 2.8rem;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .section-header h2 {
+      font-size: 1.38rem;
+      font-weight: 700;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 1.65rem 1.85rem;
+      margin-bottom: 1.35rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.65rem;
+      color: var(--accent-primary);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .pain-point {
+      background: rgba(251, 191, 36, 0.1);
+      border-left: 4px solid var(--accent-amber);
+      padding: 0.85rem 1.1rem;
+      border-radius: 0 10px 10px 0;
+      margin: 0.9rem 0 1.2rem;
+      font-size: 0.95rem;
+    }
+
+    .pain-point strong {
+      color: var(--accent-amber);
+    }
+
+    .pro-tip {
+      background: rgba(52, 211, 153, 0.1);
+      border-left: 4px solid var(--accent-emerald);
+      padding: 0.9rem 1.15rem;
+      border-radius: 0 10px 10px 0;
+      margin-top: 1.25rem;
+      font-size: 0.94rem;
+    }
+
+    .pro-tip strong {
+      color: var(--accent-emerald);
+    }
+
+    .step-list {
+      list-style: none;
+      display: grid;
+      gap: 0.85rem;
+      margin-top: 1rem;
+    }
+
+    .step-item {
+      display: flex;
+      gap: 0.9rem;
+      align-items: flex-start;
+      background: var(--bg-secondary);
+      padding: 0.95rem 1.15rem;
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+    }
+
+    .step-num {
+      background: var(--accent-primary);
+      color: #0b0f19;
+      font-weight: 700;
+      font-size: 0.82rem;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 0.15rem;
+    }
+
+    /* Inline code styling */
+    code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.86em;
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--accent-primary);
+      padding: 0.12rem 0.4rem;
+      border-radius: 5px;
+    }
+
+    /* Comparison Table */
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 1rem;
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+      background: var(--bg-secondary);
+    }
+
+    th, td {
+      padding: 0.85rem 1rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    th {
+      background: rgba(56, 189, 248, 0.08);
+      color: var(--accent-primary);
+      font-weight: 600;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Diagram Container */
+    .diagram-box {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 1.5rem;
+      margin: 1.1rem 0;
+      overflow-x: auto;
+      text-align: center;
+    }
+
+    .diagram-caption {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-top: 0.65rem;
+      text-align: center;
+    }
+
+    /* Code / Prompt Box */
+    .code-wrapper {
+      position: relative;
+      margin-top: 1rem;
+    }
+
+    pre {
+      background: var(--bg-code);
+      color: #e2e8f0;
+      padding: 1.25rem 1.35rem;
+      border-radius: 12px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.88rem;
+      line-height: 1.65;
+      overflow-x: auto;
+      border: 1px solid var(--border-color);
+      white-space: pre-wrap;
+    }
+
+    .copy-btn {
+      position: absolute;
+      top: 0.75rem;
+      right: 0.75rem;
+      background: rgba(255, 255, 255, 0.1);
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 0.35rem 0.75rem;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .copy-btn:hover {
+      background: var(--accent-primary);
+      color: #0b0f19;
+      border-color: var(--accent-primary);
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+      border-top: 1px solid var(--border-color);
+      margin-top: 3rem;
+    }
+
+    @media (max-width: 640px) {
+      .hero h1 {
+        font-size: 1.45rem;
+      }
+      .card {
+        padding: 1.25rem;
+      }
+    }
+
+    /* Mobile & Device Viewport Override Support (iPhone 15: 393px, iPhone 15 Pro Max: 430px) */
+    html[data-view-mode="mobile"] body {
+      font-size: 15px;
+      line-height: 1.68;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    html[data-view-mode="mobile"] .navbar {
+      padding: 0.65rem 0.95rem;
+      padding-top: max(0.65rem, env(safe-area-inset-top));
+    }
+
+    html[data-view-mode="mobile"] .brand {
+      font-size: 0.96rem;
+      gap: 0.5rem;
+    }
+
+    html[data-view-mode="mobile"] .brand-icon {
+      width: 28px;
+      height: 28px;
+      font-size: 0.8rem;
+    }
+
+    html[data-view-mode="mobile"] .btn-outline {
+      padding: 0.35rem 0.65rem;
+      font-size: 0.78rem;
+    }
+
+    html[data-view-mode="mobile"] .container {
+      padding: 1.1rem 0.95rem 3.5rem;
+    }
+
+    html[data-view-mode="mobile"] .hero {
+      padding: 1.25rem 1.15rem;
+      border-radius: 14px;
+      margin-bottom: 1.35rem;
+    }
+
+    html[data-view-mode="mobile"] .hero h1 {
+      font-size: 1.32rem;
+      line-height: 1.4;
+    }
+
+    html[data-view-mode="mobile"] .hero p {
+      font-size: 0.92rem;
+    }
+
+    html[data-view-mode="mobile"] .kpi-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.65rem;
+      margin-bottom: 1.65rem;
+    }
+
+    html[data-view-mode="mobile"] .kpi-card {
+      padding: 0.85rem 0.9rem;
+      border-radius: 12px;
+    }
+
+    html[data-view-mode="mobile"] .kpi-value {
+      font-size: 0.96rem;
+    }
+
+    html[data-view-mode="mobile"] .kpi-sub {
+      font-size: 0.76rem;
+      line-height: 1.4;
+    }
+
+    html[data-view-mode="mobile"] .section-header h2 {
+      font-size: 1.15rem;
+      line-height: 1.38;
+    }
+
+    html[data-view-mode="mobile"] .card {
+      padding: 1.15rem 1.05rem;
+      border-radius: 14px;
+    }
+
+    html[data-view-mode="mobile"] .card h3 {
+      font-size: 1.05rem;
+    }
+
+    html[data-view-mode="mobile"] .step-item {
+      padding: 0.8rem 0.9rem;
+      gap: 0.7rem;
+      font-size: 0.9rem;
+    }
+
+    html[data-view-mode="mobile"] .diagram-box {
+      padding: 0.85rem 0.5rem;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    html[data-view-mode="mobile"] pre {
+      font-size: 0.8rem;
+      padding: 2.3rem 0.9rem 1rem;
+    }
+
+    @media (max-width: 640px) {
+      .navbar {
+        padding: 0.65rem 0.95rem;
+        padding-top: max(0.65rem, env(safe-area-inset-top));
+      }
+      .container {
+        padding: 1.1rem 0.95rem 3.5rem;
+      }
+      .hero {
+        padding: 1.25rem 1.15rem;
+      }
+      .hero h1 {
+        font-size: 1.32rem;
+      }
+      .kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.65rem;
+      }
+      .card {
+        padding: 1.15rem 1.05rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation (Automatically hidden when embedded inside index.html iframe) -->
+  <nav class="navbar" id="postNavbar">
+    <a href="../index.html" target="_top" class="brand">
+      <div class="brand-icon">AI</div>
+      <span>政峰AI學習站</span>
+    </a>
+    <div class="nav-actions">
+      <a href="../index.html" target="_top" class="btn-outline" id="backToHubBtn">📚 歷史學習入口</a>
+      <button class="btn-outline" id="themeToggle" onclick="toggleTheme()">☀️ 切換淺色</button>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- Hero Header -->
+    <header class="hero">
+      <div class="hero-meta">
+        <span class="badge">📅 2026-12-19（週六）</span>
+        <span class="badge level">🎯 入門至進階：工具與實戰應用</span>
+        <span class="badge topic">🧬 範本骨架逆向 ＆ 上下文隔離分工</span>
+      </div>
+      <h1>別再讓 AI 寫出制式八股文或「越聊越笨」！Structural DNA 範本骨架逆向工程 ＆「Subagent 上下文隔離」防汙染分工術</h1>
+      <p>
+        今天的兩大實戰主題直擊高頻率 AI 翻車現場：第一是想讓 AI 寫出符合團隊口味的提案或報告，直接貼舊檔叫它「照這個寫」卻把舊客戶的數字與名詞偷渡進新稿；第二是在單一長對話裡同時塞入查資料、讀檔案與連續除錯，導致模型注意力被雜訊淹沒、越聊越失憶。學會「脫水抽骨架」與「三視窗上下文隔離」，讓輸出品質立刻穩定翻倍！
+      </p>
+    </header>
+
+    <!-- Quick KPI Overview -->
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">實戰主題一｜Prompt 工程</div>
+        <div class="kpi-value">Structural DNA 逆向</div>
+        <div class="kpi-sub">先對滿分舊作「事實脫水」，再萃取零汙染黃金填空藍圖</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">實戰主題二｜Agent 工作流</div>
+        <div class="kpi-value">Subagent 上下文隔離</div>
+        <div class="kpi-sub">「偵察兵 ➔ 主控官 ➔ 空白驗收官」終結長對話越聊越笨</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">圖表與實戰對照</div>
+        <div class="kpi-value">2 張 Mermaid ＋ 2 張對照表</div>
+        <div class="kpi-sub">白話圖解範本去汙流程與三角色乾淨上下文閉環</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">預估閱讀與實作</div>
+        <div class="kpi-value">10 分鐘閱讀 + 5 分鐘練習</div>
+        <div class="kpi-sub">附雙模式「範本基因萃取師／三視窗隔離調度包」複製模板</div>
+      </div>
+    </section>
+
+    <!-- Section 1: Deep Dive 1 -->
+    <section class="section">
+      <div class="section-header">
+        <span>🧬</span>
+        <h2>今日實戰主題一：Structural DNA 範本骨架逆向工程——餵 2 份滿分舊作，煉出零汙染「黃金填空藍圖」</h2>
+      </div>
+
+      <div class="card">
+        <h3>為什麼貼了「滿分範例」給 AI 參考，它還是會出包？</h3>
+        <p>
+          許多人學過「要給 AI 範例（Few-Shot）」，但在寫企劃書、週報、產品介紹或客戶開發信時，常遇到兩種兩難：<strong>第一種是「口頭形容法」</strong>，寫了一堆「語氣要專業但親切、結構要有說服力、重點要突出」，結果 AI 吐出來的還是濃濃的制式八股文；<strong>第二種是「直接貼舊檔法」</strong>，把上個月的滿分報告整篇貼進去說「照這個格式幫我寫這個月的新案」，結果 AI 在寫新案時，竟然把<strong>舊案的預算數字、舊專案名稱或已經不適用的但書</strong>偷偷殘留在新段落裡（這稱為<strong>交叉汙染 Payload Bleed</strong>），一沒檢查就寄出大糗！
+        </p>
+        <p style="margin-top: 0.75rem;">
+          真正高手的做法，是把「<strong>寫作骨架（Skeleton）</strong>」跟「<strong>舊案事實（Payload）</strong>」徹底切開，稱之為<strong>「結構基因逆向工程（Structural DNA Extraction）」</strong>：先把 1～2 份過去拿過高分的滿分範本丟給 AI，逼它把裡面的所有具體人名、日期、金額與業務細節全部挖空成 <code>[{{變數槽位}}]</code>，只抽取出「段落邏輯順序、字數配額、開場句型節奏與禁寫地雷」的純淨藍圖；之後每次寫新稿，都是在一個<strong>完全乾淨的新對話</strong>裡只餵「藍圖 ＋ 新素材」，做到風格 100% 一致、舊案殘留 0%！
+        </p>
+
+        <div class="pain-point">
+          <strong>💡 一句話痛點破解：</strong> 永遠別把「包含舊案具體內容的完整文件」直接當成寫新稿的範本！先用<strong>「事實脫水 ➔ 萃取槽位與字數配額 ➔ 空白新視窗填表 ＋ 舊詞殘留掃描」</strong>，把一次性好文章煉成全團隊可無限複用的結構藍圖。
+        </div>
+
+        <!-- Mermaid Diagram 1 -->
+        <div class="diagram-box">
+          <pre class="mermaid">
+flowchart LR
+    Ref["📄 輸入素材\n1 到 2 份過去的滿分舊作"] --> Strip["🧪 步驟一：事實脫水 (Payload Stripping)\n把舊客戶名、數字、專案細節\n全部挖空替換為變數槽位"]
+    Strip --> DNA["🧬 步驟二：萃取結構基因 (Blueprint)\n鎖定段落順序、每段字數配額\n與開頭破題句型節奏"]
+    DNA --> NewChat["✨ 步驟三：開全新乾淨視窗填表\n只餵入《空白藍圖》＋《本次新素材》\n舊文件徹底離場防交叉汙染"]
+    NewChat --> Audit{"🔍 步驟四：殘留詞反向稽核\n新稿是否偷渡舊案名詞或腦補數字？"}
+    Audit -- "發現舊詞或空洞套話" --> NewChat
+    Audit -- "0% 舊案殘留" --> Final["✅ 穩定交付\n神韻一致且完全乾淨的滿分新稿"]
+          </pre>
+          <div class="diagram-caption">圖 1：將滿分舊作「事實脫水」為純淨結構藍圖，再於新視窗安全填表的 Structural DNA 工作流</div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>寫作提示策略</th>
+                <th>格式與團隊風格還原度</th>
+                <th>舊案數字／名詞汙染風險</th>
+                <th>跨次重複使用效率</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>純口頭形容需求</strong><br>（「語氣專業、架構清楚」）</td>
+                <td>❌ 低（AI 自由發揮成制式八股）</td>
+                <td>低（但容易自己編造假細節）</td>
+                <td>差（每次長相都不一樣，無法定型）</td>
+              </tr>
+              <tr>
+                <td><strong>整篇舊檔貼進來「照這樣改寫」</strong></td>
+                <td>高（AI 會模仿排版與語氣）</td>
+                <td><strong>❌ 極高（極易殘留舊日期、舊金額與舊前提）</strong></td>
+                <td>中（每次都要重貼冗長舊文、吃掉上下文）</td>
+              </tr>
+              <tr>
+                <td><strong>Structural DNA 骨架逆向藍圖</strong></td>
+                <td><strong>極高（精準複製段落順序、配額與句型節奏）</strong></td>
+                <td><strong>✅ 趨近於 0（舊事實已被完全抽離）</strong></td>
+                <td><strong>極高（存成 1 頁純文字模板，全團隊永久複用）</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 style="margin-top: 1.3rem;">Step-by-step 四步驟煉出你的「黃金填空藍圖」</h3>
+        <ul class="step-list">
+          <li class="step-item">
+            <div class="step-num">1</div>
+            <div>
+              <strong>第一步：挑選 1～2 份「真正被買單」的滿分樣本：</strong>
+              找出過去老闆秒點頭的提案、客戶回覆率最高的信件、或最受好評的故障報告。如果手邊有 2 份不同主題但同類型的滿分作更好，因為 AI 能透過「交集比對」，自動看出哪些元素是<strong>固定不變的結構基因</strong>、哪些只是單一案件的偶發內容。
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">2</div>
+            <div>
+              <strong>第二步：強制執行「事實脫水（Payload Stripping）」：</strong>
+              把樣本貼給 AI，明確下令：「<strong>請將文中所有具體產品名、公司名、日期、金額、人名與技術數據全部刪除，替換為具體的 <code>[{{槽位名稱}}]</code>（例如 <code>[{{痛點數據_百分比}}]</code>），絕對不准保留任何原案的專有名詞。</strong>」這一步直接把交叉汙染的根源切斷。
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">3</div>
+            <div>
+              <strong>第三步：補上「字數配額、開場公式與禁詞守則」：</strong>
+              光有填空框還不夠，要讓 AI 同時反推出隱形規則：① <strong>各段字數預算</strong>（例如「摘要限 80 字內、背景限 2 點條列」）；② <strong>句型啟動器</strong>（例如「每段第一句必須是行動結論句，禁止用『隨著時代演進』開場」）；③ <strong>缺失資訊處理規則</strong>（若新素材沒提供某個槽位數據，必須標記 <code>[待補：XXX]</code>，禁止腦補）。
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">4</div>
+            <div>
+              <strong>第四步：另開「全新視窗」填表 ＋ 執行 10 秒殘留檢查：</strong>
+              把煉好的《Structural DNA 藍圖》存進 Notion 或專案資料夾。下次要寫新案時，<strong>務必在沒有貼過舊檔的全新視窗</strong>貼入「藍圖 ＋ 這次的零散筆記」，寫完後只要確認沒有 <code>[待補]</code> 漏填，就能安心交稿！
+            </div>
+          </li>
+        </ul>
+
+        <div class="pro-tip">
+          <strong>📌 進階安全與團隊複用加分技：</strong><br>
+          因為脫水後的《Structural DNA 藍圖》已經完全不含公司機密數字或客戶個資，你可以放心地把它放進 <strong>ChatGPT Projects、Claude Projects、Gemini Gems</strong> 或團隊共用知識庫，讓全組同事一鍵產出「宛如同一位資深主筆執筆」的高標準文件！
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Deep Dive 2 -->
+    <section class="section">
+      <div class="section-header">
+        <span>🧩</span>
+        <h2>今日實戰主題二：Subagent 上下文隔離術——用「偵察兵 ➔ 主控官 ➔ 空白驗收官」終結長對話越聊越笨！</h2>
+      </div>
+
+      <div class="card">
+        <h3>為什麼同一個 AI 對話聊太久，常常前面講好的規矩忘光光、程式越改越爛？</h3>
+        <p>
+          無論你是用 ChatGPT / Claude / Gemini 寫企劃與整理資料，還是用 Cursor / Claude Code / Gemini CLI 寫程式，幾乎所有人都遇過這個魔咒：剛開新對話的前 3 輪，AI 聰明伶俐、百發百中；但只要你在同一個視窗裡貼了十幾份參考檔、丟了兩百行報錯訊息、來回修改了 15 輪，AI 就會突然開始<strong>忘記一開始設下的規則、亂改原本已經正常的地方、甚至重複犯同一個低級錯誤</strong>。
+        </p>
+        <p style="margin-top: 0.75rem;">
+          背後的物理原因叫做<strong>「上下文汙染（Context Pollution）」</strong>。AI 的短期記憶視窗就像一張有限大小的辦公桌：如果你把「翻找資料的草稿、走錯路的測試紀錄、200 行失敗日誌」全都堆在桌上不收，這些高雜訊垃圾會嚴重稀釋 AI 的注意力。在現代 AI Agent 工程中，最核心的破局心法就是<strong>「上下文隔離（Context Isolation）與角色派工（Subagent Dispatch）」</strong>——把「髒活累活」丟給獨立視窗的偵察兵消化，主視窗永遠只吃精煉過的乾淨燃料，最後再交給一個<strong>完全沒看過開發過程的空白視窗</strong>冷酷驗收！
+        </p>
+
+        <div class="pain-point">
+          <strong>💡 一句話痛點破解：</strong> 不要把「找資料、做決策、動手寫、自我檢查」全塞在同一個對話框！遵循<strong>「偵察視窗吞雜訊 ➔ 主控視窗做核心 ➔ 空白視窗盲測驗收」</strong>三權隔離，才能讓 AI 從頭到尾保持第 1 輪的巔峰智商。
+        </div>
+
+        <!-- Mermaid Diagram 2 -->
+        <div class="diagram-box">
+          <pre class="mermaid">
+flowchart TD
+    Raw["📚 龐雜現場輸入\n15 份資料檔 / 300 行報錯 Log / 多頁需求"] --> Scout["🔍 角色一：唯讀偵察兵 (Explorer Subagent)\n在獨立隔離視窗消化所有雜訊\n只吐出 10 行精煉事實清單與位置座標"]
+    Scout -- "只傳回 10 行高純度簡報\n(原始雜訊擋在門外)" --> Main["🧠 角色二：主控決策官 (Main Coordinator)\n保持桌面極度乾淨，專心對齊規則與拆解方案"]
+    Main --> WorkerA["🛠️ 分工執行 A\n專改核心邏輯 / 撰寫主報告"]
+    Main --> WorkerB["🧪 分工執行 B\n專補驗證案例 / 核對數據表"]
+    WorkerA --> Artifact["📦 凍結成品\n完整初稿或程式修改差異 (Diff)"]
+    WorkerB --> Artifact
+    Artifact --> Reviewer["🛡️ 角色三：空白驗收官 (Cold Reviewer)\n另開零歷史記憶的新視窗\n只給「原始規格 + 最終成品」抓漏洞"]
+    Reviewer -- "抓出作者偏見盲點" --> Main
+    Reviewer -- "冷酷檢查全數過關" --> Ship["🚀 高品質穩定交付"]
+          </pre>
+          <div class="diagram-caption">圖 2：用「偵察兵壓縮雜訊 ➔ 主控官潔淨決策 ➔ 空白驗收官冷酷抓漏」根治上下文汙染與作者偏見</div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>對話協作模式</th>
+                <th>主視窗訊噪比</th>
+                <th>長任務後期失智率</th>
+                <th>發現「自己盲點」的能力</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>單一大視窗一桿到底</strong><br>（找錯、改寫、驗收都在同一串）</td>
+                <td>❌ 急速惡化（塞滿過時假設與報錯廢話）</td>
+                <td>高（第 10 輪後開始遺忘開頭禁令）</td>
+                <td>低（<strong>作者偏見</strong>：AI 會順著前面的錯思路幫自己護航）</td>
+              </tr>
+              <tr>
+                <td><strong>Subagent 上下文隔離三分法</strong><br>（偵察 / 主控 / 空白驗收）</td>
+                <td><strong>✅ 始終維持高純度（只進結論不進過程垃圾）</strong></td>
+                <td><strong>極低（每個角色都只在乾淨上下文內短跑）</strong></td>
+                <td><strong>極高（空白驗收官不帶歷史包袱，專抓規格落差）</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 style="margin-top: 1.3rem;">Step-by-step 四步驟落地「上下文隔離工作流」（網頁版與 CLI 都適用！）</h3>
+        <ul class="step-list">
+          <li class="step-item">
+            <div class="step-num">1</div>
+            <div>
+              <strong>第一步：派「唯讀偵察兵」先去吞雜訊，只帶 10 行簡報回來：</strong>
+              當你要從一堆會議記錄找重點、或從 500 行終端機報錯抓原因時，<strong>先開一個獨立對話視窗（或呼叫唯讀 Subagent）</strong>，叫它：「不要開始改方案，只要幫我讀完這些原始資料，壓縮成一份不超過 10 行的『關鍵事實、相關段落/檔案位置、已知限制』簡報！」偵察完畢就關閉那個視窗，只把這 10 行精華貼進主視窗。
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">2</div>
+            <div>
+              <strong>第二步：主控視窗只留「三樣東西」，嚴格阻擋廢話入內：</strong>
+              主控視窗的桌上永遠只放：① 核心規範（例如你寫好的規則或《結構藍圖》）、② 偵察兵帶回的精煉事實、③ 當前這一小步的明確產出目標。如果某個子任務卡關試錯超過 3 次，把正確學到的結論抽出來，立刻重開一個乾淨主視窗接力，絕不跟爛掉的歷史紀錄糾纏！
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">3</div>
+            <div>
+              <strong>第三步：平行分工遵守「領地不重疊原則（Disjoint Ownership）」：</strong>
+              如果你用 Cursor、Claude Code 或多開視窗同時讓兩位 AI 幫手平行作業（例如助手 A 寫前端介面、助手 B 寫資料處理腳本或企劃附錄），出發前務必先講好「誰只能動哪幾個檔案／哪幾個章節」，避免兩邊同時改同一個地方互相覆蓋。
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">4</div>
+            <div>
+              <strong>第四步：交付前必跑一次「空白視窗冷啟動驗收（Cold Review）」：</strong>
+              這是投資報酬率最高的一步！東西寫完後，絕對不要在原本對話問「你覺得這樣有沒有問題？」——因為同一個 AI 會因為前面討論過而自己合理化漏洞。請<strong>另開一個完全空白的新視窗</strong>，只貼上「① 最初的需求驗收標準」和「② 最終成品（或 <code>git diff</code>）」，命令它扮演毒舌稽核員找出 3 個最容易被主管或用戶打槍的破綻！
+            </div>
+          </li>
+        </ul>
+
+        <div class="pro-tip">
+          <strong>📌 給工程師與進階用戶的工具對應小抄：</strong><br>
+          如果你使用 <strong>Claude Code、Cursor、Gemini CLI 或 Antigravity</strong>，平時指派任務時就可以直接告訴主代理：「請先派一個唯讀研究子代理（Explorer Subagent）盤點相關檔案與依賴，確認清單後再動手；完成後另開一個乾淨視窗/子代理依 <code>git diff</code> 做獨立審查。」在一般網頁版 AI，則用 3 個分頁 <code>[偵察]</code> ➔ <code>[主控]</code> ➔ <code>[冷啟動驗收]</code> 就能達到完全一樣的神效！
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Micro-Action & Prompt -->
+    <section class="section">
+      <div class="section-header">
+        <span>💡</span>
+        <h2>今日 5 分鐘實戰練習（Micro-Action）：雙模式「範本基因萃取師 ＆ 上下文隔離調度包」</h2>
+      </div>
+
+      <div class="card">
+        <h3>二選一立刻試跑：5 分鐘煉出專屬黃金模板，或啟動三角色零失智審查流！</h3>
+        <p>
+          點擊右上角複製下方模板，依今天手頭任務保留 <strong>模式 A（Structural DNA 範本基因萃取師）</strong> 或 <strong>模式 B（三視窗上下文隔離「偵察壓縮 ＋ 空白冷啟動驗收」指令包）</strong>，貼入 Claude、ChatGPT 或 Gemini 即可立刻體驗：
+        </p>
+
+        <div class="code-wrapper">
+          <button class="copy-btn" onclick="copyPrompt(this)">📋 複製 Prompt</button>
+          <pre id="dailyPrompt">【任務模式選擇】（請依實際需求保留「模式 A」或「模式 B」）
+
+=== 模式 A：Structural DNA 滿分範本骨架逆向工程師 ===
+你是一位專精於「文件結構工程」與「寫作風格提取」的知識管理專家。
+我會提供 1～2 份過去表現極佳的完整範例文件。請不要改寫內容，而是幫我進行「事實脫水（Payload Stripping）」，逆向抽離出一份完全不含舊案機密、可無限重複填空的《黃金結構基因藍圖》。
+
+&lt;winning_samples&gt;
+[在此貼上 1～2 份你過去最滿意的提案、週報、開發信或技術報告全文]
+&lt;/winning_samples&gt;
+
+【嚴格萃取步驟（繁體中文）】
+1. **事實脫水抽骨架（零殘留原則）**：將範例中所有具體公司名、人名、專案代號、日期、金額與特定數據，全部挖空替換為語意清楚的佔位變數（例如 `[{{目標受眾}}]`、`[{{核心痛點數據_百分比}}]`）。嚴禁保留任何舊案的專有名詞！
+2. **段落結構與字數配額表**：用 Markdown 表格列出每個區塊的「區塊目的｜建議字數上限｜必含關鍵要素｜第一句開場公式」。
+3. **風格指紋與禁止清單**：歸納這份範本的語氣節奏（如：結論先行、短句為主），並列出 3～5 個破壞此風格的「禁寫八股詞」。
+4. **輸出純淨版《可複用填空藍圖》**：整理成一段乾淨的 Markdown 模板，並規定未來使用時「若新素材缺少某欄位數據，必須標記 `[待補：欄位名稱]`，絕不准 AI 自行腦補」。
+
+--------------------------------------------------
+
+=== 模式 B：上下文隔離分工「偵察壓縮 ＋ 空白冷啟動驗收」雙指令 ===
+（提示：請分別在「獨立偵察視窗」與「全新空白驗收視窗」使用下方兩段指令，主視窗只接收精華結論！）
+
+▶ 【指令 B-1｜貼入獨立偵察視窗（只讀吞雜訊，絕不動手改寫）】
+你現在是「唯讀偵察兵（Read-Only Explorer）」。你的唯一任務是幫我消化下方龐雜的原始資料／程式碼／錯誤 Log，提煉給主決策室使用。
+嚴格限制：請勿開始撰寫最終報告或修復程式碼！
+
+&lt;raw_noise_input&gt;
+[在此貼上雜亂的多份筆記、長文件、程式碼或幾百行報錯 Log]
+&lt;/raw_noise_input&gt;
+
+請只輸出不超過 10 行的《高純度偵察簡報》：
+1. 核心問題／關鍵發現（最多 3 條，每條附原文關鍵字或檔案行號依據）。
+2. 目前已經確定排除或無關的雜訊範圍（避免主視窗走冤枉路）。
+3. 動手前仍欠缺或待確認的 1～2 個關鍵缺口。
+
+▶ 【指令 B-2｜另開全新空白視窗（零歷史包袱冷啟動驗收）】
+你現在是「零偏見冷啟動驗收官（Cold Reviewer）」。你沒有參與這份成品的討論過程，請完全忽略作者原本有多辛苦，僅以冷酷、挑剔的第三方讀者／測試者視角進行盲測稽核。
+
+&lt;acceptance_criteria&gt;
+- 原始目標與硬性限制：[貼上最初的要求、死線或紅線規範]
+&lt;/acceptance_criteria&gt;
+
+&lt;final_artifact_or_diff&gt;
+[貼上最終完成的文章、簡報大綱或程式碼 git diff]
+&lt;/final_artifact_or_diff&gt;
+
+請用條列輸出《盲測抓漏報告》：
+1. 列出至少 3 個「最容易被主管／客戶打槍，或一上線就出事」的具體破綻或邏輯斷層。
+2. 檢查是否有遺漏 `&lt;acceptance_criteria&gt;` 中的任何一項條件（逐條標註 PASS / FAIL）。
+3. 針對每個 FAIL 或高風險項目，給出最小幅度的精準修正建議（不要整篇重寫）。</pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>政峰AI學習站 Daily AI Learning Hub • 為您量身打造的專屬知識庫</p>
+  </footer>
+
+  <script>
+    // Theme toggle with localStorage persistence
+
+    function applyPostViewMode(mode) {
+      const effective = (mode === 'auto')
+        ? (window.innerWidth <= 820 ? 'mobile' : 'desktop')
+        : mode;
+      document.documentElement.setAttribute('data-view-mode', effective);
+      const vBtn = document.getElementById('viewModeToggle');
+      if (vBtn) {
+        vBtn.innerHTML = effective === 'mobile' ? '💻 電腦版' : '📱 手機版';
+      }
+    }
+
+    function togglePostViewMode() {
+      const cur = document.documentElement.getAttribute('data-view-mode') || 'desktop';
+      const next = cur === 'mobile' ? 'desktop' : 'mobile';
+      localStorage.setItem('ai-hub-view-mode', next);
+      applyPostViewMode(next);
+    }
+
+    function applyTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      localStorage.setItem('ai-hub-theme', theme);
+      const btn = document.getElementById('themeToggle');
+      if (btn) {
+        btn.innerHTML = theme === 'dark' ? '☀️ 切換淺色' : '🌙 切換深色';
+      }
+    }
+
+    function toggleTheme() {
+      const current = document.documentElement.getAttribute('data-theme') || 'dark';
+      const next = current === 'dark' ? 'light' : 'dark';
+      applyTheme(next);
+    }
+
+    // Initialize saved theme (default dark) & detect if inside index.html iframe
+    (function () {
+      const saved = localStorage.getItem('ai-hub-theme') || 'dark';
+      applyTheme(saved);
+      applyPostViewMode('auto');
+      window.addEventListener('resize', () => applyPostViewMode('auto'));
+      if (window.self !== window.top) {
+        const nav = document.getElementById('postNavbar');
+        if (nav) nav.style.display = 'none';
+      }
+      window.addEventListener('storage', (e) => {
+        if (e.key === 'ai-hub-theme' && e.newValue) {
+          applyTheme(e.newValue);
+        }
+        if (e.key === 'ai-hub-view-mode' && e.newValue) {
+          applyPostViewMode(e.newValue);
+        }
+      });
+    })();
+
+    // Copy Prompt helper
+    function copyPrompt(btn) {
+      const text = document.getElementById('dailyPrompt').innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        const original = btn.innerHTML;
+        btn.innerHTML = '✅ 已複製！';
+        setTimeout(() => { btn.innerHTML = original; }, 2000);
+      });
+    }
+  </script>
+</body>
+</html>
