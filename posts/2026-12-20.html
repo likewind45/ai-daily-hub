@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>2026-12-20｜政峰AI學習站 Daily AI Learning Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script type="module">
+    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+    window.mermaid = mermaid;
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: document.documentElement.getAttribute('data-theme') === 'light' ? 'default' : 'dark',
+      securityLevel: 'loose',
+      fontFamily: '"Noto Sans TC", "Inter", sans-serif'
+    });
+  </script>
+  <style>
+    :root[data-theme="dark"] {
+      --bg-primary: #0b0f19;
+      --bg-secondary: #111827;
+      --bg-card: #161f33;
+      --bg-card-hover: #1e2942;
+      --bg-code: #090d16;
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --border-color: #1e293b;
+      --accent-primary: #38bdf8;
+      --accent-secondary: #818cf8;
+      --accent-emerald: #34d399;
+      --accent-amber: #fbbf24;
+      --accent-rose: #fb7185;
+      --badge-bg: rgba(56, 189, 248, 0.12);
+      --shadow-card: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+    }
+
+    :root[data-theme="light"] {
+      --bg-primary: #f8fafc;
+      --bg-secondary: #ffffff;
+      --bg-card: #ffffff;
+      --bg-card-hover: #f1f5f9;
+      --bg-code: #0f172a;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --border-color: #e2e8f0;
+      --accent-primary: #0284c7;
+      --accent-secondary: #4f46e5;
+      --accent-emerald: #059669;
+      --accent-amber: #d97706;
+      --accent-rose: #e11d48;
+      --badge-bg: rgba(2, 132, 199, 0.1);
+      --shadow-card: 0 8px 24px -6px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Noto Sans TC', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.75;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* Top Navigation */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--bg-secondary);
+      border-bottom: 1px solid var(--border-color);
+      padding: 0.85rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      backdrop-filter: blur(12px);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: var(--text-primary);
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      padding: 0.45rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: all 0.2s ease;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent-primary);
+      color: var(--accent-primary);
+      background: var(--badge-bg);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 2.2rem 1.5rem 4rem;
+    }
+
+    /* Hero Banner */
+    .hero {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.12), rgba(129, 140, 248, 0.12));
+      border: 1px solid var(--border-color);
+      border-radius: 18px;
+      padding: 2rem 2.2rem;
+      margin-bottom: 2.2rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .badge {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.28rem 0.75rem;
+      border-radius: 999px;
+      background: var(--badge-bg);
+      color: var(--accent-primary);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+    }
+
+    .badge.topic {
+      background: rgba(129, 140, 248, 0.14);
+      color: var(--accent-secondary);
+      border-color: rgba(129, 140, 248, 0.3);
+    }
+
+    .badge.level {
+      background: rgba(52, 211, 153, 0.14);
+      color: var(--accent-emerald);
+      border-color: rgba(52, 211, 153, 0.3);
+    }
+
+    .hero h1 {
+      font-size: 1.85rem;
+      line-height: 1.35;
+      margin-bottom: 0.75rem;
+      letter-spacing: -0.01em;
+    }
+
+    .hero p {
+      color: var(--text-secondary);
+      font-size: 1.02rem;
+    }
+
+    /* Quick Summary Cards */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .kpi-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 1.2rem 1.35rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .kpi-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.35rem;
+    }
+
+    .kpi-value {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 0.25rem;
+    }
+
+    .kpi-sub {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    /* Section Styling */
+    .section {
+      margin-bottom: 2.8rem;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .section-header h2 {
+      font-size: 1.38rem;
+      font-weight: 700;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 1.65rem 1.85rem;
+      margin-bottom: 1.35rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.65rem;
+      color: var(--accent-primary);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .pain-point {
+      background: rgba(251, 191, 36, 0.1);
+      border-left: 4px solid var(--accent-amber);
+      padding: 0.85rem 1.1rem;
+      border-radius: 0 10px 10px 0;
+      margin: 0.9rem 0 1.2rem;
+      font-size: 0.95rem;
+    }
+
+    .pain-point strong {
+      color: var(--accent-amber);
+    }
+
+    .pro-tip {
+      background: rgba(52, 211, 153, 0.1);
+      border-left: 4px solid var(--accent-emerald);
+      padding: 0.9rem 1.15rem;
+      border-radius: 0 10px 10px 0;
+      margin-top: 1.25rem;
+      font-size: 0.94rem;
+    }
+
+    .pro-tip strong {
+      color: var(--accent-emerald);
+    }
+
+    .step-list {
+      list-style: none;
+      display: grid;
+      gap: 0.85rem;
+      margin-top: 1rem;
+    }
+
+    .step-item {
+      display: flex;
+      gap: 0.9rem;
+      align-items: flex-start;
+      background: var(--bg-secondary);
+      padding: 0.95rem 1.15rem;
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+    }
+
+    .step-num {
+      background: var(--accent-primary);
+      color: #0b0f19;
+      font-weight: 700;
+      font-size: 0.82rem;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 0.15rem;
+    }
+
+    /* Inline code styling */
+    code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.86em;
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--accent-primary);
+      padding: 0.12rem 0.4rem;
+      border-radius: 5px;
+    }
+
+    /* Comparison Table */
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 1rem;
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+      background: var(--bg-secondary);
+    }
+
+    th, td {
+      padding: 0.85rem 1rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    th {
+      background: rgba(56, 189, 248, 0.08);
+      color: var(--accent-primary);
+      font-weight: 600;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Diagram Container */
+    .diagram-box {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 1.5rem;
+      margin: 1.1rem 0;
+      overflow-x: auto;
+      text-align: center;
+    }
+
+    .diagram-caption {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-top: 0.65rem;
+      text-align: center;
+    }
+
+    /* Code / Prompt Box */
+    .code-wrapper {
+      position: relative;
+      margin-top: 1rem;
+    }
+
+    pre {
+      background: var(--bg-code);
+      color: #e2e8f0;
+      padding: 1.25rem 1.35rem;
+      border-radius: 12px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.88rem;
+      line-height: 1.65;
+      overflow-x: auto;
+      border: 1px solid var(--border-color);
+      white-space: pre-wrap;
+    }
+
+    .copy-btn {
+      position: absolute;
+      top: 0.75rem;
+      right: 0.75rem;
+      background: rgba(255, 255, 255, 0.1);
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 0.35rem 0.75rem;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .copy-btn:hover {
+      background: var(--accent-primary);
+      color: #0b0f19;
+      border-color: var(--accent-primary);
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+      border-top: 1px solid var(--border-color);
+      margin-top: 3rem;
+    }
+
+    @media (max-width: 640px) {
+      .hero h1 {
+        font-size: 1.45rem;
+      }
+      .card {
+        padding: 1.25rem;
+      }
+    }
+
+    /* Mobile & Device Viewport Override Support (iPhone 15: 393px, iPhone 15 Pro Max: 430px) */
+    html[data-view-mode="mobile"] body {
+      font-size: 15px;
+      line-height: 1.68;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    html[data-view-mode="mobile"] .navbar {
+      padding: 0.65rem 0.95rem;
+      padding-top: max(0.65rem, env(safe-area-inset-top));
+    }
+
+    html[data-view-mode="mobile"] .brand {
+      font-size: 0.96rem;
+      gap: 0.5rem;
+    }
+
+    html[data-view-mode="mobile"] .brand-icon {
+      width: 28px;
+      height: 28px;
+      font-size: 0.8rem;
+    }
+
+    html[data-view-mode="mobile"] .btn-outline {
+      padding: 0.35rem 0.65rem;
+      font-size: 0.78rem;
+    }
+
+    html[data-view-mode="mobile"] .container {
+      padding: 1.1rem 0.95rem 3.5rem;
+    }
+
+    html[data-view-mode="mobile"] .hero {
+      padding: 1.25rem 1.15rem;
+      border-radius: 14px;
+      margin-bottom: 1.35rem;
+    }
+
+    html[data-view-mode="mobile"] .hero h1 {
+      font-size: 1.32rem;
+      line-height: 1.4;
+    }
+
+    html[data-view-mode="mobile"] .hero p {
+      font-size: 0.92rem;
+    }
+
+    html[data-view-mode="mobile"] .kpi-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.65rem;
+      margin-bottom: 1.65rem;
+    }
+
+    html[data-view-mode="mobile"] .kpi-card {
+      padding: 0.85rem 0.9rem;
+      border-radius: 12px;
+    }
+
+    html[data-view-mode="mobile"] .kpi-value {
+      font-size: 0.96rem;
+    }
+
+    html[data-view-mode="mobile"] .kpi-sub {
+      font-size: 0.76rem;
+      line-height: 1.4;
+    }
+
+    html[data-view-mode="mobile"] .section-header h2 {
+      font-size: 1.15rem;
+      line-height: 1.38;
+    }
+
+    html[data-view-mode="mobile"] .card {
+      padding: 1.15rem 1.05rem;
+      border-radius: 14px;
+    }
+
+    html[data-view-mode="mobile"] .card h3 {
+      font-size: 1.05rem;
+    }
+
+    html[data-view-mode="mobile"] .step-item {
+      padding: 0.8rem 0.9rem;
+      gap: 0.7rem;
+      font-size: 0.9rem;
+    }
+
+    html[data-view-mode="mobile"] .diagram-box {
+      padding: 0.85rem 0.5rem;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    html[data-view-mode="mobile"] pre {
+      font-size: 0.8rem;
+      padding: 2.3rem 0.9rem 1rem;
+    }
+
+    @media (max-width: 640px) {
+      .navbar {
+        padding: 0.65rem 0.95rem;
+        padding-top: max(0.65rem, env(safe-area-inset-top));
+      }
+      .container {
+        padding: 1.1rem 0.95rem 3.5rem;
+      }
+      .hero {
+        padding: 1.25rem 1.15rem;
+      }
+      .hero h1 {
+        font-size: 1.32rem;
+      }
+      .kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.65rem;
+      }
+      .card {
+        padding: 1.15rem 1.05rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation (Automatically hidden when embedded inside index.html iframe) -->
+  <nav class="navbar" id="postNavbar">
+    <a href="../index.html" target="_top" class="brand">
+      <div class="brand-icon">AI</div>
+      <span>政峰AI學習站</span>
+    </a>
+    <div class="nav-actions">
+      <a href="../index.html" target="_top" class="btn-outline" id="backToHubBtn">📚 歷史學習入口</a>
+      <button class="btn-outline" id="themeToggle" onclick="toggleTheme()">☀️ 切換淺色</button>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- Hero Header -->
+    <header class="hero">
+      <div class="hero-meta">
+        <span class="badge">📅 2026-12-20（週日）</span>
+        <span class="badge level">🎯 入門至進階：工具與實戰應用</span>
+        <span class="badge topic">🧭 問題重構拆彈 ＆ 安全重構工作流</span>
+      </div>
+      <h1>別再叫 AI 幫「假問題」寫漂亮解法，也別硬改 600 行祖傳腳本！Problem Reframing 問題重構 × 假設反轉術 ＆「Golden Master 黃金快照」零翻車安全重構流</h1>
+      <p>
+        今天的兩大實戰主題專治「看似很努力、其實在做白工或一改就崩」的 AI 高頻盲區：第一是如何透過「問題重構與假設反轉術（Problem Reframing）」，在叫 AI 狂吐 10 個解法前先拆穿「XY 問題陷阱」，把題目定義對了再出手；第二是當你用 Vibe Coding 寫大、或接手前人留下的 600 行義大利麵腳本不敢動時，如何用「Golden Master 黃金快照鎖定 ➔ 純函式切片剝離 ➔ 輸出全等對帳」安全拆彈重構，做到程式變清爽、原有行為 100% 不走鐘！
+      </p>
+    </header>
+
+    <!-- Quick KPI Overview -->
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">實戰主題一｜Prompt 思維</div>
+        <div class="kpi-value">Problem Reframing</div>
+        <div class="kpi-sub">先剝離 XY 假問題與隱形假設，再展開三維解法光譜</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">實戰主題二｜AI Coding</div>
+        <div class="kpi-value">Golden Master 重構</div>
+        <div class="kpi-sub">先錄製黃金輸出快照鎖定現況，再逐段切出純函式模組</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">圖表與實戰對照</div>
+        <div class="kpi-value">2 張 Mermaid ＋ 2 張對照表</div>
+        <div class="kpi-sub">白話圖解問題重構漏斗與切片安全替換閉環</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">預估閱讀與實作</div>
+        <div class="kpi-value">10 分鐘閱讀 + 5 分鐘練習</div>
+        <div class="kpi-sub">附雙模式「XY 問題重構教練／黃金快照重構助手」複製模板</div>
+      </div>
+    </section>
+
+    <!-- Section 1: Deep Dive 1 -->
+    <section class="section">
+      <div class="section-header">
+        <span>🧭</span>
+        <h2>今日實戰主題一：Problem Reframing 問題重構與假設反轉術——別再急著幫「假問題」寫漂亮解法！</h2>
+      </div>
+
+      <div class="card">
+        <h3>為什麼你問 AI 拿到「看起來超合理」的方案，實際執行卻白忙一場？</h3>
+        <p>
+          在使用 AI 解決職場與技術卡關時，最隱蔽的陷阱叫做<strong>「XY 問題（The XY Problem）」</strong>：你心中真正想達成的目標是 <strong>Y</strong>（例如：讓專案進度準時交付），但你腦中先預設了一個「看似理所當然的手段 <strong>X</strong>」（例如：做一個每小時在群組自動點名催稿的機器人），於是直接跑去問 AI：「幫我寫一個定時催稿機器人！」。因為現代 AI 天生極度順從使用者的提問框架，它會在 10 秒內給你一份非常專業的機器人設計書——結果上線後大家只覺得很煩、改成已讀不回，原本的問題 Y 根本沒解決，還多了一堆系統維護成本。
+        </p>
+        <p style="margin-top: 0.75rem;">
+          高手與新手的分水嶺，在於<strong>「在 AI 吐出答案前，先逼它重新定義題目」</strong>。透過<strong>問題重構與假設反轉術（Problem Reframing &amp; Assumption Inversion）</strong>，我們刻意禁止 AI 一上來就給解法，而是先帶它做三件事：往回追問真正的終極結果 Y、抓出原問題裡默認的「隱形假設」，接著把每個假設反過來拷問（「如果不增加人力、不寫程式、甚至直接砍掉這個步驟呢？」），最後才交出包含「今日止血快修」、「根因重構」與「零成本減法」的三維解法光譜！
+        </p>
+
+        <div class="pain-point">
+          <strong>💡 一句話痛點破解：</strong> AI 永遠會全力以赴回答你「字面上問的那一題」！如果題目本身問錯方向，模型越聰明、越快把你帶進死胡同。先跑一輪<strong>「目標回溯 ➔ 抓隱形假設 ➔ 假設反轉 ➔ 三維解法光譜」</strong>，往往能讓你少寫 80% 根本不需要的工具或流程。
+        </div>
+
+        <!-- Mermaid Diagram 1 -->
+        <div class="diagram-box">
+          <pre class="mermaid">
+flowchart LR
+    Raw["😟 原始焦慮提問 (手段 X)\n例如：如何加速整理這份 20 頁週報？"] --> Why["🎯 步驟一：目標回溯 (找回結果 Y)\n問：誰在看這份週報？他看這份報告只為做哪一個決定？"]
+    Why --> Assump["🔎 步驟二：剝出隱形假設\n1. 預設必須保留 20 頁完整欄位\n2. 預設只能靠自己最後一刻彙整"]
+    Assump --> Invert["🔄 步驟三：假設反轉與減法測試\n反轉 A：若主管其實只看 3 個異常指標呢？\n反轉 B：若讓源頭填表就自動鎖格式呢？"]
+    Invert --> Out["🌈 步驟四：三維解法光譜\n⚡ 快修：Prompt 抽 3 指標\n🏗️ 重構：前端表單防呆\n✂️ 減法：直接廢除重複週報"]
+          </pre>
+          <div class="diagram-caption">圖 1：先拆穿 XY 問題與隱形假設，再展開三維解法光譜的 Problem Reframing 漏斗</div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>提問心態對比</th>
+                <th>AI 的預設反應</th>
+                <th>常見翻車後果</th>
+                <th>解決真問題機率</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>直接要解法（症狀執行型）</strong><br>「請幫我寫程式 / 寫話術完成 X」</td>
+                <td>順著你的框架立刻交卷，堆砌大量細節與工具</td>
+                <td>做了一堆複雜自動化，最後發現這件事根本不需要做，或治標不治本</td>
+                <td>偏低（高度依賴你一開始題目有沒有問對）</td>
+              </tr>
+              <tr>
+                <td><strong>Problem Reframing 問題重構</strong><br>「先別給解法，幫我找 Y 與反轉假設」</td>
+                <td><strong>化身診斷顧問：先挑戰題目、列出 3 種替代視角與減法選項</strong></td>
+                <td><strong>極少做白工；常在第一輪就發現「改個規則比寫系統省事 10 倍」</strong></td>
+                <td><strong>極高（同時覆蓋快修、根治與需求砍除）</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 style="margin-top: 1.3rem;">Step-by-step 四步驟執行「問題重構與假設反轉」</h3>
+        <ul class="step-list">
+          <li class="step-item">
+            <div class="step-num">1</div>
+            <div>
+              <strong>第一步：強制執行「XY 目標剝離」，把手段翻譯成結果：</strong>
+              在輸入框開頭明確寫下限制：「<strong>請先不要提供任何具體解法！</strong>」請 AI 根據你的現況描述，先推導出「你原本想做的是手段 X，但背後真正想改變的商業或工作結果 Y 可能是什麼？」，同時列出 2 個「你可能把症狀當成病因」的盲點。
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">2</div>
+            <div>
+              <strong>第二步：逼 AI 條列「你沒寫出來的 4 個隱形假設」：</strong>
+              每一個卡關問題，背後都藏著我們習以為常的限制。例如「客服回不完」背後常藏著四個默認假設：① 一定要真人逐條回覆、② 一定在 1 小時內回、③ 問題無法在結帳頁先防呆、④ 所有客訴權重都一樣。讓 AI 幫你把這些隱形牆壁全部具象化寫出來。
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">3</div>
+            <div>
+              <strong>第三步：對每條假設進行「反轉拷問（Inversion Test）」：</strong>
+              要求 AI 對每一條假設做「如果條件反過來會怎樣？」的壓力測試。例如：「如果這份報告<strong>只能寫 5 行</strong>，哪些資訊其實從來沒人看過？」「如果我們<strong>完全不寫新程式碼</strong>，只調整工作順序或表單欄位能不能解決 80%？」「如果把最耗時的步驟<strong>從源頭刪掉</strong>，到底會不會出事？」
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">4</div>
+            <div>
+              <strong>第四步：要求產出「三維解法光譜」自己挑著打：</strong>
+              最後請 AI 依「投入成本」與「根治程度」分成三欄交付：① <strong>維度 A｜今日止血快修</strong>（不改上游、30 分鐘內見效）；② <strong>維度 B｜架構重構根治</strong>（消除問題重複發生的上游做法）；③ <strong>維度 C｜減法歸零方案</strong>（直接取消或合併哪個多餘環節）。你會驚訝地發現，最常選中的往往是過去沒想到的 C 或 B！
+            </div>
+          </li>
+        </ul>
+
+        <div class="pro-tip">
+          <strong>📌 進階實戰情境舉例：</strong><br>
+          當你想問 AI「幫我寫一個自動把 50 封日報合併成總表的 Python 腳本」前，先跑一次 Problem Reframing，AI 往往會反問你：「這些日報是同一批人寫進 Email 再給你拆解嗎？如果改成共用一份 Google 表單或 Notion 資料庫，合併腳本是不是直接變成 0 行？」——這就是<strong>問題重構替你省下整週開發維護時間</strong>的威力！
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Deep Dive 2 -->
+    <section class="section">
+      <div class="section-header">
+        <span>🛡️</span>
+        <h2>今日實戰主題二：Golden Master 黃金快照安全重構術——把 600 行「一改就壞」的祖傳／Vibe Coding 腳本安全拆乾淨！</h2>
+      </div>
+
+      <div class="card">
+        <h3>為什麼叫 AI「幫我把這份凌亂的程式碼重構乾淨」，常常一跑就出事？</h3>
+        <p>
+          無論是接手離職同事留下的 600 行「祖傳自動報表腳本」，還是自己用 Cursor / ChatGPT 連續 Vibe Coding 疊了 20 輪功能、最後全部塞在同一個 <code>app.py</code> 或 <code>script.js</code> 裡，只要檔案長到「計算邏輯、日期格式判斷、讀寫檔案、呼叫 API 全部絞在一起」，人跟 AI 都會進入<strong>「不敢改模式」</strong>。最可怕的是，如果你直接丟給 AI 說：「幫我把這份程式重構得更乾淨、模組化一點！」，AI 為了讓程式看起來漂亮，往往會在無意間<strong>順手改掉四捨五入規則、遺漏某個奇怪的舊資料特例、或改變了輸出欄位順序</strong>，結果上線後才發現對帳少了好幾萬塊！
+        </p>
+        <p style="margin-top: 0.75rem;">
+          資深工程師在面對「沒有現成單元測試的巨無霸腳本」時，絕對不會靠肉眼保證自己沒改壞，而是使用<strong>「黃金快照特性測試（Golden Master / Characterization Testing）」搭配「純核心 × 外殼分離（Functional Core, Imperative Shell）」</strong>的切片重構法：先完全不動邏輯，餵 15 組真實歷史資料給舊腳本跑出一份<strong>「黃金標準答案快照」</strong>；接著請 AI 每次只從大怪物裡切出一小塊「純計算／純轉換函式」，切完立刻拿新舊輸出做<strong>逐字全等比對</strong>——一有差異就馬上退回，直到整個大腳本安全拆解完畢！
+        </p>
+
+        <div class="pain-point">
+          <strong>💡 一句話痛點破解：</strong> 沒有測試防護網的重構，都是在「祈禱不要壞」！永遠先用真實輸入幫舊腳本拍一張<strong>「Golden Master 黃金輸出快照」</strong>當作裁判，再讓 AI 用「每次只切一個純函式 ＋ 跑比對全綠燈才存檔」的小碎步安全拆彈。
+        </div>
+
+        <!-- Mermaid Diagram 2 -->
+        <div class="diagram-box">
+          <pre class="mermaid">
+flowchart TD
+    Messy["🍝 600 行義大利麵腳本\n計算規則 ＋ 讀寫檔 ＋ API 全部混在一起"] --> Snapshot["📸 步驟一：錄製黃金快照 (Golden Master)\n準備 15 組正常、缺漏、極端邊界輸入\n先執行舊腳本，凍結輸出為標準答案"]
+    Snapshot --> Extract["🔪 步驟二：剝離一小塊「純核心函式」\n只將算費率、洗字串等無副作用邏輯\n搬成獨立小函式（外殼 I/O 暫時不動）"]
+    Extract --> Compare{"⚖️ 步驟三：跑快照對帳腳本\n新版輸出 == 黃金快照？"}
+    Compare -- "❌ 出現差異 Diff" --> Diagnose{"判斷差異來源"}
+    Diagnose -- "不小心改壞舊規則" --> Revert["⏪ 立刻 git checkout 退回這一步\n換更小切片重試"]
+    Diagnose -- "抓到舊版隱藏真 Bug" --> Note["📝 刻意更新快照並註記原因"]
+    Compare -- "✅ 100% 吻合" --> Save["💾 立刻 git commit 鎖定進度\n繼續切下一塊，最後再加固外殼讀寫"]
+          </pre>
+          <div class="diagram-caption">圖 2：以「黃金快照凍結現況 ➔ 小碎步純函式剝離 ➔ 輸出全等驗證」為核心的零翻車安全重構閉環</div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>重構策略</th>
+                <th>AI 一次改動幅度</th>
+                <th>隱藏邊界規則保留度</th>
+                <th>出錯時的排查速度</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>盲目整檔重寫法</strong><br>「把這 600 行重構成乾淨架構」</td>
+                <td>一次重排全檔（數百行變動）</td>
+                <td>❌ 危險（AI 常「順便美化」而改掉舊版特殊邊界邏輯）</td>
+                <td>極慢（改了 10 個地方，完全不知道哪一段改壞了）</td>
+              </tr>
+              <tr>
+                <td><strong>Golden Master × 切片重構流</strong><br>「先錄快照 ➔ 一次切一個純函式」</td>
+                <td><strong>每次只動 1 個小函式（20～40 行）</strong></td>
+                <td><strong>✅ 100% 受保護（只要輸出差一個字就立刻紅燈攔截）</strong></td>
+                <td><strong>秒級定位（只改了剛剛那 30 行，一秒退回或修正）</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 style="margin-top: 1.3rem;">Step-by-step 四步驟落地「零翻車切片重構工作流」</h3>
+        <ul class="step-list">
+          <li class="step-item">
+            <div class="step-num">1</div>
+            <div>
+              <strong>第一步：一行程式碼都別改，先蒐集考題錄製「Golden Master 黃金快照」：</strong>
+              在你的專案旁建一個 <code>tests/golden/</code> 資料夾，放進 10～20 組能代表真實戰場的輸入樣本（包含：標準資料、金額為 0、欄位空白、特殊中文符號、跨月或閏年邊界）。讓<strong>原封不動的舊腳本</strong>跑完這些輸入，把產出的 JSON、CSV 或報表文字存成 <code>expected_output/</code>。注意：這一步只紀錄「舊程式現在實際怎麼運作」，先不爭論它對不對！
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">2</div>
+            <div>
+              <strong>第二步：請 AI 畫出「純邏輯核心 vs. 外殼副作用」拆解清單：</strong>
+              把原檔案餵給 AI，但明文禁止它立刻動手改寫，先要求它列一張<strong>「抽離優先序清單」</strong>：把只負責計算、判斷、格式轉換、不碰硬碟或網路的<strong>純函式（Pure Core）</strong>排在最前面；把 <code>open()</code> 讀寫檔案、資料庫連線與 HTTP 請求等<strong>外殼（Impure Shell）</strong>留到最後處理。
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">3</div>
+            <div>
+              <strong>第三步：小碎步「抽一塊 ➔ 對帳全等 ➔ 立刻 Git 存檔」：</strong>
+              每次只挑清單上的 <strong>1 個小區塊</strong>，叫 AI 把它抽成獨立函式（例如 <code>calculate_tier_fee()</code>）並加上清楚的型別註解。寫完馬上執行一個 20 行的「黃金快照比對腳本」，確認所有 15 組測試輸出跟 <code>expected_output/</code> <strong>一字不差（Zero Diff）</strong>，立刻 <code>git commit</code> 存檔！萬一比對失敗，直接 <code>git checkout</code> 退回上一個綠燈版本，絕不帶傷硬改。
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">4</div>
+            <div>
+              <strong>第四步：核心抽乾淨後，最後為外殼裝上「原子寫入（Atomic Write）」防護：</strong>
+              當複雜邏輯都已經變成好懂、可單獨測試的小函式後，最後再整理外層讀寫檔案與 API 呼叫。一個超實用的額外保護是<strong>「暫存檔原子替換（Write to Temp &amp; Replace）」</strong>：叫 AI 把原本直接覆寫目標檔的 <code>open("report.csv", "w")</code>，改成先寫入 <code>report.csv.tmp</code>，確認寫完且沒噴錯後再執行 <code>os.replace()</code> 一瞬間換掉舊檔——從此就算腳本跑到一半當機斷電，重要檔案也絕對不會變成 0 KB 毀損檔！
+            </div>
+          </li>
+        </ul>
+
+        <div class="pro-tip">
+          <strong>📌 當比對出現差異時，其實常有意外收穫：</strong><br>
+          在跑 Golden Master 對帳時，偶爾會發生「新拆出來的邏輯看起來完全合理，卻跟舊快照不一樣」。這時往往代表你意外挖出了<strong>舊腳本埋藏多年的隱形 Bug</strong>（例如以前少算了一個條件）！這時候人類就可以拍板決定：如果是舊版錯了，就刻意修復並更新黃金快照；如果是舊版刻意為之的業務特例，就立刻補回規則，確保沒有任何隱藏需求被遺忘。
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Micro-Action & Prompt -->
+    <section class="section">
+      <div class="section-header">
+        <span>💡</span>
+        <h2>今日 5 分鐘實戰練習（Micro-Action）：雙模式「XY 問題重構教練 ＆ 黃金快照安全重構包」</h2>
+      </div>
+
+      <div class="card">
+        <h3>二選一立刻試跑：5 分鐘破解手頭盲區，或啟動零風險程式碼安全拆彈！</h3>
+        <p>
+          點擊右上角複製下方模板，依你今天的需求保留 <strong>模式 A（Problem Reframing 問題重構與假設反轉教練）</strong> 或 <strong>模式 B（Golden Master 黃金快照安全重構調度包）</strong>，貼入 ChatGPT、Claude、Gemini 或 Cursor 即可立刻實戰：
+        </p>
+
+        <div class="code-wrapper">
+          <button class="copy-btn" onclick="copyPrompt(this)">📋 複製 Prompt</button>
+          <pre id="dailyPrompt">【任務模式選擇】（請依實際需求保留「模式 A」或「模式 B」）
+
+=== 模式 A：Problem Reframing XY 問題重構與假設反轉教練 ===
+你現在是一位擅長「第一性原理」與「問題重構（Problem Reframing）」的資深顧問。
+我在下方提出了一個想要解決的卡關需求。在給我任何具體作法之前，請先幫我診斷「我有沒有問對問題」，絕對禁止一上來就直接順著我的話給執行方案！
+
+&lt;my_current_request&gt;
+[在此貼上你現在想做的事或卡關問題，例如：「我想用 AI 做一個自動催同事填週報的機器人」或「我想寫腳本加快整理這份 100 欄 Excel 的速度」]
+&lt;/my_current_request&gt;
+
+【請嚴格依以下 4 步輸出（繁體中文）】
+1. **XY 目標剝離**：指出我原本提問裡的「預設手段 X」是什麼，並推導背後真正想達成的「終極結果 Y」可能是哪 2 種？（提醒我是否把表面症狀當成了病因）。
+2. **隱形假設清單**：列出這段請求中「我沒說出口、卻默認一定要遵守」的 4 個隱形假設。
+3. **假設反轉拷問**：針對上述每個假設，提出「如果完全反過來／或用零成本方式消去這個步驟」會出現什麼新視角？
+4. **三維解法光譜表格**：用 Markdown 表格同時給我三條路線比較（包含：投入時間、風險與預期效果）：
+   - ⚡ 維度 A：今日止血快修（不動上游、30 分鐘內見效）
+   - 🏗️ 維度 B：架構重構根治（從源頭消除問題重複發生）
+   - ✂️ 維度 C：減法歸零方案（直接取消或合併哪個步驟，連工具都不用做）
+
+--------------------------------------------------
+
+=== 模式 B：Golden Master 黃金快照安全重構調度包 ===
+你是一位極度謹慎的資深軟體工程師，專精於「Characterization Testing（黃金快照特性測試）」與「Pure Core / Impure Shell」漸進式安全重構。
+下方這份腳本／程式碼目前混雜了商業計算邏輯與檔案/API 讀寫，請幫我安全地拆乾淨，並確保「重構前後的實際輸出行為 100% 一致」。
+
+&lt;legacy_code&gt;
+[在此貼上你的 200～600 行義大利麵腳本或想整理乾淨的程式檔案]
+&lt;/legacy_code&gt;
+
+【嚴格重構紀律（請分階段執行，先不要一次改寫全部程式碼！）】
+1. **第一步｜先產出「黃金快照測試集與對帳腳本」**：
+   - 針對這段程式目前的輸入格式，設計至少 10 組代表性測試案例（須包含正常資料、金額/數量為 0、缺漏欄位、特殊字元與邊界值）。
+   - 寫一個簡短的「黃金快照錄製與比對腳本（支援 `--record` 錄製基準答案，與 `--verify` 逐字比對 Diff）」。
+2. **第二步｜繪製「純核心 vs. 外殼副作用」抽離順序表**：
+   - 列出哪幾個計算/判斷區塊屬於無副作用的「純函式（Pure Core）」，哪幾個屬於讀檔/網路「外殼（Impure Shell）」。
+   - 排定「每次只抽 1 個小函式」的安全拆解順序（每次改動不超過 40 行）。
+3. **第三步｜僅執行「第 1 刀」示範**：
+   - 先只抽離順序表上的第 1 個純函式（加上型別標註與簡明 Docstring），保留其餘程式碼原封不動，並告訴我執行什麼指令確認對帳全綠燈後再進行 `git commit`。
+4. **額外健檢**：若原程式有直接覆寫重要檔案（如 `open(..., "w")`）的風險，標出位置並在最後外殼整理階段提示改為 `temp file + os.replace` 原子寫入。</pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>政峰AI學習站 Daily AI Learning Hub • 為您量身打造的專屬知識庫</p>
+  </footer>
+
+  <script>
+    // Theme toggle with localStorage persistence
+
+    function applyPostViewMode(mode) {
+      const effective = (mode === 'auto')
+        ? (window.innerWidth <= 820 ? 'mobile' : 'desktop')
+        : mode;
+      document.documentElement.setAttribute('data-view-mode', effective);
+      const vBtn = document.getElementById('viewModeToggle');
+      if (vBtn) {
+        vBtn.innerHTML = effective === 'mobile' ? '💻 電腦版' : '📱 手機版';
+      }
+    }
+
+    function togglePostViewMode() {
+      const cur = document.documentElement.getAttribute('data-view-mode') || 'desktop';
+      const next = cur === 'mobile' ? 'desktop' : 'mobile';
+      localStorage.setItem('ai-hub-view-mode', next);
+      applyPostViewMode(next);
+    }
+
+    function applyTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      localStorage.setItem('ai-hub-theme', theme);
+      const btn = document.getElementById('themeToggle');
+      if (btn) {
+        btn.innerHTML = theme === 'dark' ? '☀️ 切換淺色' : '🌙 切換深色';
+      }
+    }
+
+    function toggleTheme() {
+      const current = document.documentElement.getAttribute('data-theme') || 'dark';
+      const next = current === 'dark' ? 'light' : 'dark';
+      applyTheme(next);
+    }
+
+    // Initialize saved theme (default dark) & detect if inside index.html iframe
+    (function () {
+      const saved = localStorage.getItem('ai-hub-theme') || 'dark';
+      applyTheme(saved);
+      applyPostViewMode('auto');
+      window.addEventListener('resize', () => applyPostViewMode('auto'));
+      if (window.self !== window.top) {
+        const nav = document.getElementById('postNavbar');
+        if (nav) nav.style.display = 'none';
+      }
+      window.addEventListener('storage', (e) => {
+        if (e.key === 'ai-hub-theme' && e.newValue) {
+          applyTheme(e.newValue);
+        }
+        if (e.key === 'ai-hub-view-mode' && e.newValue) {
+          applyPostViewMode(e.newValue);
+        }
+      });
+    })();
+
+    // Copy Prompt helper
+    function copyPrompt(btn) {
+      const text = document.getElementById('dailyPrompt').innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        const original = btn.innerHTML;
+        btn.innerHTML = '✅ 已複製！';
+        setTimeout(() => { btn.innerHTML = original; }, 2000);
+      });
+    }
+  </script>
+</body>
+</html>
