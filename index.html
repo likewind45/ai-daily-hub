@@ -777,7 +777,7 @@
 
     <div class="topbar-right">
       <button class="action-btn qr-btn-desktop" onclick="toggleQrModal(true)" title="手機掃碼連線">📲 手機外網連線</button>
-      <a id="openNewTabLink" href="posts/2026-12-20.html" target="_blank" class="action-btn" title="在新分頁單獨開啟">↗ 單頁</a>
+      <a id="openNewTabLink" href="posts/2026-12-21.html" target="_blank" class="action-btn" title="在新分頁單獨開啟">↗ 單頁</a>
       <button class="action-btn" id="hubThemeBtn" onclick="toggleHubTheme()">☀️ 淺色</button>
     </div>
   </header>
@@ -847,18 +847,18 @@
 
         <div class="sidebar-footer">
           <span>🕗 每日 20:00 自動更新</span>
-          <span id="postCount">共 46 篇</span>
+          <span id="postCount">共 50 篇</span>
         </div>
       </aside>
 
       <!-- Right / Full Main Content Frame -->
       <section class="viewer">
         <div class="viewer-toolbar">
-          <span class="current-post-label" id="currentPostLabel">正在閱讀：2026-12-20（週日）｜別再叫 AI 幫「假問題」寫漂亮解法，也別硬改 600 行祖傳腳本！Problem Reframing 問題重構 × 假設反轉術 ＆「Golden Master 黃金快照」零翻車安全重構流</span>
+          <span class="current-post-label" id="currentPostLabel">正在閱讀：2026-12-21（週一）｜別再讓 AI 只給「老掉牙安全牌」，也別讓自動化腳本「無聲死掉」！Morphological Box 形態學跨界發想術 ＆「Heartbeat × 結構化體檢」防靜默失敗監控流</span>
         </div>
 
         <div class="iframe-scroll-wrapper" id="iframeWrapper">
-          <iframe id="contentFrame" src="posts/2026-12-20.html" title="Daily AI Learning Content" scrolling="yes"></iframe>
+          <iframe id="contentFrame" src="posts/2026-12-21.html" title="Daily AI Learning Content" scrolling="yes"></iframe>
         </div>
 
         <!-- Mobile Bottom Navigation Bar (For iPhone 15 / 15 Pro Max Thumb Reach) -->
@@ -892,6 +892,14 @@
 
     // Daily posts manifest — updated automatically by the daily 20:00 automation
     const POSTS = [
+      {
+        date: "2026-12-21（週一）",
+        title: "別再讓 AI 只給「老掉牙安全牌」，也別讓自動化腳本「無聲死掉」！Morphological Box 形態學跨界發想術 ＆「Heartbeat × 結構化體檢」防靜默失敗監控流",
+        summary: "破解叫 AI「給 10 個創意點子」卻因統計均值收斂（Mode Collapse）永遠只吐出老掉牙安全牌，以及自動化腳本抓到 0 筆資料或排程未啟動卻默默亮綠燈的「靜默失敗（Silent Failure）」兩大痛點！深入拆解「俗套黑名單 Ban List ➔ 4×4 形態學維度矩陣 ➔ 強制正交跨界碰撞 ➔ 48 小時冒煙測試」Morphological Box 發想術；並手把手教你為 Python / GAS / GitHub Actions 裝上「JSONL 結構化體檢表 ➔ 零筆陷阱斷言 ➔ 單則 Error Digest 濃縮通報 ➔ Dead-Man's Switch 外部斷線心跳監視器」。",
+        path: "posts/2026-12-21.html",
+        hasYoutube: false,
+        tags: ["Morphological Box", "形態學矩陣", "破除Mode Collapse", "創意發想", "Observability", "防靜默失敗", "Dead-Man's Switch", "自動化監控"]
+      },
       {
         date: "2026-12-20（週日）",
         title: "別再叫 AI 幫「假問題」寫漂亮解法，也別硬改 600 行祖傳腳本！Problem Reframing 問題重構 × 假設反轉術 ＆「Golden Master 黃金快照」零翻車安全重構流",

@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>2026-12-21｜政峰AI學習站 Daily AI Learning Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script type="module">
+    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+    window.mermaid = mermaid;
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: document.documentElement.getAttribute('data-theme') === 'light' ? 'default' : 'dark',
+      securityLevel: 'loose',
+      fontFamily: '"Noto Sans TC", "Inter", sans-serif'
+    });
+  </script>
+  <style>
+    :root[data-theme="dark"] {
+      --bg-primary: #0b0f19;
+      --bg-secondary: #111827;
+      --bg-card: #161f33;
+      --bg-card-hover: #1e2942;
+      --bg-code: #090d16;
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --border-color: #1e293b;
+      --accent-primary: #38bdf8;
+      --accent-secondary: #818cf8;
+      --accent-emerald: #34d399;
+      --accent-amber: #fbbf24;
+      --accent-rose: #fb7185;
+      --badge-bg: rgba(56, 189, 248, 0.12);
+      --shadow-card: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+    }
+
+    :root[data-theme="light"] {
+      --bg-primary: #f8fafc;
+      --bg-secondary: #ffffff;
+      --bg-card: #ffffff;
+      --bg-card-hover: #f1f5f9;
+      --bg-code: #0f172a;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --border-color: #e2e8f0;
+      --accent-primary: #0284c7;
+      --accent-secondary: #4f46e5;
+      --accent-emerald: #059669;
+      --accent-amber: #d97706;
+      --accent-rose: #e11d48;
+      --badge-bg: rgba(2, 132, 199, 0.1);
+      --shadow-card: 0 8px 24px -6px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Noto Sans TC', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.75;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* Top Navigation */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--bg-secondary);
+      border-bottom: 1px solid var(--border-color);
+      padding: 0.85rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      backdrop-filter: blur(12px);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: var(--text-primary);
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      padding: 0.45rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: all 0.2s ease;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent-primary);
+      color: var(--accent-primary);
+      background: var(--badge-bg);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 2.2rem 1.5rem 4rem;
+    }
+
+    /* Hero Banner */
+    .hero {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.12), rgba(129, 140, 248, 0.12));
+      border: 1px solid var(--border-color);
+      border-radius: 18px;
+      padding: 2rem 2.2rem;
+      margin-bottom: 2.2rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .badge {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.28rem 0.75rem;
+      border-radius: 999px;
+      background: var(--badge-bg);
+      color: var(--accent-primary);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+    }
+
+    .badge.topic {
+      background: rgba(129, 140, 248, 0.14);
+      color: var(--accent-secondary);
+      border-color: rgba(129, 140, 248, 0.3);
+    }
+
+    .badge.level {
+      background: rgba(52, 211, 153, 0.14);
+      color: var(--accent-emerald);
+      border-color: rgba(52, 211, 153, 0.3);
+    }
+
+    .hero h1 {
+      font-size: 1.85rem;
+      line-height: 1.35;
+      margin-bottom: 0.75rem;
+      letter-spacing: -0.01em;
+    }
+
+    .hero p {
+      color: var(--text-secondary);
+      font-size: 1.02rem;
+    }
+
+    /* Quick Summary Cards */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .kpi-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 1.2rem 1.35rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .kpi-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.35rem;
+    }
+
+    .kpi-value {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 0.25rem;
+    }
+
+    .kpi-sub {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    /* Section Styling */
+    .section {
+      margin-bottom: 2.8rem;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .section-header h2 {
+      font-size: 1.38rem;
+      font-weight: 700;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 1.65rem 1.85rem;
+      margin-bottom: 1.35rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.65rem;
+      color: var(--accent-primary);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .card p + p {
+      margin-top: 0.75rem;
+    }
+
+    .pain-point {
+      background: rgba(251, 191, 36, 0.1);
+      border-left: 4px solid var(--accent-amber);
+      padding: 0.85rem 1.1rem;
+      border-radius: 0 10px 10px 0;
+      margin: 0.9rem 0 1.2rem;
+      font-size: 0.95rem;
+    }
+
+    .pain-point strong {
+      color: var(--accent-amber);
+    }
+
+    .pro-tip {
+      background: rgba(52, 211, 153, 0.1);
+      border-left: 4px solid var(--accent-emerald);
+      padding: 0.9rem 1.15rem;
+      border-radius: 0 10px 10px 0;
+      margin-top: 1.25rem;
+      font-size: 0.94rem;
+    }
+
+    .pro-tip strong {
+      color: var(--accent-emerald);
+    }
+
+    .step-list {
+      list-style: none;
+      display: grid;
+      gap: 0.85rem;
+      margin-top: 1rem;
+    }
+
+    .step-item {
+      display: flex;
+      gap: 0.9rem;
+      align-items: flex-start;
+      background: var(--bg-secondary);
+      padding: 0.95rem 1.15rem;
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+    }
+
+    .step-num {
+      background: var(--accent-primary);
+      color: #0b0f19;
+      font-weight: 700;
+      font-size: 0.82rem;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 0.15rem;
+    }
+
+    code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.86em;
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--accent-primary);
+      padding: 0.12rem 0.4rem;
+      border-radius: 5px;
+    }
+
+    /* Comparison Table */
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 1rem;
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+      background: var(--bg-secondary);
+    }
+
+    th, td {
+      padding: 0.85rem 1rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    th {
+      background: rgba(56, 189, 248, 0.08);
+      color: var(--accent-primary);
+      font-weight: 600;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Diagram Container */
+    .diagram-box {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 1.5rem;
+      margin: 1.1rem 0;
+      overflow-x: auto;
+      text-align: center;
+    }
+
+    .diagram-caption {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-top: 0.65rem;
+      text-align: center;
+    }
+
+    /* Code / Prompt Box */
+    .code-wrapper {
+      position: relative;
+      margin-top: 1rem;
+    }
+
+    pre {
+      background: var(--bg-code);
+      color: #e2e8f0;
+      padding: 1.25rem 1.35rem;
+      border-radius: 12px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.88rem;
+      line-height: 1.65;
+      overflow-x: auto;
+      border: 1px solid var(--border-color);
+      white-space: pre-wrap;
+    }
+
+    .copy-btn {
+      position: absolute;
+      top: 0.75rem;
+      right: 0.75rem;
+      background: rgba(255, 255, 255, 0.1);
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 0.35rem 0.75rem;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .copy-btn:hover {
+      background: var(--accent-primary);
+      color: #0b0f19;
+      border-color: var(--accent-primary);
+    }
+
+    /* YouTube Recommendations Grid (Reserved for Friday template parity) */
+    .yt-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 1.4rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+      border-top: 1px solid var(--border-color);
+      margin-top: 3rem;
+    }
+
+    @media (max-width: 640px) {
+      .hero h1 {
+        font-size: 1.45rem;
+      }
+      .card {
+        padding: 1.25rem;
+      }
+    }
+
+    /* Mobile & Device Viewport Override Support (iPhone 15: 393px, iPhone 15 Pro Max: 430px) */
+    html[data-view-mode="mobile"] body {
+      font-size: 15px;
+      line-height: 1.68;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    html[data-view-mode="mobile"] .navbar {
+      padding: 0.65rem 0.95rem;
+      padding-top: max(0.65rem, env(safe-area-inset-top));
+    }
+
+    html[data-view-mode="mobile"] .brand {
+      font-size: 0.96rem;
+      gap: 0.5rem;
+    }
+
+    html[data-view-mode="mobile"] .brand-icon {
+      width: 28px;
+      height: 28px;
+      font-size: 0.8rem;
+    }
+
+    html[data-view-mode="mobile"] .btn-outline {
+      padding: 0.35rem 0.65rem;
+      font-size: 0.78rem;
+    }
+
+    html[data-view-mode="mobile"] .container {
+      padding: 1.1rem 0.95rem 3.5rem;
+    }
+
+    html[data-view-mode="mobile"] .hero {
+      padding: 1.25rem 1.15rem;
+      border-radius: 14px;
+      margin-bottom: 1.35rem;
+    }
+
+    html[data-view-mode="mobile"] .hero h1 {
+      font-size: 1.32rem;
+      line-height: 1.4;
+    }
+
+    html[data-view-mode="mobile"] .hero p {
+      font-size: 0.92rem;
+    }
+
+    html[data-view-mode="mobile"] .kpi-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.65rem;
+      margin-bottom: 1.65rem;
+    }
+
+    html[data-view-mode="mobile"] .kpi-card {
+      padding: 0.85rem 0.9rem;
+      border-radius: 12px;
+    }
+
+    html[data-view-mode="mobile"] .kpi-value {
+      font-size: 0.96rem;
+    }
+
+    html[data-view-mode="mobile"] .kpi-sub {
+      font-size: 0.76rem;
+      line-height: 1.4;
+    }
+
+    html[data-view-mode="mobile"] .section-header h2 {
+      font-size: 1.15rem;
+      line-height: 1.38;
+    }
+
+    html[data-view-mode="mobile"] .card {
+      padding: 1.15rem 1.05rem;
+      border-radius: 14px;
+    }
+
+    html[data-view-mode="mobile"] .card h3 {
+      font-size: 1.05rem;
+    }
+
+    html[data-view-mode="mobile"] .step-item {
+      padding: 0.8rem 0.9rem;
+      gap: 0.7rem;
+      font-size: 0.9rem;
+    }
+
+    html[data-view-mode="mobile"] .diagram-box {
+      padding: 0.85rem 0.5rem;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    html[data-view-mode="mobile"] pre {
+      font-size: 0.8rem;
+      padding: 2.3rem 0.9rem 1rem;
+    }
+
+    html[data-view-mode="mobile"] .yt-grid {
+      grid-template-columns: 1fr;
+      gap: 1.1rem;
+    }
+
+    @media (max-width: 640px) {
+      .navbar {
+        padding: 0.65rem 0.95rem;
+        padding-top: max(0.65rem, env(safe-area-inset-top));
+      }
+      .container {
+        padding: 1.1rem 0.95rem 3.5rem;
+      }
+      .hero {
+        padding: 1.25rem 1.15rem;
+      }
+      .hero h1 {
+        font-size: 1.32rem;
+      }
+      .kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.65rem;
+      }
+      .card {
+        padding: 1.15rem 1.05rem;
+      }
+      .yt-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation (Automatically hidden when embedded inside index.html iframe) -->
+  <nav class="navbar" id="postNavbar">
+    <a href="../index.html" target="_top" class="brand">
+      <div class="brand-icon">AI</div>
+      <span>政峰AI學習站</span>
+    </a>
+    <div class="nav-actions">
+      <a href="../index.html" target="_top" class="btn-outline" id="backToHubBtn">📚 歷史學習入口</a>
+      <button class="btn-outline" id="themeToggle" onclick="toggleTheme()">☀️ 切換淺色</button>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- Hero Header -->
+    <header class="hero">
+      <div class="hero-meta">
+        <span class="badge">📅 2026-12-21（週一）</span>
+        <span class="badge level">🎯 入門至進階：Prompt 創新 × 自動化維運</span>
+        <span class="badge topic">💡 打破創意均值 ＆ 防靜默失敗</span>
+      </div>
+      <h1>別再讓 AI 只給「老掉牙安全牌」，也別讓自動化腳本「無聲死掉」！Morphological Box 形態學跨界發想術 ＆「Heartbeat × 結構化體檢」防靜默失敗監控流</h1>
+      <p>
+        週一開工最容易遇到的兩個隱形陷阱：想企劃或新點子時，AI 永遠只吐出網路上最常見的 3 個「統計平均值」陳腔濫調；好不容易把每天自動抓資料、發報表的 AI 腳本設好排程，它卻在兩週前默默抓到 0 筆資料或卡死沒跑，你卻完全不知情！今天教你用「形態學矩陣」逼出 AI 的跨界創意，並替自動化工作流裝上「斷線心跳與體檢雷達」。
+      </p>
+    </header>
+
+    <!-- Quick KPI Overview -->
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">主題一核心心法</div>
+        <div class="kpi-value">Morphological Box</div>
+        <div class="kpi-sub">拆維度 ＋ 封殺俗套 ＋ 正交跨界碰撞</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">主題二核心心法</div>
+        <div class="kpi-value">Observability &amp; Heartbeat</div>
+        <div class="kpi-sub">JSONL 執行體檢 ＋ 零筆陷阱斷言 ＋ 反向心跳警報</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">適用場景與工具</div>
+        <div class="kpi-value">企劃發想 × 排程腳本</div>
+        <div class="kpi-sub">ChatGPT / Claude / Python / GAS / GitHub Actions</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">預估閱讀與實作</div>
+        <div class="kpi-value">12 分鐘閱讀 + 5 分鐘練習</div>
+        <div class="kpi-sub">內含 2 張架構流程圖 + 雙模式一鍵複製 Prompt</div>
+      </div>
+    </section>
+
+    <!-- Section 1: Deep Dive 1 -->
+    <section class="section">
+      <div class="section-header">
+        <span>🧩</span>
+        <h2>今日實戰主題一：打破 AI「創意均值詛咒」——Morphological Box 形態學跨界發想術</h2>
+      </div>
+
+      <div class="card">
+        <h3>為什麼問 AI「給我 10 個好點子」，永遠只得到全網最俗套的那幾個？</h3>
+        <p>
+          當你對 AI 說：「請幫我想 10 個高轉換率的行銷活動」或「請推薦 10 個用 AI 做的小工具副業」，你幾乎一定會收到：「做一個 AI 客服機器人、推早鳥限時折扣、辦社群抽獎、AI 自動寫部落格文章」。不是 AI 笨，而是大型語言模型在設計上會自動收斂到訓練資料裡<strong>機率最高、最四平八穩的「統計平均值」（學理稱 Mode Collapse，均值收斂）</strong>。
+        </p>
+        <p>
+          想讓 AI 產出真正有差異化、能打進利基市場的好方案，不能靠喊「請有創意一點」這種形容詞，而要借用瑞士天體物理學家 Fritz Zwicky 發明的<strong>「形態學矩陣（Morphological Box）」</strong>：先把問題拆成幾個互不干涉的積木軸線，強制把冷門積木拼在一起，再讓 AI 用嚴格的商業邏輯把這組「異質拼圖」合理化！
+        </p>
+
+        <div class="pain-point">
+          <strong>💡 一句話痛點破解：</strong> 開放式提問會把 AI 拉回「大眾安全牌中心」；用<strong>「4 軸積木拆解 ＋ 俗套黑名單 ＋ 強制跨象限配對」</strong>，才能把 AI 推離平均區、挖出別人沒想過的藍海解法！
+        </div>
+
+        <!-- Mermaid Diagram 1 -->
+        <div class="diagram-box">
+          <pre class="mermaid">
+flowchart LR
+    A["🎯 模糊發想題目\n例如：內部知識工具 / 獲客方案"] --> B["🚫 步驟 1：立下 Ban List\n先明文封殺前 5 個最俗套常見答案"]
+    B --> C["🧱 步驟 2：拆成 4 條正交維度軸\n受眾場景 × 痛點摩擦 × 載體形式 × 觸發機制"]
+    C --> D["⚡ 步驟 3：強制跨象限碰撞\n指定冷門座標組合，逼 AI 合理化落地"]
+    D --> E["🧪 步驟 4：48 小時驗證篩選\n附上小團隊優勢與低成本 MVP 測試法"]
+          </pre>
+          <div class="diagram-caption">圖 1：跳脫語言模型「統計平均安全牌」的 Morphological Box 四步結構化發想流程</div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>比較維度</th>
+                <th>傳統開放式發問<br>（「給我 10 個創意點子」）</th>
+                <th>Morphological Box 形態學跨界術<br>（「4 軸矩陣 ＋ 強制正交碰撞」）</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>模型思考路徑</strong></td>
+                <td>順著最高機率分布吐出前 5 名標準答案</td>
+                <td><strong>被座標強制推入低重疊區域，迫使模型進行深度類比與組裝</strong></td>
+              </tr>
+              <tr>
+                <td><strong>產出同質化程度</strong></td>
+                <td>極高（100 個人問同一題，90 個人拿到一樣的答案）</td>
+                <td><strong>極低（每個組合對應具體場景與小眾摩擦，自帶差異化）</strong></td>
+              </tr>
+              <tr>
+                <td><strong>可行性與落地性</strong></td>
+                <td>常是空泛口號（例如「善用社群口碑行銷」）</td>
+                <td><strong>載體、對象與觸發點已經鎖死，產出直接是具體產品/活動規格</strong></td>
+              </tr>
+              <tr>
+                <td><strong>最適合的使用時機</strong></td>
+                <td>完全不熟某領域、只想快速掃盲常見名詞</td>
+                <td><strong>企劃卡關、做個人小工具、找差異化切角、破除同溫層思維</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 style="margin-top: 1.35rem;">Step-by-step 四步驟落地「形態學跨界發想工作流」</h3>
+        <ul class="step-list">
+          <li class="step-item">
+            <div class="step-num">1</div>
+            <div>
+              <strong>第一步：先寫「俗套黑名單（Anti-Cliché Ban List）」堵住安全出口：</strong>
+              在要求 AI 發想之前，直接自己先寫或叫它先列出「這個題目下最常被講爛的 5 個答案」，接著明文規定：<code>以下類別與關鍵字全面禁止出現</code>。把平均區的大門關上，模型才會開始往邊緣找解法。
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">2</div>
+            <div>
+              <strong>第二步：把題目拆成 4 條「正交維度軸（4×4 Matrix）」：</strong>
+              不要叫 AI 直接想點子，先叫它幫你建一張 4 欄的積木表，每欄列 4 個<strong>具體且偏冷門</strong>的選項：
+              <br>• <strong>軸 A（微觀場景）</strong>：例如「高鐵通勤 15 分鐘」、「剛開完跨部門吵架會議後」、「月底對帳前一天」
+              <br>• <strong>軸 B（核心摩擦）</strong>：例如「怕問同事顯得外行」、「資料散在 4 個群組截圖」、「英文報價單看不懂隱藏費用」
+              <br>• <strong>軸 C（極簡載體）</strong>：例如「單檔離線 HTML」、「LINE 語音轉文字卡片」、「瀏覽器右鍵選單」
+              <br>• <strong>軸 D（反常規機制）</strong>：例如「只給 3 題選擇題不准打字」、「自動毀滅的一次性連結」、「反向挑錯而非給建議」
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">3</div>
+            <div>
+              <strong>第三步：抽籤「強制正交碰撞（Forced Collision）」生成 3 組異質方案：</strong>
+              人手點名或請 AI 隨機抽取 3 組不重複的座標（例如 <code>[A2 + B4 + C1 + D3]</code>），強制要求它把這 4 個看似無關的元件拼成一個「真正解決問題的具體做法」。你會驚訝地發現，這種強制拼接往往能生出令人眼睛一亮的產品切角！
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">4</div>
+            <div>
+              <strong>第四步：用「小團隊優勢 ＋ 48 小時冒煙測試」做最後過濾：</strong>
+              好看但不切實際的拼圖必須淘汰。要求 AI 為每個碰撞方案補上兩欄驗收：<strong>「為什麼大公司懶得做這個小縫隙？」</strong>（確認不是跟巨頭硬碰硬），以及<strong>「不寫程式或只花半天，明天怎麼做一個假門／表單來測出有沒有人真的買單？」</strong>。
+            </div>
+          </li>
+        </ul>
+
+        <div class="pro-tip">
+          <strong>📌 進階技巧｜「跨界移植軸」效果更強：</strong><br>
+          你也可以在矩陣裡多加第 5 條軸線——<strong>「借鏡他山之石（Cross-Industry Mechanic）」</strong>，填入如「醫療檢傷分類（紅黃綠燈）」、「機場塔台起降單」、「健身房組間休息計時器」、「遊戲新手村任務鎖」。把其他行業成熟的機制搬到你的工作流裡，創意含金量立刻翻倍！
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Deep Dive 2 -->
+    <section class="section">
+      <div class="section-header">
+        <span>🩺</span>
+        <h2>今日實戰主題二：別讓自動化腳本「無聲死掉」！AI 工作流可觀測性 × 防靜默失敗（Heartbeat ＋ 體檢表）指南</h2>
+      </div>
+
+      <div class="card">
+        <h3>自動化腳本最可怕的不是「報錯當機」，而是「亮綠燈卻什麼都沒做」</h3>
+        <p>
+          當你學會用 Python、Google Apps Script、GitHub Actions 或本機排程打造「每日自動抓新聞摘要」、「每週整理發票並發通知」的 AI 小工具後，真正的挑戰才剛開始。實務上 70% 的自動化災難都不是明顯的程式當機，而是<strong>「靜默失敗（Silent Failure）」</strong>：
+        </p>
+        <p>
+          例如：目標網站改了版面，爬蟲只抓到 <code>0</code> 筆資料卻順順跑完結束；AI 模型因為某個冷門字元回傳空物件，腳本寫入空白報表還回傳 Exit Code 0；或是筆電休眠、GitHub Actions 超過 60 天未 commit 被自動停用排程，<strong>根本沒有跑起來</strong>——當系統根本沒啟動時，寫在程式裡的 <code>try / except</code> 發信警報也完全不會觸發！
+        </p>
+
+        <div class="pain-point">
+          <strong>💡 一句話痛點破解：</strong> 傳統的「出錯才發警報」抓不到「根本沒啟動」和「抓到 0 筆當成沒事」；你需要的是一張<strong>「每次必寫的結構化體檢表」</strong>，加上一個<strong>「沒收到平安訊號就主動敲警鐘的 Dead-Man's Switch 心跳監視器」</strong>！
+        </div>
+
+        <!-- Mermaid Diagram 2 -->
+        <div class="diagram-box">
+          <pre class="mermaid">
+flowchart TD
+    Cron["⏰ 每日定時排程觸發\n(本機 Cron / GAS / GitHub Actions)"] --> Task["🤖 執行 AI 抓取與整理任務\n累計讀取數、成功數、錯誤明細與花費"]
+    Task --> Summary["📋 finally 區塊：強制寫入 Run Summary\n(run_log.jsonl 留存單次體檢紀錄)"]
+    Summary --> Guard{"🩺 Sanity Check 業務體檢\n讀取筆數 == 0 或 失敗率 > 20%？"}
+    Guard -- "異常 / 疑似靜默失敗" --> Digest["🚨 觸發 Error Digest 濃縮通報\n合併錯誤樣本成 1 則 LINE/TG/Email 通知"]
+    Guard -- "健康通過" --> Ping["💓 發送 Heartbeat Ping\n告知外部監視器：今日任務確實活著且正常"]
+    Ping --> Timer{"⏳ 外部心跳監視器 (Healthchecks.io)\n超過 26 小時未收到 Ping？"}
+    Timer -- "逾時未報到 (機器關機/排程停擺)" --> DeadAlert["🔔 發出「斷線失聯警報」\n提醒人類檢查排程是否已死！"]
+    Timer -- "按時報到" --> Safe["✅ 系統綠燈，安心過一天"]
+          </pre>
+          <div class="diagram-caption">圖 2：結合「業務體檢斷言 + 濃縮錯誤摘要 + 外部反向心跳」的三層防靜默失敗可觀測架構</div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>自動化失靈類型</th>
+                <th>為什麼傳統 <code>try / except</code> 抓不到？</th>
+                <th>防靜默失敗監控對策</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. 零筆空跑陷阱</strong><br>（網頁改版／權限過期）</td>
+                <td>迴圈跑 0 次不算語法錯誤，程式優雅地正常結束（Exit 0）</td>
+                <td><strong>業務數量斷言（Sanity Check）</strong>：明確檢查 <code>fetched == 0</code> 或產出字數異常過短即報警</td>
+              </tr>
+              <tr>
+                <td><strong>2. 品質漂移劣化</strong><br>（AI 格式跑掉／瘋狂重試）</td>
+                <td>API 沒斷線但回傳半殘文字，或單筆失敗率飆高卻被 <code>pass</code> 吞掉</td>
+                <td><strong>結構化體檢表（JSONL Run Summary）</strong>：記錄失敗率與 Token 耗用，門檻超標亮黃紅燈</td>
+              </tr>
+              <tr>
+                <td><strong>3. 排程根本沒啟動</strong><br>（電腦關機／GitHub 停用）</td>
+                <td>程式根本沒執行，裡面的任何錯誤通知程式碼都沒機會跑</td>
+                <td><strong>Dead-Man's Switch 反向心跳</strong>：健康跑完才 Ping 外部監視器，沒按時敲門就發警報</td>
+              </tr>
+              <tr>
+                <td><strong>4. 警報轟炸麻痺</strong><br>（迴圈內狂發 100 封通知）</td>
+                <td>半夜 API 短暫抖動 5 分鐘，手機被 100 則通知洗爆，隔天直接把通知關靜音</td>
+                <td><strong>Error Digest 單次濃縮通報</strong>：跑完後只發 1 則摘要卡片（總數 ＋ 前 3 筆原因分類）</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 style="margin-top: 1.35rem;">Step-by-step 四步驟為你的 AI 腳本裝上「不死黑盒子」</h3>
+        <ul class="step-list">
+          <li class="step-item">
+            <div class="step-num">1</div>
+            <div>
+              <strong>第一步：替每個腳本建一張「10 欄體檢單（Run Summary JSONL）」：</strong>
+              不要只用雜亂的 <code>print("完成")</code>！在程式開頭建一個字典計數器 <code>stats = {"fetched": 0, "ok": 0, "failed": 0, "tokens": 0, "errors": []}</code>，並在最外層用 <code>try ... finally</code> 保證無論中途發生什麼意外，最後都會往 <code>logs/runs.jsonl</code> 追加一列標準 JSON。兩週後你只要打開這個檔案，就能一眼看出哪天成本暴增或成功率下滑。
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">2</div>
+            <div>
+              <strong>第二步：加上「業務常識護欄（Sanity Guardrails）」封殺零筆假綠燈：</strong>
+              在程式結尾放兩道最簡單的常識關卡：第一，如果你抓新聞或報表平常每天都有 5～30 筆，今天卻出現 <code>fetched == 0</code>（且非假日特例），絕對不能靜悄悄結束，直接標記 <code>status = "SUSPECT_EMPTY"</code>；第二，若 <code>failed / max(fetched, 1) &gt; 0.2</code>（失敗率超過兩成），強制視為異常，避免只靠部分資料產出誤導性的總結。
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">3</div>
+            <div>
+              <strong>第三步：接上免費「Dead-Man's Switch 心跳監視器」（5 分鐘搞定）：</strong>
+              註冊免費的 <strong>Healthchecks.io</strong>（個人免費方案可監控高達 20 個自動化排程，支援 Email / Telegram / Discord / Slack 通知）。它會給你一串專屬網址（例如 <code>https://hc-ping.com/你的-uuid</code>）。設定規則為「每 24 小時報到一次、寬限 2 小時」，並且<strong>只有在程式通過第二步體檢完全健康時，最後才發送一個 HTTP GET 到這串網址</strong>。只要哪天沒人敲門，第 26 小時你的手機就會立刻收到失聯警報！
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">4</div>
+            <div>
+              <strong>第四步：改成「單則 Error Digest」＋ 餵給 AI 快速診斷：</strong>
+              把錯誤收集進 <code>stats["errors"]</code> 陣列裡（只留錯誤類型、發生步驟與前 120 字截斷訊息，<strong>記得去敏別把 API Key 寫進日誌</strong>）。若本次執行為異常狀態，最後統一發送<strong>唯一 1 則摘要卡片</strong>（含：日期、讀取/成功/失敗比、前 3 條不重複錯誤）。當你收到這則體檢 JSON 時，直接複製貼給 AI：「這是我自動化腳本的體檢紀錄，幫我判斷是網頁改版、限流還是格式飄移」，30 秒就能精準修好！
+            </div>
+          </li>
+        </ul>
+
+        <div class="pro-tip">
+          <strong>📌 給剛入門朋友的超簡化起步法：</strong><br>
+          如果你目前只用 <strong>Google Apps Script（GAS）</strong> 或單支 Python 小腳本，還不想設定太多工具，可以先從最輕量的兩行做起：在腳本最後一行加上 <code>if (fetchedCount === 0) sendAlert("今日抓到 0 筆，請檢查！")</code>，並對外部服務補上一行 <code>urllib.request.urlopen(HEARTBEAT_URL, timeout=5)</code>——只要這兩行到位，你的自動化可靠度馬上超越 90% 的業餘腳本！
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Micro-Action & Prompt -->
+    <section class="section">
+      <div class="section-header">
+        <span>💡</span>
+        <h2>今日 5 分鐘實戰練習（Micro-Action）：雙模式「形態學破局發想器 ＆ 防靜默失敗體檢升級包」</h2>
+      </div>
+
+      <div class="card">
+        <h3>二選一立刻開跑：5 分鐘逼出差異化點子，或替現有腳本裝上斷線心跳！</h3>
+        <p>
+          點擊右上角複製下方模板，依你今天手邊的需求保留 <strong>模式 A（Morphological Box 形態學跨界發想器）</strong> 或 <strong>模式 B（自動化腳本防靜默失敗體檢升級包）</strong>，貼入 ChatGPT、Claude、Gemini 或 Cursor 即可馬上實戰：
+        </p>
+
+        <div class="code-wrapper">
+          <button class="copy-btn" onclick="copyPrompt(this)">📋 複製 Prompt</button>
+          <pre id="dailyPrompt">【任務模式選擇】（請依實際需求保留「模式 A」或「模式 B」）
+
+=== 模式 A：Morphological Box 形態學跨界破局發想器 ===
+你現在是一位擅長「第一性原理」與「Morphological Box（形態學矩陣）」的產品策略與創意總監。
+請協助我針對下方的目標主題進行發想，**嚴格禁止**吐出網路上最常見的陳腔濫調安全牌！
+
+&lt;brainstorm_target&gt;
+[在此填入你的題目，例如：「想做一個給忙碌上班族用的 AI 小工具」、「想替我們公司的 B2B 產品設計一個低成本獲客企劃」或「想規劃一個週五下班後的微型自動化副業」]
+&lt;/brainstorm_target&gt;
+
+【請嚴格依以下 4 步執行（繁體中文）】
+1. **先立俗套黑名單（Anti-Cliché Ban List）**：
+   - 先主動列出這個題目下「全網最俗套、大家聽到就想睡的 5 個標準答案」，並宣告本次發想**全面禁止出現這 5 類點子**。
+2. **建構 4×4 形態學矩陣（Morphological Box）**：
+   - 將題目拆解為 4 條正交維度軸：`[軸1：微觀高壓場景]`、`[軸2：具體隱形摩擦]`、`[軸3：極簡交付載體]`、`[軸4：反常規互動/機制]`。
+   - 用 Markdown 表格為每一軸列出 4 個**非主流但真實存在**的具體選項（編號 A1~A4, B1~B4, C1~C4, D1~D4）。
+3. **強制正交跨界碰撞（3 組異質方案）**：
+   - 刻意挑選 3 組「座標完全不重疊」的跨象限組合（例如 `A2 + B4 + C1 + D3`），把它們組裝成 3 個具體、可執行的差異化方案。
+4. **現實過濾與 48 小時冒煙測試**：
+   - 每個方案都必須回答：(a) 為什麼大公司懶得做這個縫隙？ (b) 不寫複雜系統、48 小時內如何做一個零成本驗證實驗來確認有人願意用？
+
+--------------------------------------------------
+
+=== 模式 B：自動化腳本「防靜默失敗」體檢與心跳升級包 ===
+你是一位專精於「可觀測性（Observability）」與「防呆自動化維運」的資深工程師。
+我下面這段自動化腳本目前缺乏健康監控，我很擔心它哪天「抓到 0 筆資料卻亮綠燈結束」或「排程根本沒啟動卻沒人知道」。
+
+&lt;my_automation_script&gt;
+[在此貼上你的 Python / Google Apps Script / GitHub Actions 工作流程式碼]
+&lt;/my_automation_script&gt;
+
+【請為我加上以下 4 項防護改造（保留原有商業邏輯，並用繁體中文註解說明）】
+1. **RunSummary 結構化體檢表**：
+   - 設計一個執行計數物件（記錄 `run_at`、`fetched_count`、`success_count`、`failed_count`、`duration_sec`、`status` 與去敏後的 `errors` 樣本）。
+   - 用 `try ... finally` 保證無論正常結束或中途崩潰，都會寫入一筆單行 JSON 到 `logs/runs.jsonl`（若為 GAS 則寫入指定的工作表分頁）。
+2. **零筆陷阱與失敗率斷言（Sanity Check）**：
+   - 明確加入業務常識檢查：當「抓到 0 筆」或「失敗率超過 20%」時，將狀態標記為 `SUSPECT_EMPTY` 或 `DEGRADED`，絕對不要悄悄當作正常結束。
+3. **單則 Error Digest 濃縮通報**：
+   - 禁止在迴圈內每錯一筆就發一次通知！請改成跑完後只彙整成「唯一 1 則結構化摘要（含前 3 筆錯誤分類）」，預留 Telegram / LINE / Webhook 通知函式介面（並用環境變數讀取 Token，不可寫死）。
+4. **Dead-Man's Switch 反向心跳 Ping**：
+   - 在程式結尾「只有通過所有體檢、確認狀態為 OK」時，才發送一次附帶 `timeout=5` 的 HTTP GET 到環境變數 `HEARTBEAT_URL`（如 Healthchecks.io）；並附上 3 行設定教學，說明如何設定 26 小時未報到的斷線警報。
+</pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>政峰AI學習站 Daily AI Learning Hub • 為您量身打造的專屬知識庫</p>
+  </footer>
+
+  <script>
+    // Theme toggle with localStorage persistence
+
+    function applyPostViewMode(mode) {
+      const effective = (mode === 'auto')
+        ? (window.innerWidth <= 820 ? 'mobile' : 'desktop')
+        : mode;
+      document.documentElement.setAttribute('data-view-mode', effective);
+      const vBtn = document.getElementById('viewModeToggle');
+      if (vBtn) {
+        vBtn.innerHTML = effective === 'mobile' ? '💻 電腦版' : '📱 手機版';
+      }
+    }
+
+    function togglePostViewMode() {
+      const cur = document.documentElement.getAttribute('data-view-mode') || 'desktop';
+      const next = cur === 'mobile' ? 'desktop' : 'mobile';
+      localStorage.setItem('ai-hub-view-mode', next);
+      applyPostViewMode(next);
+    }
+
+    function applyTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      localStorage.setItem('ai-hub-theme', theme);
+      const btn = document.getElementById('themeToggle');
+      if (btn) {
+        btn.innerHTML = theme === 'dark' ? '☀️ 切換淺色' : '🌙 切換深色';
+      }
+    }
+
+    function toggleTheme() {
+      const current = document.documentElement.getAttribute('data-theme') || 'dark';
+      const next = current === 'dark' ? 'light' : 'dark';
+      applyTheme(next);
+    }
+
+    // Initialize saved theme (default dark) & detect if inside index.html iframe
+    (function () {
+      const saved = localStorage.getItem('ai-hub-theme') || 'dark';
+      applyTheme(saved);
+      applyPostViewMode('auto');
+      window.addEventListener('resize', () => applyPostViewMode('auto'));
+      if (window.self !== window.top) {
+        const nav = document.getElementById('postNavbar');
+        if (nav) nav.style.display = 'none';
+      }
+      window.addEventListener('storage', (e) => {
+        if (e.key === 'ai-hub-theme' && e.newValue) {
+          applyTheme(e.newValue);
+        }
+        if (e.key === 'ai-hub-view-mode' && e.newValue) {
+          applyPostViewMode(e.newValue);
+        }
+      });
+    })();
+
+    // Copy Prompt helper
+    function copyPrompt(btn) {
+      const text = document.getElementById('dailyPrompt').innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        const original = btn.innerHTML;
+        btn.innerHTML = '✅ 已複製！';
+        setTimeout(() => { btn.innerHTML = original; }, 2000);
+      });
+    }
+  </script>
+</body>
+</html>
