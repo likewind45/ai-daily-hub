@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>2026-12-22｜政峰AI學習站 Daily AI Learning Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script type="module">
+    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+    window.mermaid = mermaid;
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: document.documentElement.getAttribute('data-theme') === 'light' ? 'default' : 'dark',
+      securityLevel: 'loose',
+      fontFamily: '"Noto Sans TC", "Inter", sans-serif'
+    });
+  </script>
+  <style>
+    :root[data-theme="dark"] {
+      --bg-primary: #0b0f19;
+      --bg-secondary: #111827;
+      --bg-card: #161f33;
+      --bg-card-hover: #1e2942;
+      --bg-code: #090d16;
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --border-color: #1e293b;
+      --accent-primary: #38bdf8;
+      --accent-secondary: #818cf8;
+      --accent-emerald: #34d399;
+      --accent-amber: #fbbf24;
+      --accent-rose: #fb7185;
+      --badge-bg: rgba(56, 189, 248, 0.12);
+      --shadow-card: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+    }
+
+    :root[data-theme="light"] {
+      --bg-primary: #f8fafc;
+      --bg-secondary: #ffffff;
+      --bg-card: #ffffff;
+      --bg-card-hover: #f1f5f9;
+      --bg-code: #0f172a;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --border-color: #e2e8f0;
+      --accent-primary: #0284c7;
+      --accent-secondary: #4f46e5;
+      --accent-emerald: #059669;
+      --accent-amber: #d97706;
+      --accent-rose: #e11d48;
+      --badge-bg: rgba(2, 132, 199, 0.1);
+      --shadow-card: 0 8px 24px -6px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Noto Sans TC', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.75;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* Top Navigation */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--bg-secondary);
+      border-bottom: 1px solid var(--border-color);
+      padding: 0.85rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      backdrop-filter: blur(12px);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: var(--text-primary);
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      padding: 0.45rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: all 0.2s ease;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent-primary);
+      color: var(--accent-primary);
+      background: var(--badge-bg);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 2.2rem 1.5rem 4rem;
+    }
+
+    /* Hero Banner */
+    .hero {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.12), rgba(129, 140, 248, 0.12));
+      border: 1px solid var(--border-color);
+      border-radius: 18px;
+      padding: 2rem 2.2rem;
+      margin-bottom: 2.2rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .badge {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.28rem 0.75rem;
+      border-radius: 999px;
+      background: var(--badge-bg);
+      color: var(--accent-primary);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+    }
+
+    .badge.topic {
+      background: rgba(129, 140, 248, 0.14);
+      color: var(--accent-secondary);
+      border-color: rgba(129, 140, 248, 0.3);
+    }
+
+    .badge.level {
+      background: rgba(52, 211, 153, 0.14);
+      color: var(--accent-emerald);
+      border-color: rgba(52, 211, 153, 0.3);
+    }
+
+    .hero h1 {
+      font-size: 1.85rem;
+      line-height: 1.35;
+      margin-bottom: 0.75rem;
+      letter-spacing: -0.01em;
+    }
+
+    .hero p {
+      color: var(--text-secondary);
+      font-size: 1.02rem;
+    }
+
+    /* Quick Summary Cards */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .kpi-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 1.2rem 1.35rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .kpi-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.35rem;
+    }
+
+    .kpi-value {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 0.25rem;
+    }
+
+    .kpi-sub {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    /* Section Styling */
+    .section {
+      margin-bottom: 2.8rem;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .section-header h2 {
+      font-size: 1.38rem;
+      font-weight: 700;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 1.65rem 1.85rem;
+      margin-bottom: 1.35rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.65rem;
+      color: var(--accent-primary);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .card p + p {
+      margin-top: 0.75rem;
+    }
+
+    .pain-point {
+      background: rgba(251, 191, 36, 0.1);
+      border-left: 4px solid var(--accent-amber);
+      padding: 0.85rem 1.1rem;
+      border-radius: 0 10px 10px 0;
+      margin: 0.9rem 0 1.2rem;
+      font-size: 0.95rem;
+    }
+
+    .pain-point strong {
+      color: var(--accent-amber);
+    }
+
+    .pro-tip {
+      background: rgba(52, 211, 153, 0.1);
+      border-left: 4px solid var(--accent-emerald);
+      padding: 0.9rem 1.15rem;
+      border-radius: 0 10px 10px 0;
+      margin-top: 1.25rem;
+      font-size: 0.94rem;
+    }
+
+    .pro-tip strong {
+      color: var(--accent-emerald);
+    }
+
+    .step-list {
+      list-style: none;
+      display: grid;
+      gap: 0.85rem;
+      margin-top: 1rem;
+    }
+
+    .step-item {
+      display: flex;
+      gap: 0.9rem;
+      align-items: flex-start;
+      background: var(--bg-secondary);
+      padding: 0.95rem 1.15rem;
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+    }
+
+    .step-num {
+      background: var(--accent-primary);
+      color: #0b0f19;
+      font-weight: 700;
+      font-size: 0.82rem;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 0.15rem;
+    }
+
+    code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.84em;
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--accent-primary);
+      padding: 0.12rem 0.38rem;
+      border-radius: 5px;
+    }
+
+    /* Comparison Table */
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 1rem;
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+      background: var(--bg-secondary);
+    }
+
+    th, td {
+      padding: 0.85rem 1rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    th {
+      background: rgba(56, 189, 248, 0.08);
+      color: var(--accent-primary);
+      font-weight: 600;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Diagram Container */
+    .diagram-box {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 1.5rem;
+      margin: 1.1rem 0;
+      overflow-x: auto;
+      text-align: center;
+    }
+
+    .diagram-caption {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-top: 0.65rem;
+      text-align: center;
+    }
+
+    /* Code / Prompt Box */
+    .code-wrapper {
+      position: relative;
+      margin-top: 1rem;
+    }
+
+    pre {
+      background: var(--bg-code);
+      color: #e2e8f0;
+      padding: 1.25rem 1.35rem;
+      border-radius: 12px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.88rem;
+      line-height: 1.65;
+      overflow-x: auto;
+      border: 1px solid var(--border-color);
+      white-space: pre-wrap;
+    }
+
+    .copy-btn {
+      position: absolute;
+      top: 0.75rem;
+      right: 0.75rem;
+      background: rgba(255, 255, 255, 0.1);
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 0.35rem 0.75rem;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .copy-btn:hover {
+      background: var(--accent-primary);
+      color: #0b0f19;
+      border-color: var(--accent-primary);
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+      border-top: 1px solid var(--border-color);
+      margin-top: 3rem;
+    }
+
+    @media (max-width: 640px) {
+      .hero h1 {
+        font-size: 1.45rem;
+      }
+      .card {
+        padding: 1.25rem;
+      }
+    }
+
+    /* Mobile & Device Viewport Override Support (iPhone 15: 393px, iPhone 15 Pro Max: 430px) */
+    html[data-view-mode="mobile"] body {
+      font-size: 15px;
+      line-height: 1.68;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    html[data-view-mode="mobile"] .navbar {
+      padding: 0.65rem 0.95rem;
+      padding-top: max(0.65rem, env(safe-area-inset-top));
+    }
+
+    html[data-view-mode="mobile"] .brand {
+      font-size: 0.96rem;
+      gap: 0.5rem;
+    }
+
+    html[data-view-mode="mobile"] .brand-icon {
+      width: 28px;
+      height: 28px;
+      font-size: 0.8rem;
+    }
+
+    html[data-view-mode="mobile"] .btn-outline {
+      padding: 0.35rem 0.65rem;
+      font-size: 0.78rem;
+    }
+
+    html[data-view-mode="mobile"] .container {
+      padding: 1.1rem 0.95rem 3.5rem;
+    }
+
+    html[data-view-mode="mobile"] .hero {
+      padding: 1.25rem 1.15rem;
+      border-radius: 14px;
+      margin-bottom: 1.35rem;
+    }
+
+    html[data-view-mode="mobile"] .hero h1 {
+      font-size: 1.32rem;
+      line-height: 1.4;
+    }
+
+    html[data-view-mode="mobile"] .hero p {
+      font-size: 0.92rem;
+    }
+
+    html[data-view-mode="mobile"] .kpi-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.65rem;
+      margin-bottom: 1.65rem;
+    }
+
+    html[data-view-mode="mobile"] .kpi-card {
+      padding: 0.85rem 0.9rem;
+      border-radius: 12px;
+    }
+
+    html[data-view-mode="mobile"] .kpi-value {
+      font-size: 0.96rem;
+    }
+
+    html[data-view-mode="mobile"] .kpi-sub {
+      font-size: 0.76rem;
+      line-height: 1.4;
+    }
+
+    html[data-view-mode="mobile"] .section-header h2 {
+      font-size: 1.15rem;
+      line-height: 1.38;
+    }
+
+    html[data-view-mode="mobile"] .card {
+      padding: 1.15rem 1.05rem;
+      border-radius: 14px;
+    }
+
+    html[data-view-mode="mobile"] .card h3 {
+      font-size: 1.05rem;
+    }
+
+    html[data-view-mode="mobile"] .step-item {
+      padding: 0.8rem 0.9rem;
+      gap: 0.7rem;
+      font-size: 0.9rem;
+    }
+
+    html[data-view-mode="mobile"] .diagram-box {
+      padding: 0.85rem 0.5rem;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    html[data-view-mode="mobile"] pre {
+      font-size: 0.8rem;
+      padding: 2.3rem 0.9rem 1rem;
+    }
+
+    html[data-view-mode="mobile"] .yt-grid {
+      grid-template-columns: 1fr;
+      gap: 1.1rem;
+    }
+
+    @media (max-width: 640px) {
+      .navbar {
+        padding: 0.65rem 0.95rem;
+        padding-top: max(0.65rem, env(safe-area-inset-top));
+      }
+      .container {
+        padding: 1.1rem 0.95rem 3.5rem;
+      }
+      .hero {
+        padding: 1.25rem 1.15rem;
+      }
+      .hero h1 {
+        font-size: 1.32rem;
+      }
+      .kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.65rem;
+      }
+      .card {
+        padding: 1.15rem 1.05rem;
+      }
+      .yt-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation (Automatically hidden when embedded inside index.html iframe) -->
+  <nav class="navbar" id="postNavbar">
+    <a href="../index.html" target="_top" class="brand">
+      <div class="brand-icon">AI</div>
+      <span>政峰AI學習站</span>
+    </a>
+    <div class="nav-actions">
+      <a href="../index.html" target="_top" class="btn-outline" id="backToHubBtn">📚 歷史學習入口</a>
+      <button class="btn-outline" id="themeToggle" onclick="toggleTheme()">☀️ 切換淺色</button>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- Hero Header -->
+    <header class="hero">
+      <div class="hero-meta">
+        <span class="badge">📅 2026-12-22（週二）</span>
+        <span class="badge level">🎯 入門至進階：跨受眾溝通 × 前端設計系統</span>
+        <span class="badge topic">🎨 分層轉譯 ＆ Vibe Coding 視覺鎖定</span>
+      </div>
+      <h1>別再讓 AI 寫出「人人都不想看的同套說詞」，也別讓 Vibe Coding 網站長成「拼裝車」！Audience-Lens 跨受眾轉譯矩陣 ＆「Design Token 設計契約」實戰流</h1>
+      <p>
+        今天聚焦職場與開發中最容易「做對事卻溝通失敗」的兩大場景：第一，同一件專案進度或技術事故，交給 AI 改寫成「老闆版、同事版、客戶版」時，結果卻只是換個稱呼的同一段黑話，甚至不小心把內部底線漏給客戶；第二，用 AI 做網頁小工具或系統時，昨天寫的首頁與今天加的設定頁風格完全打架，充滿濃濃的「AI 紫色漸層拼貼感」。學會這兩套架構，讓你的 AI 溝通精準到位、介面一秒變專業設計系統！
+      </p>
+    </header>
+
+    <!-- Quick KPI Overview -->
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">主題一核心心法</div>
+        <div class="kpi-value">Audience-Lens Matrix</div>
+        <div class="kpi-sub">單一事實底座 ＋ 機密隔離線 ＋ 三受眾透鏡</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">主題二核心心法</div>
+        <div class="kpi-value">Design Token Contract</div>
+        <div class="kpi-sub">語意色票變數 ＋ 元件白名單 ＋ 禁寫死規則</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">適用場景與工具</div>
+        <div class="kpi-value">跨部門匯報 × 前端開發</div>
+        <div class="kpi-sub">ChatGPT / Claude / Gemini / Cursor / Claude Code</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">預估閱讀與實作</div>
+        <div class="kpi-value">12 分鐘閱讀 + 5 分鐘練習</div>
+        <div class="kpi-sub">內含 2 張架構流程圖 + 雙模式一鍵複製 Prompt</div>
+      </div>
+    </section>
+
+    <!-- Section 1: Deep Dive 1 -->
+    <section class="section">
+      <div class="section-header">
+        <span>🔭</span>
+        <h2>今日實戰主題一：一魚三吃不漏接！Audience-Lens 跨受眾分層轉譯矩陣</h2>
+      </div>
+
+      <div class="card">
+        <h3>為什麼叫 AI「幫我改寫給老闆和客戶看」，最後兩邊都看不懂或出事？</h3>
+        <p>
+          想像一個真實職場情境：系統昨晚因為第三方 API 限流延遲 2 小時，工程團隊已經修復並補上快取。你把這段技術筆記丟給 AI，請它「分別寫一封信給老闆、跨部門夥伴和客戶」。如果沒有給結構化規則，AI 往往只會把「API 限流」換個禮貌的開頭，結果出現三個慘案：
+        </p>
+        <p>
+          <strong>老闆版本</strong>埋在 400 字背景裡找不到「要不要加錢升級方案」的決策選項；<strong>同事版本</strong>少了「今天誰要重跑對帳」的具體動作；最危險的是<strong>客戶版本</strong>，AI 順手把「我們程式碼沒設好重試機制」或內部未定案的補償數字寫出去，直接引發公關風險！真正聰明的做法，是先建立<strong>「事實與機密雙層底座」</strong>，再透過三種獨立的「受眾透鏡（Audience Lens）」平行輸出並做一致性對帳。
+        </p>
+
+        <div class="pain-point">
+          <strong>💡 一句話痛點破解：</strong> 不要讓 AI 用同一份草稿「微調語氣」交差；先鎖定<strong>「不可變事實清單 ＋ 對外保密紅線」</strong>，再針對決策者、執行者、外部對象套用三套截然不同的資訊排序規則！
+        </div>
+
+        <!-- Mermaid Diagram 1 -->
+        <div class="diagram-box">
+          <pre class="mermaid">
+flowchart LR
+    Raw["📄 原始雜亂素材\n技術日誌 / 會議筆記 / 專案卡點"] --> Base["🧱 步驟 1：事實底座 Fact Ledger\n抽離確定數字、時間點與已確認原因"]
+    Base --> Gate{"🛡️ 步驟 2：機密與未定案隔離線\n標記 INTERNAL_ONLY 禁出現在外部版"}
+    Gate --> L1["👔 透鏡 A｜老闆/決策者\nBLUF 結論先行 ➔ 風險影響 ➔ 2 選 1 拍板"]
+    Gate --> L2["🛠️ 透鏡 B｜執行同事/跨部門\n影響範圍 ➔ 責任清單 ➔ 今日截止動作"]
+    Gate --> L3["🤝 透鏡 C｜客戶/終端用戶\nDe-Jargon 降維白話 ➔ 目前狀態 ➔ 下一步安心指引"]
+    L1 & L2 & L3 --> Audit["🔍 步驟 4：跨版本一致性稽核\n檢查三版日期、數字零衝突且無機密外洩"]
+          </pre>
+          <div class="diagram-caption">圖 1：從「單一事實底座」出發、經機密隔離再分流三種受眾並交叉稽核的轉譯架構</div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>受眾類型</th>
+                <th>這類讀者心裡真正想問的問題</th>
+                <th>禁止出現的踩雷寫法</th>
+                <th>AI 轉譯鎖定結構</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. 老闆 / 決策主管</strong><br>（黃金閱讀時間：30 秒）</td>
+                <td>「嚴重嗎？影響多少營收或時程？需要我批資源或拍板嗎？」</td>
+                <td>從頭講解技術細節、羅列過程苦勞、只報問題不給選項</td>
+                <td><strong>BLUF 結論 3 行</strong> ＋ 影響量化 ＋ 方案 A/B 利弊與建議勾選</td>
+              </tr>
+              <tr>
+                <td><strong>2. 執行同事 / 跨部門</strong><br>（關注協調與交接）</td>
+                <td>「跟我手上的工作有什麼關係？我今天幾點前要配合做什麼？」</td>
+                <td>只講抽象目標、沒寫負責人（Owner）與明確截止時間</td>
+                <td><strong>現況一句話</strong> ＋ <code>[對象 / 動作 / 期限]</code> 三欄待辦表 ＋ 依賴卡點</td>
+              </tr>
+              <tr>
+                <td><strong>3. 客戶 / 非技術用戶</strong><br>（關注信任與影響）</td>
+                <td>「我的資料安全嗎？服務恢復了沒？我需要做什麼操作？」</td>
+                <td>出現 API、Token、重試佇列等黑話，或洩漏內部歸咎細節</td>
+                <td><strong>零術語白話翻譯</strong> ＋ 受影響範圍與恢復狀態 ＋ 單一清楚行動／客服窗口</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 style="margin-top: 1.35rem;">Step-by-step 四步驟落地「Audience-Lens 跨受眾轉譯法」</h3>
+        <ul class="step-list">
+          <li class="step-item">
+            <div class="step-num">1</div>
+            <div>
+              <strong>第一步：先萃取出「Fact Ledger 不可變事實底座」：</strong>
+              把原始筆記貼給 AI 後，先不要寫信！要求它列出一張 5～8 行的事實清單（包含：已確認數字、時間點、影響人數／金額），並明文規定：<code>以下三個受眾版本都只能引用這張清單裡的事實，嚴禁各自腦補新數字或承諾</code>。
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">2</div>
+            <div>
+              <strong>第二步：劃出「Redaction Boundary 對外隔離紅線」：</strong>
+              請 AI 把底座事實分成兩類：<code>[PUBLIC_SAFE 可對外說明]</code> 與 <code>[INTERNAL_ONLY 僅限內部]</code>（例如：內部廠商違約金額、尚未批核的補償金、哪位同仁操作失誤、底層架構名稱）。只要標記為 <code>INTERNAL_ONLY</code> 的內容，客戶版若出現半個字就算失敗。
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">3</div>
+            <div>
+              <strong>第三步：套用「De-Jargonizer 術語降維鏡」重寫外部版本：</strong>
+              不要只下指令「語氣親切一點」，而是要求 AI 列出「原文中所有非專業人士看不懂的 3～5 個詞彙」，並強迫用生活化類比替換（例如把「API Rate Limit 觸發排隊」改譯為「瞬間湧入大量查詢導致系統自動分流排隊」），同時把重點放在<strong>對方現在該做什麼</strong>。
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">4</div>
+            <div>
+              <strong>第四步：執行「Cross-Version Consistency Audit 跨版稽核」：</strong>
+              在輸出最末尾加上一段強制自檢表：讓 AI 自己比對老闆版、同事版與客戶版的<strong>恢復時間、影響範圍、關鍵數字</strong>是否 100% 一致，並打勾確認客戶版沒有漏出任何 <code>INTERNAL_ONLY</code> 資訊。這一步只要多 5 秒，就能救回無數次跨部門誤會！
+            </div>
+          </li>
+        </ul>
+
+        <div class="pro-tip">
+          <strong>📌 進階技巧｜「黃金 15 秒高管摘要頭」：</strong><br>
+          如果是要發在 LINE、Slack 或 Email 給主管，可以要求 AI 在老闆版最上方強制加一個 <code>[30 秒手機快讀版]</code>：固定只用「<strong>現況一句話 / 影響一句話 / 需要您拍板（或無需處理）</strong>」三行呈現，主管在搭電梯時就能馬上回覆「同意方案 B」！
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Deep Dive 2 -->
+    <section class="section">
+      <div class="section-header">
+        <span>🎨</span>
+        <h2>今日實戰主題二：終結 AI 前端「視覺失憶症」！Design Token 設計契約 × 元件白名單實戰流</h2>
+      </div>
+
+      <div class="card">
+        <h3>為什麼用 Vibe Coding 做網站，第一頁跟第二頁長得像兩個完全不同的系統？</h3>
+        <p>
+          用 Cursor、Claude Code、Lovable、v0 或 ChatGPT 寫網頁工具時，大家一定看過所謂的<strong>「AI Slop 視覺拼貼病」</strong>：AI 很喜歡預設給你「藍紫霓虹漸層＋發光卡片陰影」，而且沒有記憶延續性——今天請它做「報表首頁」時卡片圓角是 <code>16px</code>、主色是天藍色；明天請它加「系統設定頁」時，它換了一個對話視窗，突然變成圓角 <code>6px</code> 的亮綠色按鈕，還把色碼 <code>#3b82f6</code> 硬寫（Hardcode）在 40 個檔案裡！
+        </p>
+        <p>
+          這個問題的根源，在於我們把視覺風格寫成「請做得現代簡約有質感」這種模糊形容詞，而不是給 AI 一份<strong>「機器可執行的設計契約（Design Token Contract）」</strong>。只要把顏色、字級、圓角與間距抽成一份不到 45 行的 <code>tokens.css</code>，搭配「元件白名單與禁寫死規範」，AI 產出的第 1 頁到第 50 頁就會高度一致！
+        </p>
+
+        <div class="pain-point">
+          <strong>💡 一句話痛點破解：</strong> 不要在每個 Prompt 裡重複描述「要用藍色卡片、要有深色模式」；先建好一份<strong>「三層語意 Design Token 檔案 ＋ 元件白名單」</strong>寫進專案憲法裡，叫 AI <strong>嚴禁發明新色碼、只能引用既定變數</strong>！
+        </div>
+
+        <!-- Mermaid Diagram 2 -->
+        <div class="diagram-box">
+          <pre class="mermaid">
+flowchart TD
+    Mood["🎯 步驟 1：選定單一參考基準\n確定品牌主色、字體與亮暗雙主題"] --> Token["📐 步驟 2：產出 tokens.css 設計契約\n語意色票 + 4px 間距尺規 + 字階與圓角"]
+    Token --> Allow["🧩 步驟 3：建立元件白名單\n只許複用 Card / Button / Badge / Table"]
+    Allow --> Build["🤖 步驟 4：AI 生成新頁面 / 新功能\n強制只呼叫 var(--bg-card) 等 Token 變數"]
+    Build --> Lint{"🔍 步驟 5：自動化契約安檢\n掃描是否偷寫死 #Hex 色碼或自創風格？"}
+    Lint -- "發現寫死色碼 / 漸層違規" --> Fix["♻️ 退回改用 Token 變數"]
+    Fix --> Lint
+    Lint -- "零違規 + 亮暗雙模式正常" --> Ship["✅ 風格 100% 一致的系統上線"]
+          </pre>
+          <div class="diagram-caption">圖 2：以「Design Token 契約 ＋ 元件白名單 ＋ 防寫死掃描」杜絕 AI 前端視覺失憶的開發閉環</div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>開發寫法對比</th>
+                <th>傳統自由發揮 Prompt<br>（「幫我做一個好看的設定頁面」）</th>
+                <th>Design Token 設計契約流<br>（「嚴格引用 tokens.css 與元件白名單」）</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>色彩管理方式</strong></td>
+                <td>每個檔案寫死 <code>#38bdf8</code>、<code>#1e293b</code>，改色要全站搜尋替換</td>
+                <td><strong>只准使用語意變數</strong>（如 <code>--bg-surface</code>、<code>--accent-primary</code>），一鍵全域換膚</td>
+              </tr>
+              <tr>
+                <td><strong>亮／暗雙主題切換</strong></td>
+                <td>新加的頁面常常忘了寫淺色樣式，切換後出現黑底黑字</td>
+                <td><strong>主色與文字全綁定主題根節點</strong>，新元件天生自動支援雙模式</td>
+              </tr>
+              <tr>
+                <td><strong>多頁面風格一致性</strong></td>
+                <td>第 1 頁極簡扁平、第 3 頁變成賽博龐克漸層</td>
+                <td><strong>字級、間距與圓角鎖定尺規表</strong>，50 個頁面長得像同個設計團隊作品</td>
+              </tr>
+              <tr>
+                <td><strong>驗收檢查成本</strong></td>
+                <td>靠肉眼一頁一頁對齊，漏掉細節上線才被發現</td>
+                <td><strong>用單行 Grep 掃描 <code>#[0-9a-fA-F]</code></strong>，一秒抓出 AI 偷寫死的違規色碼</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 style="margin-top: 1.35rem;">Step-by-step 四步驟建立你的 AI「零視覺失憶」設計系統</h3>
+        <ul class="step-list">
+          <li class="step-item">
+            <div class="step-num">1</div>
+            <div>
+              <strong>第一步：區分「基礎色票」與「語意變數（Semantic Tokens）」：</strong>
+              千萬別在程式碼裡命名 <code>--sky-blue</code>！要改用<strong>用途語意</strong>命名：背景層級用 <code>--bg-canvas</code>（底層）、<code>--bg-surface</code>（卡片）、<code>--bg-elevated</code>（彈窗）；文字層級用 <code>--text-primary</code>、<code>--text-secondary</code>；互動主色用 <code>--accent-primary</code>；狀態色用 <code>--status-success / warning / danger</code>。這樣切換深淺色或換品牌主題時完全不用改元件結構。
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">2</div>
+            <div>
+              <strong>第二步：鎖定「4px 間距尺規」與「5 階字體大小」，封殺任意數字：</strong>
+              AI 最常破壞版面整潔的原因，就是這張卡片用 <code>padding: 19px</code>、隔壁用 <code>23px</code>。在設計契約裡明文規定：間距只許從 <code>4 / 8 / 12 / 16 / 24 / 32px</code> 六個刻度裡挑，圓角只許用 <code>8px（按鈕）/ 12px（表格）/ 16px（卡片）</code>，字體大小只留 5 個等級。尺度一收斂，畫面立刻出現專業的呼吸感！
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">3</div>
+            <div>
+              <strong>第三步：開一張「Component Allowlist 元件白名單」與「禁令清單」：</strong>
+              就像這座「政峰AI學習站」本身一樣，把整個網站會用到的積木明確列成白名單：<code>Hero 橫幅 / KPI 4 格卡 / 痛點黃條 / 步驟編號列 / 比較表 / 程式碼複製框</code>。同時寫死禁令：<code>禁止在一般內容卡片使用滿版霓虹漸層背景、禁止自行新增第 4 種按鈕樣式、手機版寬度 ≤ 820px 必須自動切換單欄與可捲動表格</code>。
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">4</div>
+            <div>
+              <strong>第四步：用「合約掃描安檢」抓出 AI 偷懶寫死的樣式：</strong>
+              每次 AI 寫完新頁面，只要在終端機跑一句檢查指令（或請 AI 自檢）：「檢查新增的 CSS / HTML 裡是否出現除了 <code>tokens.css</code> 之外的任何 <code>#Hex</code> 色碼或寫死像素陰影」。只要掃出 0 個硬編碼例外，就代表這個新頁面已經 100% 納入你的設計系統管理！
+            </div>
+          </li>
+        </ul>
+
+        <div class="pro-tip">
+          <strong>📌 給非工程師與 Vibe Coding 玩家的超簡單用法：</strong><br>
+          如果你平常是用 <strong>單一 HTML 檔案（Single-File App）</strong> 或 <strong>Lovable / Claude Artifacts</strong> 做工具，還沒有分檔案結構，只要把你最喜歡的那一頁開頭的 <code>:root { ... }</code> 變數區塊直接複製下來，存成一段固定的「視覺護照」，每次開新對話就先貼這段並加一句：<code>所有樣式只能呼叫上方 :root 變數，嚴禁寫死色碼</code>，就能立刻鎖住全系列工具的統一質感！
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Micro-Action & Prompt -->
+    <section class="section">
+      <div class="section-header">
+        <span>💡</span>
+        <h2>今日 5 分鐘實戰練習（Micro-Action）：雙模式「跨受眾轉譯引擎 ＆ Design Token 契約生成器」</h2>
+      </div>
+
+      <div class="card">
+        <h3>二選一立刻開跑：5 分鐘搞定三方匯報，或鎖死 AI 前端的專業設計系統！</h3>
+        <p>
+          點擊右上角複製下方模板，依你今天手邊的需求保留 <strong>模式 A（Audience-Lens 跨受眾三版本轉譯器）</strong> 或 <strong>模式 B（Design Token 設計契約與元件白名單生成器）</strong>，貼入 ChatGPT、Claude、Gemini 或 Cursor 即可馬上實戰：
+        </p>
+
+        <div class="code-wrapper">
+          <button class="copy-btn" onclick="copyPrompt(this)">📋 複製 Prompt</button>
+          <pre id="dailyPrompt">【任務模式選擇】（請依實際需求保留「模式 A」或「模式 B」）
+
+=== 模式 A：Audience-Lens 跨受眾分層轉譯矩陣 ===
+你現在是一位兼具「高階商業溝通」與「資訊安全邊界意識」的跨部門溝通架構師。
+請根據下方我提供的原始素材，透過「單一事實底座 ＋ 機密隔離線 ＋ 三受眾透鏡」架構，產出三個高度精準且彼此數據一致的溝通版本（繁體中文）。
+
+&lt;raw_source&gt;
+[在此貼上你的原始技術筆記、系統狀況、專案進度或會議雜亂紀錄]
+&lt;/raw_source&gt;
+
+&lt;internal_redlines&gt;
+[在此填入絕對不能讓外部客戶看到的內容，例如：內部疏失細節、未核准補償金額、供應商合約爭議；若無則填「請主動幫我識別潛在敏感項目」]
+&lt;/internal_redlines&gt;
+
+【請嚴格依以下 4 步輸出】
+1. **Fact Ledger（不可變事實底座）**：
+   - 先條列 5～8 條已確認的時間、數字與現況，並明確標記哪些項目屬於 `[INTERNAL_ONLY]`，哪些屬於 `[PUBLIC_SAFE]`。
+   - 後續三個版本嚴禁出現底座以外的腦補數字或未定承諾。
+2. **三受眾透鏡平行輸出**：
+   - **版本 A｜給老闆/決策者（30 秒 BLUF 快讀版）**：限 180 字內，固定順序為「現況結論 ➔ 量化影響 ➔ 2 選 1 決策選項與建議」。
+   - **版本 B｜給執行同事/跨部門（行動對齊版）**：用 Markdown 表格呈現 `[負責對象 / 具體動作 / 截止時間 / 卡點]`。
+   - **版本 C｜給客戶/外部使用者（De-Jargon 安心版）**：先列出你替換掉的 3 個專業術語與白話譯法，再產出完全無技術黑話、不含任何 `[INTERNAL_ONLY]` 資訊的對外說明與下一步指引。
+3. **跨版本一致性稽核表（Consistency Audit）**：
+   - 用 3 個勾選項目自我檢查：三版本日期數字是否一致？客戶版是否零機密外洩？每版是否都有明確的下一步動作？
+
+--------------------------------------------------
+
+=== 模式 B：Design Token 設計契約與元件白名單生成器 ===
+你現在是一位專精於「Design Systems 設計系統工程」的資深前端架構師，任務是幫我的網頁專案徹底根治「AI 每次改版風格都跑掉、色碼寫死到處都是」的視覺拼貼病。
+
+&lt;project_context&gt;
+- 專案類型：[例如：內部營運儀表板 / 個人知識庫網站 / SaaS 設定後台]
+- 期望視覺氛圍：[例如：科技極簡深淺雙主題 / 溫暖紙感筆記本風格 / 高對比金融看板]
+- 核心主色偏好：[例如：天藍 #0284c7 搭配靛藍 #4f46e5，或請你依氛圍推薦 1 組主輔色]
+&lt;/project_context&gt;
+
+【請為我產出以下 4 份可直接放進專案的契約檔案】
+1. **`tokens.css`（三層語意設計契約，不超過 55 行）**：
+   - 必須同時包含 `:root[data-theme="dark"]` 與 `:root[data-theme="light"]`。
+   - 只准使用語意命名（`--bg-canvas` / `--bg-surface` / `--text-primary` / `--accent-primary` / `--status-*`），並鎖定 4px 倍數間距尺規（`--space-1` ~ `--space-6`）與 3 階圓角（`--radius-sm / md / lg`）。
+2. **`DESIGN_CONTRACT.md`（寫給 AI 開發代理遵守的元件白名單）**：
+   - 定義 5 個基礎元件規格（Page Header、Summary Card、Alert Banner、Data Table、Primary/Outline Button）。
+   - 明確列出 **3 條禁令**（例如：禁止在內容區寫死 `#Hex` 色碼、禁止擅自加入無關的霓虹漸層背景、手機寬度 `<= 820px` 必須自動單欄折行）。
+3. **單一示範預覽卡 HTML 片段**：
+   - 示範如何只用 `var(--...)` 變數組裝出 1 張包含標題、狀態標籤與按鈕的卡片，證明零硬編碼。
+4. **契約合規檢查指令（1 行終端機檢核）**：
+   - 給我一段可在終端機執行的 `grep` 指令，讓我在每次 AI 產出新頁面後，一秒抓出是否有漏網的硬編碼色碼。</pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>政峰AI學習站 Daily AI Learning Hub • 為您量身打造的專屬知識庫</p>
+  </footer>
+
+  <script>
+    // Theme toggle with localStorage persistence
+
+    function applyPostViewMode(mode) {
+      const effective = (mode === 'auto')
+        ? (window.innerWidth <= 820 ? 'mobile' : 'desktop')
+        : mode;
+      document.documentElement.setAttribute('data-view-mode', effective);
+      const vBtn = document.getElementById('viewModeToggle');
+      if (vBtn) {
+        vBtn.innerHTML = effective === 'mobile' ? '💻 電腦版' : '📱 手機版';
+      }
+    }
+
+    function togglePostViewMode() {
+      const cur = document.documentElement.getAttribute('data-view-mode') || 'desktop';
+      const next = cur === 'mobile' ? 'desktop' : 'mobile';
+      localStorage.setItem('ai-hub-view-mode', next);
+      applyPostViewMode(next);
+    }
+
+    function applyTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      localStorage.setItem('ai-hub-theme', theme);
+      const btn = document.getElementById('themeToggle');
+      if (btn) {
+        btn.innerHTML = theme === 'dark' ? '☀️ 切換淺色' : '🌙 切換深色';
+      }
+    }
+
+    function toggleTheme() {
+      const current = document.documentElement.getAttribute('data-theme') || 'dark';
+      const next = current === 'dark' ? 'light' : 'dark';
+      applyTheme(next);
+    }
+
+    // Initialize saved theme (default dark) & detect if inside index.html iframe
+    (function () {
+      const saved = localStorage.getItem('ai-hub-theme') || 'dark';
+      applyTheme(saved);
+      applyPostViewMode('auto');
+      window.addEventListener('resize', () => applyPostViewMode('auto'));
+      if (window.self !== window.top) {
+        const nav = document.getElementById('postNavbar');
+        if (nav) nav.style.display = 'none';
+      }
+      window.addEventListener('storage', (e) => {
+        if (e.key === 'ai-hub-theme' && e.newValue) {
+          applyTheme(e.newValue);
+        }
+        if (e.key === 'ai-hub-view-mode' && e.newValue) {
+          applyPostViewMode(e.newValue);
+        }
+      });
+    })();
+
+    // Copy Prompt helper
+    function copyPrompt(btn) {
+      const text = document.getElementById('dailyPrompt').innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        const original = btn.innerHTML;
+        btn.innerHTML = '✅ 已複製！';
+        setTimeout(() => { btn.innerHTML = original; }, 2000);
+      });
+    }
+  </script>
+</body>
+</html>
