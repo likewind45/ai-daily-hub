@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>2026-12-23｜政峰AI學習站 Daily AI Learning Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script type="module">
+    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+    window.mermaid = mermaid;
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: document.documentElement.getAttribute('data-theme') === 'light' ? 'default' : 'dark',
+      securityLevel: 'loose',
+      fontFamily: '"Noto Sans TC", "Inter", sans-serif'
+    });
+  </script>
+  <style>
+    :root[data-theme="dark"] {
+      --bg-primary: #0b0f19;
+      --bg-secondary: #111827;
+      --bg-card: #161f33;
+      --bg-card-hover: #1e2942;
+      --bg-code: #090d16;
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --border-color: #1e293b;
+      --accent-primary: #38bdf8;
+      --accent-secondary: #818cf8;
+      --accent-emerald: #34d399;
+      --accent-amber: #fbbf24;
+      --accent-rose: #fb7185;
+      --badge-bg: rgba(56, 189, 248, 0.12);
+      --shadow-card: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+    }
+
+    :root[data-theme="light"] {
+      --bg-primary: #f8fafc;
+      --bg-secondary: #ffffff;
+      --bg-card: #ffffff;
+      --bg-card-hover: #f1f5f9;
+      --bg-code: #0f172a;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --border-color: #e2e8f0;
+      --accent-primary: #0284c7;
+      --accent-secondary: #4f46e5;
+      --accent-emerald: #059669;
+      --accent-amber: #d97706;
+      --accent-rose: #e11d48;
+      --badge-bg: rgba(2, 132, 199, 0.1);
+      --shadow-card: 0 8px 24px -6px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Noto Sans TC', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.75;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* Top Navigation */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--bg-secondary);
+      border-bottom: 1px solid var(--border-color);
+      padding: 0.85rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      backdrop-filter: blur(12px);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: var(--text-primary);
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      padding: 0.45rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: all 0.2s ease;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent-primary);
+      color: var(--accent-primary);
+      background: var(--badge-bg);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 2.2rem 1.5rem 4rem;
+    }
+
+    /* Hero Banner */
+    .hero {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.12), rgba(129, 140, 248, 0.12));
+      border: 1px solid var(--border-color);
+      border-radius: 18px;
+      padding: 2rem 2.2rem;
+      margin-bottom: 2.2rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .badge {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.28rem 0.75rem;
+      border-radius: 999px;
+      background: var(--badge-bg);
+      color: var(--accent-primary);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+    }
+
+    .badge.topic {
+      background: rgba(129, 140, 248, 0.14);
+      color: var(--accent-secondary);
+      border-color: rgba(129, 140, 248, 0.3);
+    }
+
+    .badge.level {
+      background: rgba(52, 211, 153, 0.14);
+      color: var(--accent-emerald);
+      border-color: rgba(52, 211, 153, 0.3);
+    }
+
+    .hero h1 {
+      font-size: 1.85rem;
+      line-height: 1.35;
+      margin-bottom: 0.75rem;
+      letter-spacing: -0.01em;
+    }
+
+    .hero p {
+      color: var(--text-secondary);
+      font-size: 1.02rem;
+    }
+
+    /* Quick Summary Cards */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .kpi-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 1.2rem 1.35rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .kpi-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.35rem;
+    }
+
+    .kpi-value {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 0.25rem;
+    }
+
+    .kpi-sub {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    /* Section Styling */
+    .section {
+      margin-bottom: 2.8rem;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .section-header h2 {
+      font-size: 1.38rem;
+      font-weight: 700;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 1.65rem 1.85rem;
+      margin-bottom: 1.35rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.65rem;
+      color: var(--accent-primary);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .card p + p {
+      margin-top: 0.75rem;
+    }
+
+    .pain-point {
+      background: rgba(251, 191, 36, 0.1);
+      border-left: 4px solid var(--accent-amber);
+      padding: 0.85rem 1.1rem;
+      border-radius: 0 10px 10px 0;
+      margin: 0.9rem 0 1.2rem;
+      font-size: 0.95rem;
+    }
+
+    .pain-point strong {
+      color: var(--accent-amber);
+    }
+
+    .pro-tip {
+      background: rgba(52, 211, 153, 0.1);
+      border-left: 4px solid var(--accent-emerald);
+      padding: 0.9rem 1.15rem;
+      border-radius: 0 10px 10px 0;
+      margin-top: 1.25rem;
+      font-size: 0.94rem;
+    }
+
+    .pro-tip strong {
+      color: var(--accent-emerald);
+    }
+
+    .step-list {
+      list-style: none;
+      display: grid;
+      gap: 0.85rem;
+      margin-top: 1rem;
+    }
+
+    .step-item {
+      display: flex;
+      gap: 0.9rem;
+      align-items: flex-start;
+      background: var(--bg-secondary);
+      padding: 0.95rem 1.15rem;
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+    }
+
+    .step-num {
+      background: var(--accent-primary);
+      color: #0b0f19;
+      font-weight: 700;
+      font-size: 0.82rem;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 0.15rem;
+    }
+
+    code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.84em;
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--accent-primary);
+      padding: 0.12rem 0.38rem;
+      border-radius: 5px;
+    }
+
+    /* Comparison Table */
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 1rem;
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+      background: var(--bg-secondary);
+    }
+
+    th, td {
+      padding: 0.85rem 1rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    th {
+      background: rgba(56, 189, 248, 0.08);
+      color: var(--accent-primary);
+      font-weight: 600;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Diagram Container */
+    .diagram-box {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 1.5rem;
+      margin: 1.1rem 0;
+      overflow-x: auto;
+      text-align: center;
+    }
+
+    .diagram-caption {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-top: 0.65rem;
+      text-align: center;
+    }
+
+    /* Code / Prompt Box */
+    .code-wrapper {
+      position: relative;
+      margin-top: 1rem;
+    }
+
+    pre {
+      background: var(--bg-code);
+      color: #e2e8f0;
+      padding: 1.25rem 1.35rem;
+      border-radius: 12px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.88rem;
+      line-height: 1.65;
+      overflow-x: auto;
+      border: 1px solid var(--border-color);
+      white-space: pre-wrap;
+    }
+
+    .copy-btn {
+      position: absolute;
+      top: 0.75rem;
+      right: 0.75rem;
+      background: rgba(255, 255, 255, 0.1);
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 0.35rem 0.75rem;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .copy-btn:hover {
+      background: var(--accent-primary);
+      color: #0b0f19;
+      border-color: var(--accent-primary);
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+      border-top: 1px solid var(--border-color);
+      margin-top: 3rem;
+    }
+
+    @media (max-width: 640px) {
+      .hero h1 {
+        font-size: 1.45rem;
+      }
+      .card {
+        padding: 1.25rem;
+      }
+    }
+
+    /* Mobile & Device Viewport Override Support (iPhone 15: 393px, iPhone 15 Pro Max: 430px) */
+    html[data-view-mode="mobile"] body {
+      font-size: 15px;
+      line-height: 1.68;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    html[data-view-mode="mobile"] .navbar {
+      padding: 0.65rem 0.95rem;
+      padding-top: max(0.65rem, env(safe-area-inset-top));
+    }
+
+    html[data-view-mode="mobile"] .brand {
+      font-size: 0.96rem;
+      gap: 0.5rem;
+    }
+
+    html[data-view-mode="mobile"] .brand-icon {
+      width: 28px;
+      height: 28px;
+      font-size: 0.8rem;
+    }
+
+    html[data-view-mode="mobile"] .btn-outline {
+      padding: 0.35rem 0.65rem;
+      font-size: 0.78rem;
+    }
+
+    html[data-view-mode="mobile"] .container {
+      padding: 1.1rem 0.95rem 3.5rem;
+    }
+
+    html[data-view-mode="mobile"] .hero {
+      padding: 1.25rem 1.15rem;
+      border-radius: 14px;
+      margin-bottom: 1.35rem;
+    }
+
+    html[data-view-mode="mobile"] .hero h1 {
+      font-size: 1.32rem;
+      line-height: 1.4;
+    }
+
+    html[data-view-mode="mobile"] .hero p {
+      font-size: 0.92rem;
+    }
+
+    html[data-view-mode="mobile"] .kpi-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.65rem;
+      margin-bottom: 1.65rem;
+    }
+
+    html[data-view-mode="mobile"] .kpi-card {
+      padding: 0.85rem 0.9rem;
+      border-radius: 12px;
+    }
+
+    html[data-view-mode="mobile"] .kpi-value {
+      font-size: 0.96rem;
+    }
+
+    html[data-view-mode="mobile"] .kpi-sub {
+      font-size: 0.76rem;
+      line-height: 1.4;
+    }
+
+    html[data-view-mode="mobile"] .section-header h2 {
+      font-size: 1.15rem;
+      line-height: 1.38;
+    }
+
+    html[data-view-mode="mobile"] .card {
+      padding: 1.15rem 1.05rem;
+      border-radius: 14px;
+    }
+
+    html[data-view-mode="mobile"] .card h3 {
+      font-size: 1.05rem;
+    }
+
+    html[data-view-mode="mobile"] .step-item {
+      padding: 0.8rem 0.9rem;
+      gap: 0.7rem;
+      font-size: 0.9rem;
+    }
+
+    html[data-view-mode="mobile"] .diagram-box {
+      padding: 0.85rem 0.5rem;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    html[data-view-mode="mobile"] pre {
+      font-size: 0.8rem;
+      padding: 2.3rem 0.9rem 1rem;
+    }
+
+    @media (max-width: 640px) {
+      .navbar {
+        padding: 0.65rem 0.95rem;
+        padding-top: max(0.65rem, env(safe-area-inset-top));
+      }
+      .container {
+        padding: 1.1rem 0.95rem 3.5rem;
+      }
+      .hero {
+        padding: 1.25rem 1.15rem;
+      }
+      .hero h1 {
+        font-size: 1.32rem;
+      }
+      .kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.65rem;
+      }
+      .card {
+        padding: 1.15rem 1.05rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation (Automatically hidden when embedded inside index.html iframe) -->
+  <nav class="navbar" id="postNavbar">
+    <a href="../index.html" target="_top" class="brand">
+      <div class="brand-icon">AI</div>
+      <span>政峰AI學習站</span>
+    </a>
+    <div class="nav-actions">
+      <a href="../index.html" target="_top" class="btn-outline" id="backToHubBtn">📚 歷史學習入口</a>
+      <button class="btn-outline" id="themeToggle" onclick="toggleTheme()">☀️ 切換淺色</button>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- Hero Header -->
+    <header class="hero">
+      <div class="hero-meta">
+        <span class="badge">📅 2026-12-23（週三）</span>
+        <span class="badge level">🎯 入門至進階：Prompt 排程邏輯 × 結構化採集工程</span>
+        <span class="badge topic">🧩 Constraint-First 排程 × Structured-First 網頁採集</span>
+      </div>
+      <h1>別再讓 AI 排出「一定撞期的夢幻班表」，也別硬拆脆弱 HTML 標籤！Constraint-First 約束優先排程術 ＆「RSS / Sitemap / JSON-LD」零脆裂網頁採集階梯流</h1>
+      <p>
+        今天一次攻克兩個職場與自動化開發極高頻的痛點：第一，為什麼叫 AI 排班表、會議時段或旅遊行程總會出現「同一人分身乏術、通勤時間歸零」的夢幻表？教你用 <strong>Constraint-First（硬／軟約束分層 ＋ 衝突稽核表）</strong> 逼出零違規排程；第二，為什麼 AI 寫的網頁爬蟲下週就壞？教你建立 <strong>「官方 Feed ➔ 內嵌 JSON-LD ➔ 條件快取 304」</strong> 的結構優先採集階梯，徹底告別脆弱的 CSS 選擇器！
+      </p>
+    </header>
+
+    <!-- Quick KPI Overview -->
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">主題一核心心法</div>
+        <div class="kpi-value">Constraint-First</div>
+        <div class="kpi-sub">先鎖死「硬紅線」，再排「軟偏好」，最後逐條驗算衝突</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">主題二工程策略</div>
+        <div class="kpi-value">Structured-First 階梯</div>
+        <div class="kpi-sub">RSS/Sitemap/JSON-LD 優先，絕不硬餵整包雜亂 HTML</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">最立竿見影效益</div>
+        <div class="kpi-value">排程零撞期 × 採集省 90%</div>
+        <div class="kpi-sub">班表／行程零撞期返工；網頁情報採集 Token 成本大降 90%</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">預估閱讀與實作</div>
+        <div class="kpi-value">10 分鐘閱讀 + 5 分鐘練習</div>
+        <div class="kpi-sub">內含 2 張架構流程圖 + 2 張比較表 + 雙模式萬用 Prompt</div>
+      </div>
+    </section>
+
+    <!-- Section 1: Deep Dive 1 -->
+    <section class="section">
+      <div class="section-header">
+        <span>📅</span>
+        <h2>今日實戰主題一：別再相信 AI 排的「漂亮假班表」— Constraint-First 約束優先排程術</h2>
+      </div>
+
+      <div class="card">
+        <h3>為什麼請 AI 排班、排旅遊或排讀書計畫，總是「看起來很順、一執行就撞車」？</h3>
+        <p>
+          你一定試過把需求一股腦丟給 AI：「幫我排 5 個人下週一到週五的輪班表，小王週三不能上、每人最多連續上班 4 天，還要盡量公平！」結果 AI 瞬間吐出一張整齊漂亮的表格。但你拿筆一對才發現：小王週三真的沒排班，卻被排了週二晚班接週三早班（中間只睡 6 小時）；或是旅遊行程裡早上在台北、下午一點半已經瞬間移動到高雄！
+        </p>
+        <p>
+          這背後的原理非常白話：<strong>大型語言模型（LLM）把你寫的文字通通當成「統計語氣上的軟建議」，而不是數學上的「強制條件」</strong>。當字數一多、格子一複雜，AI 為了把表格填滿填漂亮，就會默默犧牲掉中間某條限制。想讓 AI 變成真正可靠的排程大腦，必須把提問順序倒過來，導入作業研究（Operations Research）的<strong>「Constraint-First 約束優先三段法」</strong>。
+        </p>
+
+        <div class="pain-point">
+          <strong>💡 一句話痛點破解：</strong> 不要叫 AI「直接輸出最終班表／行程表」；強迫它先把需求拆成<strong>「Hard 硬紅線（違反就作廢）」</strong>與<strong>「Soft 軟偏好（加權爭取）」</strong>，並要求在表格下方附上<strong>「逐條規則驗算稽核表」</strong>，只要有一條打叉就由程式或下一輪重排！
+        </div>
+
+        <!-- Mermaid Diagram 1 -->
+        <div class="diagram-box">
+          <pre class="mermaid">
+flowchart LR
+    Input["📝 原始雜亂需求\n人員請假、工時上限、地點距離、偏好"] --> Split["⚖️ 步驟 1：約束分層拆解\nHard 硬紅線 vs Soft 軟偏好"]
+    Split --> Feasible{"🧮 步驟 2：可行性體檢\n總供給工時 >= 總需求工時?"}
+    Feasible -- "條件本身無解" --> Alert["🚨 立即停機回報衝突\n列出必須放寬哪條規則"]
+    Feasible -- "數學上可行" --> Solve["🤖 步驟 3：生成候選排程\n先填不可動 Hard 格，再補彈性格"]
+    Solve --> Audit{"🔍 步驟 4：確定性衝突稽核\n檢查重疊、休時、總時數"}
+    Audit -- "發現違規項目" --> Repair["🔧 鎖定違規時段局部重排\n或改用 Python 求解腳本"]
+    Repair --> Audit
+    Audit -- "硬紅線 100% PASS" --> Final["✅ 交付零撞期可執行課表"]
+          </pre>
+          <div class="diagram-caption">圖 1：將「直接生表格」升級為「分層約束 ➔ 可行性體檢 ➔ 衝突稽核閉環」的 Constraint-First 排程架構</div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>比較維度</th>
+                <th>傳統許願式排程 Prompt<br>（「幫我排一份公平又順暢的班表」）</th>
+                <th>Constraint-First 約束優先排程術<br>（「Hard/Soft 分層 ＋ 確定性稽核表」）</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>對「絕對限制」的態度</strong></td>
+                <td>和喜好混寫在一起，AI 顧此失彼時會偷偷無視</td>
+                <td><strong>獨立標記 <code>[HARD]</code> 編號（H1、H2…）</strong>，明定只要違背 1 條整份作廢</td>
+              </tr>
+              <tr>
+                <td><strong>無解時的反應</strong></td>
+                <td>硬湊出一張錯的表格交差，把矛盾藏在細節裡</td>
+                <td><strong>先算總供給與總需求</strong>，無解直接舉紅牌提醒你哪兩條條件互相打架</td>
+              </tr>
+              <tr>
+                <td><strong>時間與空間邊界</strong></td>
+                <td>常發生「前一檔剛結束、下一檔同時開始」的瞬間移動</td>
+                <td>強制加入 <strong>Buffer 緩衝槽</strong>（如換場/通勤 30 分鐘、兩班間隔 &gt;= 11 小時）</td>
+              </tr>
+              <tr>
+                <td><strong>複雜度擴展性</strong></td>
+                <td>超過 6 人或 7 天準確率急遽雪崩</td>
+                <td>可無痛讓 AI <strong>將規則翻譯成 40 行 Python 檢查器</strong>，電腦算完絕對不撞期</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 style="margin-top: 1.35rem;">Step-by-step 四步驟落地「零撞期」AI 排程工作流</h3>
+        <ul class="step-list">
+          <li class="step-item">
+            <div class="step-num">1</div>
+            <div>
+              <strong>第一步：先寫「資源盤點表」，把隱形緩衝時間變成顯性規則：</strong>
+              排行程或排班最常漏掉的不是活動本身，而是<strong>「活動之間的縫隙」</strong>。請固定列出三項數字：<code>每日可用總槽位</code>、<code>最小緩衝間隔</code>（例如門市交接 15 分鐘、跨區移動 40 分鐘、輪班間隔至少 11 小時），以及<code>固定鎖死格</code>（例如週三 14:00 固定會議）。
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">2</div>
+            <div>
+              <strong>第二步：嚴格切分 <code>[HARD]</code> 紅線與 <code>[SOFT]</code> 許願清單：</strong>
+              把所有限制寫成編號清單：<code>H1: 週二小美全天不可排</code>、<code>H2: 同一人不得連上晚班接隔天早班</code>、<code>H3: 每日每班至少 2 人</code>；接著再列彈性加分項：<code>S1（權重高）: 週末班盡量均分</code>、<code>S2（權重低）: 小陳偏好早班</code>。讓 AI 知道發生取捨時只能犧牲 <code>S2</code>，絕對不准動 <code>H1～H3</code>。
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">3</div>
+            <div>
+              <strong>第三步：強制「先跑 Feasibility Check 可行性計算，再填格子」：</strong>
+              要求 AI 在畫出班表前，先算給你看：「本週共需 30 人次，扣除請假後可排上限共 32 人次 ➔ 剩餘空間僅 2 人次，可行但緊繃」。如果需求 35 人次卻只有 32 人次可用，AI 會在第 1 秒直接提醒你人力不足，不會瞎排一通浪費彼此時間。
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">4</div>
+            <div>
+              <strong>第四步：要求附上「Hard-Constraint Audit 逐條驗算表」：</strong>
+              在班表或行程最後，強制 AI 針對 <code>H1～Hn</code> 每一條寫出驗證紀錄（例如：<code>H2 檢核：逐人比對 12/23 晚班名單與 12/24 早班名單 ➔ 交集為空集合 ✅ PASS</code>）。如果人數超過 8 人或天數超過 1 週，直接請 AI 寫一段<strong>極簡 Python 驗證腳本</strong>在瀏覽器或本機跑一次，用確定性程式做最後 100% 把關！
+            </div>
+          </li>
+        </ul>
+
+        <div class="pro-tip">
+          <strong>📌 進階偷吃步（AI + Solver 黃金搭檔）：</strong><br>
+          當你的排班規則多到連人類看都要花半小時（例如 15 位護理師／工程師排一個月），千萬不要叫 AI「用心算排表」！正確做法是把 <code>[HARD]</code> 與 <code>[SOFT]</code> 清單交給 AI，直接下令：<strong>「請不要自己排，改寫一段 Python 腳本（可用標準庫回溯法或 <code>ortools</code>）幫我把最佳解算出來並檢查零衝突！」</strong>讓文字模型負責「聽懂人話並翻譯規則」，讓程式負責「精算與不犯錯」，準確率直接從 60% 拉到 100%。
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Deep Dive 2 -->
+    <section class="section">
+      <div class="section-header">
+        <span>🕸️</span>
+        <h2>今日實戰主題二：告別脆弱 CSS 選擇器！結構優先「RSS / Sitemap / JSON-LD」AI 網頁情報採集階梯</h2>
+      </div>
+
+      <div class="card">
+        <h3>為什麼請 AI 寫網頁採集腳本，總是「跑三天就壞、還把 Token 燒光」？</h3>
+        <p>
+          當我們想用 AI 自動追蹤競品定價、收集部落格新文章、或定期整理活動情報時，最常見的直覺做法是把目標網址的整份 HTML 抓下來，叫 AI 找出「文章標題在 <code>div.post-list > div:nth-child(2) > h3</code>」。這種做法有兩個致命傷：第一，網站只要稍微微調排版或換個樣式名稱，你的自動化腳本就立刻抓空（或把廣告抓成正文）；第二，現代網頁動輒 300 KB 的 HTML 雜訊，直接丟給 LLM 解析既慢又浪費巨額 Token。
+        </p>
+        <p>
+          其實絕大多數正規網站為了讓 Google 搜尋引擎看懂、讓社群分享能顯示預覽卡片，早已在背後默默放好了<strong>「機器專用的超乾淨結構化資料」</strong>！只要讓你的 AI 採集腳本學會<strong>「Structured-First 四階採集階梯」</strong>，90% 的情況根本不用碰脆弱的網頁排版標籤。
+        </p>
+
+        <div class="pain-point">
+          <strong>💡 一句話痛點破解：</strong> 採集網頁就像進餐廳點餐——不要自己衝進廚房翻垃圾桶（硬拆 <code>&lt;div&gt;</code> HTML），先看門口有沒有掛好的標準菜單（<strong>RSS Feed / Sitemap / 內嵌 JSON-LD</strong>），再用 <code>ETag</code> 確認「菜單沒換頁就不重看」，穩又省錢！
+        </div>
+
+        <!-- Mermaid Diagram 2 -->
+        <div class="diagram-box">
+          <pre class="mermaid">
+flowchart TD
+    URL["🌐 輸入目標追蹤網址"] --> Cache{"⚡ 第 0 關：ETag / 304 快取檢查\n網頁內容自上次後有變動嗎？"}
+    Cache -- "HTTP 304 Not Modified" --> Skip["💤 零流量跳過，不耗任何 AI Token"]
+    Cache -- "HTTP 200 有更新" --> L1{"📡 第 1 階：官方訂閱通道\n存在 RSS / Atom / sitemap.xml?"}
+    L1 -- "有 (最穩)" --> Clean1["📦 直接解析標準 XML 取得清單與日期"]
+    L1 -- "無" --> L2{"💎 第 2 階：頁面內嵌結構資料\n有 application/ld+json 或 __NEXT_DATA__?"}
+    L2 -- "有 (免拆DOM)" --> Clean2["📦 直接抽取現成 JSON 物件 (標題/價格/作者)"]
+    L2 -- "無" --> L3["🧹 第 3 階：語意清洗 + 穩定屬性\n剝除 script/nav 轉極簡 Markdown 再交給 AI"]
+    Clean1 --> Out["🛡️ Pydantic Schema 驗收 ➔ 存入本機資料庫 / 通知"]
+    Clean2 --> Out
+    L3 --> Out
+          </pre>
+          <div class="diagram-caption">圖 2：由穩到脆的「Structured-First 網頁採集階梯」，優先吃官方標準結構，將脆弱 DOM 解析壓到最後防線</div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>採集階梯層級</th>
+                <th>實際目標資源</th>
+                <th>抗改版穩定度</th>
+                <th>AI Token 消耗與實戰用途</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>第 0 關｜條件省流快取</strong></td>
+                <td>HTTP Header：<code>ETag</code> / <code>Last-Modified</code></td>
+                <td>⭐⭐⭐⭐⭐</td>
+                <td>未更新回傳 <code>304</code>，<strong>0 Token 消耗</strong>，適合每小時巡檢</td>
+              </tr>
+              <tr>
+                <td><strong>第 1 階｜官方直通車</strong></td>
+                <td><code>/feed</code>、<code>/rss.xml</code>、<code>/sitemap.xml</code></td>
+                <td>⭐⭐⭐⭐⭐（幾年不壞）</td>
+                <td>幾乎不需 LLM 解析，秒拿全部新文章網址與發布時間</td>
+              </tr>
+              <tr>
+                <td><strong>第 2 階｜內嵌結構礦脈</strong></td>
+                <td><code>&lt;script type="application/ld+json"&gt;</code>、OpenGraph (<code>og:*</code>)、<code>__NEXT_DATA__</code></td>
+                <td>⭐⭐⭐⭐（SEO 依賴極穩定）</td>
+                <td>直接取得規格化 JSON（商品價格、庫存、活動日期、作者），<strong>誤差近乎零</strong></td>
+              </tr>
+              <tr>
+                <td><strong>第 3 階｜語意清洗防線</strong></td>
+                <td>抽取 <code>&lt;main&gt;</code> / <code>&lt;article&gt;</code> 轉純文字後交給小模型</td>
+                <td>⭐⭐⭐（視頁面而定）</td>
+                <td>僅針對真無結構資料的頁面，剝除選單頁尾減少 85% Token</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 style="margin-top: 1.35rem;">Step-by-step 四步驟建立你的「零脆裂」AI 網頁情報採集器</h3>
+        <ul class="step-list">
+          <li class="step-item">
+            <div class="step-num">1</div>
+            <div>
+              <strong>第一步：先派 AI 或極簡腳本做「站點結構偵察（Reconnaissance）」：</strong>
+              拿到一個新網站時，別急著寫爬蟲。先確認三個公開入口：查看 <code>/robots.txt</code> 裡面通常會直接告訴你 <code>Sitemap: ...</code> 在哪裡，也清楚標示哪些路徑禁止爬取（務必遵守網站禮貌規則）；同時檢查頁面原始碼中是否帶有 <code>application/rss+xml</code> 與 <code>application/ld+json</code> 標籤。
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">2</div>
+            <div>
+              <strong>第二步：優先萃取 <code>ld+json</code> 與 <code>og:*</code>（10 行 Python 抵過百行規則）：</strong>
+              在新聞媒體、電商商品頁、活動報名頁與食譜／課程網站中，為了衝高 Google 搜尋結果的星等與價格卡片，頁面原始碼幾乎都內建了 <code>&lt;script type="application/ld+json"&gt;</code>。只要用極簡的 HTML 解析器把這段 JSON 抽出來解析，你不需要寫任何一個 <code>div > span</code> 選擇器，就能拿到精準的 <code>name</code>、<code>price</code>、<code>datePublished</code> 與 <code>description</code>！
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">3</div>
+            <div>
+              <strong>第三步：為排程腳本加上「ETag / Content-Hash」防重跑閘門：</strong>
+              定期追蹤情報最怕每次都把沒變動的網頁重複送進 AI 燒錢。只要在本機存一份 <code>state.json</code>，記錄上次的 <code>ETag</code>（或頁面正文 SHA-256 指紋）。下次請求時在 Header 帶上 <code>If-None-Match</code>：若網站回傳 <code>304</code> 或 Hash 相同就直接收工，只有真的出現新內容才喚醒 AI 寫摘要。
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">4</div>
+            <div>
+              <strong>第四步：對最後防線加上「去噪＋空值告警（Zero-Result Guard）」：</strong>
+              萬一真的遇到沒有 Feed 也沒有 JSON-LD 的純文字網頁，先把 <code>&lt;script&gt;</code>、<code>&lt;style&gt;</code>、<code>&lt;nav&gt;</code>、<code>&lt;footer&gt;</code> 全部拔除，只留 <code>&lt;main&gt;</code> 或 <code>&lt;article&gt;</code> 的純文字再送給 AI 抽取成固定欄位；並規定若連續 2 次抽出空欄位就主動發警訊通知你檢查，絕不靜默存進垃圾資料！
+            </div>
+          </li>
+        </ul>
+
+        <div class="pro-tip">
+          <strong>📌 一句話告訴 AI 幫你寫出正確採集碼的秘密關鍵字：</strong><br>
+          以後叫 Cursor、Claude Code 或 ChatGPT 寫任何情報追蹤腳本時，只要在需求最後加上這句：<strong>「嚴禁直接用脆弱的 CSS nth-child 選擇器！請依序實作：Sitemap/RSS 探測 ➔ JSON-LD / OpenGraph 萃取 ➔ ETag 304 條件請求 ➔ 最後才退回 main 語意文字清洗」</strong>，AI 寫出來的腳本瞬間就會從「玩具級」跳級成「可穩定跑一年的工程級」！
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Micro-Action & Prompt -->
+    <section class="section">
+      <div class="section-header">
+        <span>💡</span>
+        <h2>今日 5 分鐘實戰練習（Micro-Action）：雙模式「約束優先零撞期排程師 ＆ 結構化網頁採集偵察兵」</h2>
+      </div>
+
+      <div class="card">
+        <h3>二選一立刻試跑：5 分鐘排出一張 100% 不撞期的班表／行程，或偵測任何網站隱藏的乾淨資料入口！</h3>
+        <p>
+          點擊右上角複製下方模板，依你今天的需求保留 <strong>模式 A（Constraint-First 零撞期排程與稽核引擎）</strong> 或 <strong>模式 B（Structured-First 網頁結構化採集生成器）</strong>，貼進 ChatGPT、Claude、Gemini 或 Cursor 即可馬上套用：
+        </p>
+
+        <div class="code-wrapper">
+          <button class="copy-btn" onclick="copyPrompt(this)">📋 複製 Prompt</button>
+          <pre id="dailyPrompt">【任務模式選擇】（請依實際需求保留「模式 A」或「模式 B」）
+
+=== 模式 A：Constraint-First 約束優先「零撞期」排程與稽核引擎 ===
+你現在是一位專精於「作業研究（Operations Research）與資源排程」的精算架構師。
+請針對我下方提供的排程任務（班表 / 會議時間表 / 旅遊行程 / 讀書計畫），嚴格執行「分層約束 ➔ 可行性體檢 ➔ 排程產出 ➔ 逐條稽核」四步流程（繁體中文）。
+
+&lt;schedule_request&gt;
+- 任務目標與時間範圍：[例如：排 5 位同事下週一到週五的早/晚班，或排 3 天 2 夜台中親子行程]
+- 可用資源與固定鎖死格：[例如：早班 09-17、晚班 14-22，每班需 2 人；週三 14:00 固定全員盤點]
+- [HARD] 硬性紅線（違反任一條即視為失敗）：
+  1. [例如：小王週三全天不可排班]
+  2. [例如：任何人不得前一天晚班接隔天早班（間隔須 >= 11 小時）]
+  3. [例如：每人每週最多排 5 班]
+- [SOFT] 彈性偏好（依優先順序列出）：
+  1. [例如：週末或晚班次數盡量平均]
+  2. [例如：小美盡量優先早班]
+&lt;/schedule_request&gt;
+
+【請嚴格依以下 4 個區塊輸出，缺一不可】
+1. **Feasibility Check（可行性算數體檢）**：
+   - 先用加減乘除算出「總需求槽位」vs「扣除請假後的最大可供給槽位」。若數學上無解，請立刻停止排程並指出必須放寬哪條 `[HARD]` 規則。
+2. **最終排程表（Markdown 表格）**：
+   - 先填入固定鎖死格與最受限資源，再填補剩餘時段；清楚標註緩衝／交接時間。
+3. **Hard-Constraint Audit（硬性紅線逐條驗算表）**：
+   - 針對每一條 `[HARD]` 規則逐一核對排程結果，給出具體比對證據與 `✅ PASS / ❌ FAIL` 判定（不准只寫「已遵守」三個字帶過）。
+4. **可選升級（自動化驗算腳本）**：
+   - 若我後續想擴充人數，請附上一份 25 行以內、免外部套件的 Python `verify_schedule()` 檢查函式骨架說明。
+
+--------------------------------------------------
+
+=== 模式 B：Structured-First 網頁採集偵察與零脆裂腳本生成器 ===
+你現在是一位重視「穩定度、低 Token 成本與網站禮貌協議」的資深自動化工程師。
+我需要定期追蹤以下網站的最新情報，請幫我設計「結構化優先」的採集方案，**嚴禁一開始就使用脆弱的 CSS `nth-child` 選擇器硬拆整份 HTML**。
+
+&lt;target_site&gt;
+- 目標網址或網站類型：[例如：某科技媒體最新文章列表 / 某活動網站近期場次 / 某開源專案 Release 頁]
+- 我想穩定抽取的欄位：[例如：標題、發布日期、完整網址、價格或摘要]
+- 執行頻率與環境：[例如：每天早上跑 1 次的本機 Python PEP 723 單檔腳本]
+&lt;/target_site&gt;
+
+【請依以下 4 步產出可直接執行的採集架構】
+1. **四階偵察策略（Extraction Ladder）**：
+   - 說明如何針對此類網站依序探測：(1) `/robots.txt` 與 `/sitemap.xml` / RSS Feed、(2) 頁面內嵌 `&lt;script type="application/ld+json"&gt;` 與 `og:*` Meta、(3) `ETag / Last-Modified` 條件請求（`304` 跳過）、(4) 最後才退回 `&lt;main&gt;` 純文字清洗。
+2. **單檔 Python 偵察＋採集腳本（使用 `httpx` + `beautifulsoup4`）**：
+   - 內建禮貌 `User-Agent`、請求逾時保護、`ETag` 本機 JSON 狀態檔快取，以及自動優先抽取 RSS / JSON-LD 的降級邏輯。
+3. **資料契約與防靜默壞檔檢查**：
+   - 附上 1 個極簡檢查邏輯：當抓取結果為 0 筆或必要欄位缺漏時主動印出警告，避免存進空白資料。
+4. **若需接續 AI 摘要的省錢接法**：
+   - 示範如何只將「去噪且確實有更新的新增條目」送進 LLM，節省 90% 以上重複 Token 費用。</pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>政峰AI學習站 Daily AI Learning Hub • 為您量身打造的專屬知識庫</p>
+  </footer>
+
+  <script>
+    // Theme toggle with localStorage persistence
+
+    function applyPostViewMode(mode) {
+      const effective = (mode === 'auto')
+        ? (window.innerWidth <= 820 ? 'mobile' : 'desktop')
+        : mode;
+      document.documentElement.setAttribute('data-view-mode', effective);
+      const vBtn = document.getElementById('viewModeToggle');
+      if (vBtn) {
+        vBtn.innerHTML = effective === 'mobile' ? '💻 電腦版' : '📱 手機版';
+      }
+    }
+
+    function togglePostViewMode() {
+      const cur = document.documentElement.getAttribute('data-view-mode') || 'desktop';
+      const next = cur === 'mobile' ? 'desktop' : 'mobile';
+      localStorage.setItem('ai-hub-view-mode', next);
+      applyPostViewMode(next);
+    }
+
+    function applyTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      localStorage.setItem('ai-hub-theme', theme);
+      const btn = document.getElementById('themeToggle');
+      if (btn) {
+        btn.innerHTML = theme === 'dark' ? '☀️ 切換淺色' : '🌙 切換深色';
+      }
+    }
+
+    function toggleTheme() {
+      const current = document.documentElement.getAttribute('data-theme') || 'dark';
+      const next = current === 'dark' ? 'light' : 'dark';
+      applyTheme(next);
+    }
+
+    // Initialize saved theme (default dark) & detect if inside index.html iframe
+    (function () {
+      const saved = localStorage.getItem('ai-hub-theme') || 'dark';
+      applyTheme(saved);
+      applyPostViewMode('auto');
+      window.addEventListener('resize', () => applyPostViewMode('auto'));
+      if (window.self !== window.top) {
+        const nav = document.getElementById('postNavbar');
+        if (nav) nav.style.display = 'none';
+      }
+      window.addEventListener('storage', (e) => {
+        if (e.key === 'ai-hub-theme' && e.newValue) {
+          applyTheme(e.newValue);
+        }
+        if (e.key === 'ai-hub-view-mode' && e.newValue) {
+          applyPostViewMode(e.newValue);
+        }
+      });
+    })();
+
+    // Copy Prompt helper
+    function copyPrompt(btn) {
+      const text = document.getElementById('dailyPrompt').innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        const original = btn.innerHTML;
+        btn.innerHTML = '✅ 已複製！';
+        setTimeout(() => { btn.innerHTML = original; }, 2000);
+      });
+    }
+  </script>
+</body>
+</html>
