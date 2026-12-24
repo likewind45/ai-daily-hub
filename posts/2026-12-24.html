@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>2026-12-24｜政峰AI學習站 Daily AI Learning Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script type="module">
+    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+    window.mermaid = mermaid;
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: document.documentElement.getAttribute('data-theme') === 'light' ? 'default' : 'dark',
+      securityLevel: 'loose',
+      fontFamily: '"Noto Sans TC", "Inter", sans-serif'
+    });
+  </script>
+  <style>
+    :root[data-theme="dark"] {
+      --bg-primary: #0b0f19;
+      --bg-secondary: #111827;
+      --bg-card: #161f33;
+      --bg-card-hover: #1e2942;
+      --bg-code: #090d16;
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --border-color: #1e293b;
+      --accent-primary: #38bdf8;
+      --accent-secondary: #818cf8;
+      --accent-emerald: #34d399;
+      --accent-amber: #fbbf24;
+      --accent-rose: #fb7185;
+      --badge-bg: rgba(56, 189, 248, 0.12);
+      --shadow-card: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+    }
+
+    :root[data-theme="light"] {
+      --bg-primary: #f8fafc;
+      --bg-secondary: #ffffff;
+      --bg-card: #ffffff;
+      --bg-card-hover: #f1f5f9;
+      --bg-code: #0f172a;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --border-color: #e2e8f0;
+      --accent-primary: #0284c7;
+      --accent-secondary: #4f46e5;
+      --accent-emerald: #059669;
+      --accent-amber: #d97706;
+      --accent-rose: #e11d48;
+      --badge-bg: rgba(2, 132, 199, 0.1);
+      --shadow-card: 0 8px 24px -6px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Noto Sans TC', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.75;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* Top Navigation */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--bg-secondary);
+      border-bottom: 1px solid var(--border-color);
+      padding: 0.85rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      backdrop-filter: blur(12px);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: var(--text-primary);
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      padding: 0.45rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: all 0.2s ease;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent-primary);
+      color: var(--accent-primary);
+      background: var(--badge-bg);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 2.2rem 1.5rem 4rem;
+    }
+
+    /* Hero Banner */
+    .hero {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.12), rgba(129, 140, 248, 0.12));
+      border: 1px solid var(--border-color);
+      border-radius: 18px;
+      padding: 2rem 2.2rem;
+      margin-bottom: 2.2rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .badge {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.28rem 0.75rem;
+      border-radius: 999px;
+      background: var(--badge-bg);
+      color: var(--accent-primary);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+    }
+
+    .badge.topic {
+      background: rgba(129, 140, 248, 0.14);
+      color: var(--accent-secondary);
+      border-color: rgba(129, 140, 248, 0.3);
+    }
+
+    .badge.level {
+      background: rgba(52, 211, 153, 0.14);
+      color: var(--accent-emerald);
+      border-color: rgba(52, 211, 153, 0.3);
+    }
+
+    .hero h1 {
+      font-size: 1.85rem;
+      line-height: 1.35;
+      margin-bottom: 0.75rem;
+      letter-spacing: -0.01em;
+    }
+
+    .hero p {
+      color: var(--text-secondary);
+      font-size: 1.02rem;
+    }
+
+    /* Quick Summary Cards */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .kpi-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 1.2rem 1.35rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .kpi-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.35rem;
+    }
+
+    .kpi-value {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 0.25rem;
+    }
+
+    .kpi-sub {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    /* Section Styling */
+    .section {
+      margin-bottom: 2.8rem;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .section-header h2 {
+      font-size: 1.38rem;
+      font-weight: 700;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 1.65rem 1.85rem;
+      margin-bottom: 1.35rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.65rem;
+      color: var(--accent-primary);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .card p + p {
+      margin-top: 0.75rem;
+    }
+
+    .pain-point {
+      background: rgba(251, 191, 36, 0.1);
+      border-left: 4px solid var(--accent-amber);
+      padding: 0.85rem 1.1rem;
+      border-radius: 0 10px 10px 0;
+      margin: 0.9rem 0 1.2rem;
+      font-size: 0.95rem;
+    }
+
+    .pain-point strong {
+      color: var(--accent-amber);
+    }
+
+    .pro-tip {
+      background: rgba(52, 211, 153, 0.1);
+      border-left: 4px solid var(--accent-emerald);
+      padding: 0.9rem 1.15rem;
+      border-radius: 0 10px 10px 0;
+      margin-top: 1.25rem;
+      font-size: 0.94rem;
+    }
+
+    .pro-tip strong {
+      color: var(--accent-emerald);
+    }
+
+    .step-list {
+      list-style: none;
+      display: grid;
+      gap: 0.85rem;
+      margin-top: 1rem;
+    }
+
+    .step-item {
+      display: flex;
+      gap: 0.9rem;
+      align-items: flex-start;
+      background: var(--bg-secondary);
+      padding: 0.95rem 1.15rem;
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+    }
+
+    .step-num {
+      background: var(--accent-primary);
+      color: #0b0f19;
+      font-weight: 700;
+      font-size: 0.82rem;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 0.15rem;
+    }
+
+    code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.84em;
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--accent-primary);
+      padding: 0.12rem 0.38rem;
+      border-radius: 5px;
+    }
+
+    /* Comparison Table */
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 1rem;
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+      background: var(--bg-secondary);
+    }
+
+    th, td {
+      padding: 0.85rem 1rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    th {
+      background: rgba(56, 189, 248, 0.08);
+      color: var(--accent-primary);
+      font-weight: 600;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Diagram Container */
+    .diagram-box {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 1.5rem;
+      margin: 1.1rem 0;
+      overflow-x: auto;
+      text-align: center;
+    }
+
+    .diagram-caption {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-top: 0.65rem;
+      text-align: center;
+    }
+
+    /* Code / Prompt Box */
+    .code-wrapper {
+      position: relative;
+      margin-top: 1rem;
+    }
+
+    pre {
+      background: var(--bg-code);
+      color: #e2e8f0;
+      padding: 1.25rem 1.35rem;
+      border-radius: 12px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.88rem;
+      line-height: 1.65;
+      overflow-x: auto;
+      border: 1px solid var(--border-color);
+      white-space: pre-wrap;
+    }
+
+    .copy-btn {
+      position: absolute;
+      top: 0.75rem;
+      right: 0.75rem;
+      background: rgba(255, 255, 255, 0.1);
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 0.35rem 0.75rem;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .copy-btn:hover {
+      background: var(--accent-primary);
+      color: #0b0f19;
+      border-color: var(--accent-primary);
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+      border-top: 1px solid var(--border-color);
+      margin-top: 3rem;
+    }
+
+    @media (max-width: 640px) {
+      .hero h1 {
+        font-size: 1.45rem;
+      }
+      .card {
+        padding: 1.25rem;
+      }
+    }
+
+    /* Mobile & Device Viewport Override Support (iPhone 15: 393px, iPhone 15 Pro Max: 430px) */
+    html[data-view-mode="mobile"] body {
+      font-size: 15px;
+      line-height: 1.68;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    html[data-view-mode="mobile"] .navbar {
+      padding: 0.65rem 0.95rem;
+      padding-top: max(0.65rem, env(safe-area-inset-top));
+    }
+
+    html[data-view-mode="mobile"] .brand {
+      font-size: 0.96rem;
+      gap: 0.5rem;
+    }
+
+    html[data-view-mode="mobile"] .brand-icon {
+      width: 28px;
+      height: 28px;
+      font-size: 0.8rem;
+    }
+
+    html[data-view-mode="mobile"] .btn-outline {
+      padding: 0.35rem 0.65rem;
+      font-size: 0.78rem;
+    }
+
+    html[data-view-mode="mobile"] .container {
+      padding: 1.1rem 0.95rem 3.5rem;
+    }
+
+    html[data-view-mode="mobile"] .hero {
+      padding: 1.25rem 1.15rem;
+      border-radius: 14px;
+      margin-bottom: 1.35rem;
+    }
+
+    html[data-view-mode="mobile"] .hero h1 {
+      font-size: 1.32rem;
+      line-height: 1.4;
+    }
+
+    html[data-view-mode="mobile"] .hero p {
+      font-size: 0.92rem;
+    }
+
+    html[data-view-mode="mobile"] .kpi-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.65rem;
+      margin-bottom: 1.65rem;
+    }
+
+    html[data-view-mode="mobile"] .kpi-card {
+      padding: 0.85rem 0.9rem;
+      border-radius: 12px;
+    }
+
+    html[data-view-mode="mobile"] .kpi-value {
+      font-size: 0.96rem;
+    }
+
+    html[data-view-mode="mobile"] .kpi-sub {
+      font-size: 0.76rem;
+      line-height: 1.4;
+    }
+
+    html[data-view-mode="mobile"] .section-header h2 {
+      font-size: 1.15rem;
+      line-height: 1.38;
+    }
+
+    html[data-view-mode="mobile"] .card {
+      padding: 1.15rem 1.05rem;
+      border-radius: 14px;
+    }
+
+    html[data-view-mode="mobile"] .card h3 {
+      font-size: 1.05rem;
+    }
+
+    html[data-view-mode="mobile"] .step-item {
+      padding: 0.8rem 0.9rem;
+      gap: 0.7rem;
+      font-size: 0.9rem;
+    }
+
+    html[data-view-mode="mobile"] .diagram-box {
+      padding: 0.85rem 0.5rem;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    html[data-view-mode="mobile"] pre {
+      font-size: 0.8rem;
+      padding: 2.3rem 0.9rem 1rem;
+    }
+
+    @media (max-width: 640px) {
+      .navbar {
+        padding: 0.65rem 0.95rem;
+        padding-top: max(0.65rem, env(safe-area-inset-top));
+      }
+      .container {
+        padding: 1.1rem 0.95rem 3.5rem;
+      }
+      .hero {
+        padding: 1.25rem 1.15rem;
+      }
+      .hero h1 {
+        font-size: 1.32rem;
+      }
+      .kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.65rem;
+      }
+      .card {
+        padding: 1.15rem 1.05rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation (Automatically hidden when embedded inside index.html iframe) -->
+  <nav class="navbar" id="postNavbar">
+    <a href="../index.html" target="_top" class="brand">
+      <div class="brand-icon">AI</div>
+      <span>政峰AI學習站</span>
+    </a>
+    <div class="nav-actions">
+      <a href="../index.html" target="_top" class="btn-outline" id="backToHubBtn">📚 歷史學習入口</a>
+      <button class="btn-outline" id="themeToggle" onclick="toggleTheme()">☀️ 切換淺色</button>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- Hero Header -->
+    <header class="hero">
+      <div class="hero-meta">
+        <span class="badge">📅 2026-12-24（週四）</span>
+        <span class="badge level">🎯 入門至進階：Prompt 實戰 × 文件自動化</span>
+        <span class="badge topic">🛡️ 鋼鐵人異議防彈 × 掃描件分流萃取</span>
+      </div>
+      <h1>別再寫一上場就被問倒的「自嗨提案」，也別讓掃描 PDF 與發票照片卡死自動化！Steelman 異議防彈說服術 ＆「文字密度分流 × VLM 算數對帳」掃描件萃取流</h1>
+      <p>
+        今天我們精準解決兩個職場與開發最常踩雷的卡關點：第一是請 AI 寫採購提案、升遷報告或業務簡報時，AI 總順著你講「一面倒好話」，結果開會時被主管一問預算與風險就當場啞口；第二是用 Python 或工具解析 PDF 與收據照片時，遇到掃描影像頁就讀出空白、整疊圖硬塞給多模態 AI 又把數字算錯的兩難困境！
+      </p>
+    </header>
+
+    <!-- Quick KPI Overview -->
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">主題一核心心法</div>
+        <div class="kpi-value">Steelman 異議防彈術</div>
+        <div class="kpi-sub">先替對手把反對理由升級到最強版，提前打好預防針</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">主題二自動化架構</div>
+        <div class="kpi-value">密度分流 × VLM 對帳</div>
+        <div class="kpi-sub">原生頁走免費文字層，掃描頁交視覺辨識＋算數驗算</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">實戰降本效果</div>
+        <div class="kpi-value">省 70% 視覺 Token</div>
+        <div class="kpi-sub">混合 PDF 免全頁轉圖，且數字錯算率趨近於 0</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">預估閱讀與實作</div>
+        <div class="kpi-value">10 分鐘閱讀 + 5 分鐘練習</div>
+        <div class="kpi-sub">內含 2 張流程架構圖 + 2 張對比表 + 雙模式萬用 Prompt</div>
+      </div>
+    </section>
+
+    <!-- Section 1: Deep Dive 1 -->
+    <section class="section">
+      <div class="section-header">
+        <span>🛡️</span>
+        <h2>今日實戰主題一：Steelman 鋼鐵人論證 × 異議防彈矩陣（Objection-Prebunking）</h2>
+      </div>
+
+      <div class="card">
+        <h3>為什麼請 AI 寫的說服提案，開會時常常 30 秒就被打槍？</h3>
+        <p>
+          當我們對 AI 下指令：「幫我寫一份說服老闆導入 AI 客服系統（或核准新設備預算）的提案」，語言模型預設會開啟<strong>「順風應聲蟲模式」</strong>——只挑對你有利的優點大吹特吹，例如「提升效率 50%、節省人力、接軌未來趨勢」。
+        </p>
+        <p>
+          但真正在會議室拍板的老闆、財務長（CFO）或資安負責人，心裡想的永遠是另一套問題：「導入前 3 個月的人力磨合成本算進去了嗎？」「客戶個資送雲端出事誰負責？」「如果試跑沒達標，怎麼退場才不會變沉沒成本？」當你的提案完全避而不談這些尖銳問題，對方只會覺得你沒想清楚，當場退件。
+        </p>
+
+        <div class="pain-point">
+          <strong>💡 一句話痛點破解：</strong> 真正高明的說服不是掩蓋缺點，而是借用哲學辯論的<strong>「Steelman（鋼鐵人論證）」</strong>——先逼 AI 化身最聰明的反對派，把對手的質疑升級到最強、最難駁倒的版本，再逐一補上證據與退路，提前把「預防針」織進簡報裡！
+        </div>
+
+        <!-- Mermaid Diagram 1 -->
+        <div class="diagram-box">
+          <pre class="mermaid">
+flowchart LR
+    A["📄 輸入你的原始提案\n目的 + 預算 + 預期效益"] --> B["🥊 第一步：Steelman 鋼鐵人攻擊\n模擬 CFO / 資安 / 執行端\n提出 3 個最強且有理有據的反對理由"]
+    B --> C["🧩 第二步：異議防彈矩陣\n配對：硬證據 / 最小試點方案 / 停損退場機制"]
+    C --> D["💉 第三步：Pre-bunking 預防針改寫\n在對方開口質疑前\n主動承認代價並端出解法"]
+    D --> E["✅ 防彈級提案定稿\n經得起會議室實戰拷問"]
+          </pre>
+          <div class="diagram-caption">圖 1：Steelman × 異議防彈四步閉環，將「單向自嗨文案」升級為「經得起拷問的決策提案」</div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>寫法層次</th>
+                <th>AI 常見思考方式</th>
+                <th>典型產出話術</th>
+                <th>會議室實際下場</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>❌ 傳統順風提案</strong><br>（只報喜不報憂）</td>
+                <td>討好使用者，放大樂觀假設、忽略轉換摩擦</td>
+                <td>「只要導入新工具，團隊效率將大幅躍升！」</td>
+                <td>主管問一句「資料搬家誰做、出錯誰扛」就全盤卡死</td>
+              </tr>
+              <tr>
+                <td><strong>⚠️ 稻草人反駁</strong><br>（自己立假靶子打）</td>
+                <td>列幾個不痛不癢的小問題假裝有思考過</td>
+                <td>「有人擔心員工需要學習，但我們辦一場教育訓練就好」</td>
+                <td>決策者覺得你避重就輕、沒有抓到真正的利害痛點</td>
+              </tr>
+              <tr>
+                <td><strong>✅ Steelman 防彈提案</strong><br>（先最強攻擊、再預先拆彈）</td>
+                <td>站在利害關係人 KPI 立場，逼出最致命質疑並給出止血方案</td>
+                <td>「財務最在意的 3 個月回本與退場風險，我們先用 1 萬元小試點 2 週驗證，不達標零違約金退場」</td>
+                <td>主管發現你想得比他還周全，信任感倍增、大幅提高過關率</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <ul class="step-list">
+          <li class="step-item">
+            <div class="step-num">1</div>
+            <div>
+              <strong>第一步：先定義「誰有權力說 No」，別泛泛問「幫我找缺點」：</strong>
+              在提案裡最怕問 AI「這份企劃有什麼缺點」，那只會換來「排版可以更好」的廢話。正確做法是點名<strong>2～3 位真實守門員角色</strong>（例如：盯投資報酬率的 CFO、盯合規風險的法務／資安、盯加班負擔的一線組長），要求 AI 分別戴上他們的眼鏡來審視。
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">2</div>
+            <div>
+              <strong>第二步：下達 Steelman 禁令——只准提出「連你也認同有道理」的最強反對：</strong>
+              要求 AI 針對每個守門員，各提出 1 個<strong>「最強烈、最專業、絕非無理取鬧」的鋼鐵人級反對論點</strong>，並且寫出對方背後真正擔心的 KPI 或恐懼是什麼（例如：不是「不喜歡新系統」，而是「怕換系統期間客訴漏接被扣績效」）。
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">3</div>
+            <div>
+              <strong>第三步：填寫「異議防彈三欄矩陣」（證據 ／ 退讓試點 ／ 退場條款）：</strong>
+              針對每一條最強反對，強迫自己與 AI 一起補齊三樣防彈裝備：(1) <strong>事實證據</strong>（同業案例或試算數字）、(2) <strong>最小可逆試點</strong>（能不能先拿 10% 業務試跑兩週而非全公司一次切換？）、(3) <strong>停損門檻</strong>（指標沒達標就喊卡的明確標準）。若發現某個異議根本答不出來，恭喜你——你剛在開會前救了自己一命，快先回頭修改方案本身！
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">4</div>
+            <div>
+              <strong>第四步：用「Pre-bunking（預防針句型）」把解法織進提案前兩頁：</strong>
+              最後才請 AI 改寫提案正文，並明確要求使用「先承認合理疑慮 ➔ 再端出具體護欄」的句型（例如：<em>「導入初期確實會增加 10% 覆核時間，因此我們安排了雙軌並行緩衝週…」</em>）。心理學研究證實，主動先說出限制與配套的人，在專業信任度上遠高於只會喊口號的提案者。
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Section 2: Deep Dive 2 -->
+    <section class="section">
+      <div class="section-header">
+        <span>🧾</span>
+        <h2>今日實戰主題二：掃描 PDF 與圖片文件救星——「文字密度分流 × VLM 算數對帳」混合萃取流</h2>
+      </div>
+
+      <div class="card">
+        <h3>為什麼處理 PDF 合約、報價單或發票照片時，常常不是讀出空白就是算錯帳？</h3>
+        <p>
+          很多人在做自動化整理時會遇到一個超真實的撞牆時刻：明明檔案副檔名都是 <code>.pdf</code>，前 5 份用 Python 或 <code>MarkItDown</code> 一秒就能抽成乾淨文字；第 6 份卻因為是影印機掃描檔、或客戶傳來的手機翻拍照片，程式讀出來居然是<strong>完全空白的 0 字元</strong>！
+        </p>
+        <p>
+          於是有人乾脆走極端：「那我全部截成圖片，整疊丟給 Gemini 或 Claude Vision 多模態模型看圖辨識不就好了？」結果立刻踩中另外兩個坑：第一，幾十頁純文字 PDF 全部轉圖片送進 VLM，<strong>Token 費用暴增 5～10 倍且速度極慢</strong>；第二，多模態模型在看模糊發票或密密麻麻的表格時，偶爾會看錯小數點或漏掉一行，甚至自己「腦補湊數」。
+        </p>
+
+        <div class="pain-point">
+          <strong>💡 一句話痛點破解：</strong> 最高性價比與零出錯的工程解法是<strong>「混合分流 ＋ 確定性對帳（Hybrid OCR-VLM Triage）」</strong>——先用 1 毫秒算文字密度把原生頁與掃描頁分開，只把真沒文字的圖片頁交給 VLM 看圖填表，最後再用 Python 做加減乘除驗算抓錯！
+        </div>
+
+        <!-- Mermaid Diagram 2 -->
+        <div class="diagram-box">
+          <pre class="mermaid">
+flowchart TD
+    In["📥 輸入文件\nPDF 混合檔 / 收據圖片 / 截圖"] --> Triage{"🔍 第一關：PyMuPDF 文字密度體檢\n每頁可提取字元數 >= 80 字？"}
+    Triage -- "是：原生數位文字頁" --> TextPath["⚡ 免費文字層直出\n0 視覺 Token・精準抽取文字"]
+    Triage -- "否：掃描影像頁 / 純圖片" --> Pre["🖼️ 第二關：影像前處理\n轉 200~300 DPI PNG + 方向校正 + 裁剪留白"]
+    Pre --> VLM["👁️ 第三關：VLM 結構化視覺萃取\n輸出固定 JSON + 低信心欄位標記"]
+    TextPath --> Check{"🧮 第四關：確定性算數對帳\n小計加總 === 總金額？"}
+    VLM --> Check
+    Check -- "✅ 驗算吻合" --> Done["💾 自動寫入 Excel / 資料庫"]
+    Check -- "❌ 差額異常 / 低信心" --> Human["🚨 標紅燈隔離\n附原圖頁碼交人工 5 秒複核"]
+          </pre>
+          <div class="diagram-caption">圖 2：「文字密度分流 × VLM 視覺萃取 × 算數對帳」四關卡架構，兼顧速度、成本與財務級準確率</div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>萃取方案比較</th>
+                <th>處理原生 PDF</th>
+                <th>處理掃描 PDF / 發票照</th>
+                <th>Token 成本與準確度</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>純文字工具</strong><br>（如 <code>pypdf</code> / 一般抽取）</td>
+                <td>⭐⭐⭐⭐⭐ 極快且免費</td>
+                <td>❌ 直接回傳空字串（完全失效）</td>
+                <td>成本極低，但遇到掃描檔或混合文件就靜默漏資料</td>
+              </tr>
+              <tr>
+                <td><strong>暴力全頁送 VLM</strong><br>（所有頁面都截圖餵大模型）</td>
+                <td>⭐⭐ 殺雞用牛刀、速度慢</td>
+                <td>⭐⭐⭐⭐ 強大但偶有數字幻覺</td>
+                <td>費用高、易被無關頁數塞爆上下文，算錯沒警訊</td>
+              </tr>
+              <tr>
+                <td><strong>傳統純 OCR</strong><br>（如未調校的 Tesseract）</td>
+                <td>⭐⭐ 畫蛇添足反而辨識錯</td>
+                <td>⭐⭐⭐ 遇跨欄表格、蓋章壓字易錯位</td>
+                <td>免 API 費，但繁中＋表格欄位對應常常支離破碎</td>
+              </tr>
+              <tr>
+                <td><strong>✅ 密度分流 × VLM ＋ 程式對帳</strong></td>
+                <td>⭐⭐⭐⭐⭐ <strong>自動走免費文字層</strong></td>
+                <td>⭐⭐⭐⭐⭐ <strong>高畫質轉圖 ＋ 算數紅燈護欄</strong></td>
+                <td><strong>省下 70%+ 視覺 Token</strong>，且金額／必填欄位有程式把關</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 style="margin-top: 1.35rem;">Step-by-step 四步驟打造「掃描件不卡關、數字零漏算」萃取管線</h3>
+        <ul class="step-list">
+          <li class="step-item">
+            <div class="step-num">1</div>
+            <div>
+              <strong>第一步：用 <code>PyMuPDF (fitz)</code> 做毫秒級「頁面文字密度分流」：</strong>
+              拿到一份 PDF 時，絕對不要「整份一起猜」。用 Python 迴圈讀取每一頁：只要 <code>len(page.get_text("text").strip()) >= 80</code>（可視文件調整門檻），代表這一頁本來就是電腦排版產生的數位文字，直接拿乾淨文字即可；只有字數少於門檻、或包含整頁大圖的頁面，才送進「視覺通道」。這一步在動輒 50 頁的合約附件裡（只有最後 2 頁簽名蓋章是掃描件），可以直接幫你省下 95% 的影像處理時間與費用！
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">2</div>
+            <div>
+              <strong>第二步：掃描頁轉圖別太糊也別太肥——鎖定 <code>200～300 DPI</code> 灰階／裁切優化：</strong>
+              預設的 72 DPI 截圖會讓發票上的「3」跟「8」、「0.05」的小數點糊成一團；但開到 600 DPI 又會讓檔案暴肥超時。實戰黃金甜區是 <strong>200～300 DPI</strong>（<code>matrix = fitz.Matrix(2.5, 2.5)</code> 大約就是 180～250 DPI），遇到歪斜的手機翻拍照時先轉正方向，確保人眼放大能清楚辨識每個小數點，再交給多模態模型。
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">3</div>
+            <div>
+              <strong>第三步：要求 VLM 輸出「結構化 JSON ＋ 自我信心標記」：</strong>
+              千萬別只叫 VLM「幫我把這張單據打成文字」。要規定它嚴格回傳 JSON Schema，而且每個關鍵欄位都要多帶一個自我誠實指標，例如 <code>"low_confidence_fields": ["tax_id", "unit_price"]</code> 與 <code>"uncertain_reason": "蓋章壓住十位數"</code>。同時在 Prompt 明確宣告：<strong>「看不清楚的字元寧可回傳 null 並列入低信心清單，嚴禁猜測補齊！」</strong>
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">4</div>
+            <div>
+              <strong>第四步：用 Python 確定性驗算當「最後守門員（Accounting Guard）」：</strong>
+              VLM 交出 JSON 後，立刻交由 10 行 Python 程式執行鐵面無私的數學檢核：例如驗證「稅前金額 + 稅額 == 總計」、「所有明細 <code>qty * unit_price</code> 加總 == 小計」，以及統編是否為 8 碼數字、日期格式是否合法。只要驗算結果吻合且 <code>low_confidence_fields</code> 為空，才亮綠燈自動入帳；只要差 1 元就自動標紅燈並附上該頁縮圖連結，讓你只要花 5 秒鐘人工確認有疑義的那 1 張即可！
+            </div>
+          </li>
+        </ul>
+
+        <div class="pro-tip">
+          <strong>📌 一句話讓 AI 幫你寫出正確處理管線的實戰口訣：</strong><br>
+          下次請 Cursor、Claude Code 或 ChatGPT 寫「批量整理 PDF 報價單／發票／合約」腳本時，記得在需求最後指定這四個關鍵字：<strong>「用 PyMuPDF 逐頁依字數分流原生文字頁與掃描頁 ➔ 掃描頁轉 250 DPI PNG 送 VLM 輸出 JSON ➔ 模糊字禁猜填 null 並附 low_confidence 欄位 ➔ Python 自動驗算明細加總與總金額，不平帳就標 NEEDS_REVIEW！」</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Micro-Action & Prompt -->
+    <section class="section">
+      <div class="section-header">
+        <span>💡</span>
+        <h2>今日 5 分鐘實戰練習（Micro-Action）：雙模式「Steelman 異議防彈教練 ＆ 掃描件分流萃取腳本生成器」</h2>
+      </div>
+
+      <div class="card">
+        <h3>二選一立刻試跑：5 分鐘幫你的重要提案裝上防彈背心，或生出一支能搞定混合掃描 PDF 的自動化腳本！</h3>
+        <p>
+          點擊右上角複製下方模板，依你今天的需求保留 <strong>模式 A（Steelman 提案異議預演與防彈改寫器）</strong> 或 <strong>模式 B（PyMuPDF 文字密度分流 × VLM 算數對帳腳本生成器）</strong>，貼進 ChatGPT、Claude、Gemini 或 Cursor 即可馬上套用：
+        </p>
+
+        <div class="code-wrapper">
+          <button class="copy-btn" onclick="copyPrompt(this)">📋 複製 Prompt</button>
+          <pre id="dailyPrompt">【任務模式選擇】（請依實際需求保留「模式 A」或「模式 B」）
+
+=== 模式 A：Steelman 鋼鐵人論證 × 異議防彈提案審查教練 ===
+你現在是一位兼具「挑剔投資人 / 財務長 / 資安合規官」視角的溝通戰略顧問。
+請不要當順風應聲蟲誇獎我的提案！請嚴格運用「Steelman 鋼鐵人論證 ➔ 異議防彈矩陣 ➔ Pre-bunking 預防針改寫」三步法幫我強化下方提案（使用繁體中文）：
+
+&lt;proposal_draft&gt;
+- 我想推動的提案／採購／改變：[例如：為團隊採購每人每月 $20 美金的 AI 輔助工具，或申請將週會改為非同步書面回報]
+- 握有否決權的關鍵決策者：[例如：重視成本回本的老闆 / 擔心個資外洩的資訊主管 / 怕工作量增加的資深同事]
+- 我目前的理由與證據：[貼上你的草稿、預期好處或簡報大綱]
+&lt;/proposal_draft&gt;
+
+【請嚴格依以下 4 個區塊輸出，缺一不可】
+1. **Steelman 鋼鐵人最強反對清單（限 3 條）**：
+   - 分別站在上述關鍵決策者最在意的 KPI 立場，寫出「連提案者自己看完都會覺得確實很棘手」的最強反對理由（禁止寫無關痛癢的小缺點），並點出對方背後真正害怕的風險。
+2. **異議防彈矩陣（Markdown 表格）**：
+   - 針對上述 3 條異議，逐一配對：(a) 可立即補齊的硬證據／試算方式、(b) 降低對方恐懼的「最小可逆試點方案（例如限時 2 週 / 10% 範圍試跑）」、(c) 明確的「停損退場條件」。
+3. **致命缺口警告（若有）**：
+   - 如果我的提案中有哪一點是「目前硬傷、靠話術圓不過去的」，請老實點破並建議我開會前要先補做哪項準備。
+4. **Pre-bunking 預防針式開場白（可直接放進簡報或信件前 150 字）**：
+   - 示範如何在對方開口質疑前，就先主動坦承代價並給出護欄，大幅拉高專業信任感。
+
+--------------------------------------------------
+
+=== 模式 B：PyMuPDF 文字密度分流 × VLM 視覺萃取與算數對帳腳本生成器 ===
+你現在是一位重視「成本控管、結構化驗收與財務級防呆」的 Python 自動化工程師。
+我有一批 PDF 與圖片文件（包含數位文字 PDF、掃描影像 PDF、以及手機翻拍單據／表格照片），請幫我設計「混合分流 ＋ 算數對帳」的自動化管線。
+
+&lt;document_task&gt;
+- 文件類型與來源：[例如：廠商報價單與發票 PDF/JPG 混合資料夾]
+- 我想穩定抽取的欄位：[例如：廠商名稱、單據日期、發票號碼、明細陣列（品名/數量/單價/小計）、稅額、總金額]
+- 我偏好的 VLM 模型或工具：[例如：Gemini API (google-genai) / OpenAI Vision / 本機 Ollama Qwen-VL]
+&lt;/document_task&gt;
+
+【請依以下 4 步產出可直接落地的 Python 單檔工具骨架】
+1. **分流診斷邏輯（PyMuPDF / `fitz`）**：
+   - 寫出逐頁檢查 `page.get_text("text")` 字元密度的函式：文字足夠的原生頁走純文字通道；字元過少或純影像頁才以 250 DPI 轉成 PNG 送進 VLM，省下無謂的視覺 Token。
+2. **零腦補 VLM Prompt 與 JSON Schema 契約**：
+   - 定義包含 `items` 明細、`total_amount` 與 `low_confidence_fields` 的結構化輸出格式，並明文禁止 VLM 對模糊或被印章遮住的數字進行猜測（看不清必須回傳 `null`）。
+3. **確定性算數對帳守門員（`verify_invoice_math`）**：
+   - 寫出純 Python 驗算函式：核對「每筆明細 `qty * unit_price == subtotal`」與「明細加總 + 稅額 == 總金額」（允許 1 元四捨五入容差），以及檢查 `low_confidence_fields` 是否為空。
+4. **紅綠燈輸出與人工複核介面設計**：
+   - 驗算通過者寫入乾淨 CSV/JSON；不平帳或低信心者自動歸類到 `NEEDS_REVIEW` 清單並保留原檔名與頁碼，方便人工 5 秒定位複核。</pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>政峰AI學習站 Daily AI Learning Hub • 為您量身打造的專屬知識庫</p>
+  </footer>
+
+  <script>
+    // Theme toggle with localStorage persistence
+
+    function applyPostViewMode(mode) {
+      const effective = (mode === 'auto')
+        ? (window.innerWidth <= 820 ? 'mobile' : 'desktop')
+        : mode;
+      document.documentElement.setAttribute('data-view-mode', effective);
+      const vBtn = document.getElementById('viewModeToggle');
+      if (vBtn) {
+        vBtn.innerHTML = effective === 'mobile' ? '💻 電腦版' : '📱 手機版';
+      }
+    }
+
+    function togglePostViewMode() {
+      const cur = document.documentElement.getAttribute('data-view-mode') || 'desktop';
+      const next = cur === 'mobile' ? 'desktop' : 'mobile';
+      localStorage.setItem('ai-hub-view-mode', next);
+      applyPostViewMode(next);
+    }
+
+    function applyTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      localStorage.setItem('ai-hub-theme', theme);
+      const btn = document.getElementById('themeToggle');
+      if (btn) {
+        btn.innerHTML = theme === 'dark' ? '☀️ 切換淺色' : '🌙 切換深色';
+      }
+    }
+
+    function toggleTheme() {
+      const current = document.documentElement.getAttribute('data-theme') || 'dark';
+      const next = current === 'dark' ? 'light' : 'dark';
+      applyTheme(next);
+    }
+
+    // Initialize saved theme (default dark) & detect if inside index.html iframe
+    (function () {
+      const saved = localStorage.getItem('ai-hub-theme') || 'dark';
+      applyTheme(saved);
+      applyPostViewMode('auto');
+      window.addEventListener('resize', () => applyPostViewMode('auto'));
+      if (window.self !== window.top) {
+        const nav = document.getElementById('postNavbar');
+        if (nav) nav.style.display = 'none';
+      }
+      window.addEventListener('storage', (e) => {
+        if (e.key === 'ai-hub-theme' && e.newValue) {
+          applyTheme(e.newValue);
+        }
+        if (e.key === 'ai-hub-view-mode' && e.newValue) {
+          applyPostViewMode(e.newValue);
+        }
+      });
+    })();
+
+    // Copy Prompt helper
+    function copyPrompt(btn) {
+      const text = document.getElementById('dailyPrompt').innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        const original = btn.innerHTML;
+        btn.innerHTML = '✅ 已複製！';
+        setTimeout(() => { btn.innerHTML = original; }, 2000);
+      });
+    }
+  </script>
+</body>
+</html>
