@@ -777,7 +777,7 @@
 
     <div class="topbar-right">
       <button class="action-btn qr-btn-desktop" onclick="toggleQrModal(true)" title="手機掃碼連線">📲 手機外網連線</button>
-      <a id="openNewTabLink" href="posts/2026-12-24.html" target="_blank" class="action-btn" title="在新分頁單獨開啟">↗ 單頁</a>
+      <a id="openNewTabLink" href="posts/2026-12-28.html" target="_blank" class="action-btn" title="在新分頁單獨開啟">↗ 單頁</a>
       <button class="action-btn" id="hubThemeBtn" onclick="toggleHubTheme()">☀️ 淺色</button>
     </div>
   </header>
@@ -847,18 +847,18 @@
 
         <div class="sidebar-footer">
           <span>🕗 每日 20:00 自動更新</span>
-          <span id="postCount">共 53 篇</span>
+          <span id="postCount">共 54 篇</span>
         </div>
       </aside>
 
       <!-- Right / Full Main Content Frame -->
       <section class="viewer">
         <div class="viewer-toolbar">
-          <span class="current-post-label" id="currentPostLabel">正在閱讀：2026-12-24（週四）｜別再寫一上場就被問倒的「自嗨提案」，也別讓掃描 PDF 與發票照片卡死自動化！Steelman 異議防彈說服術 ＆「文字密度分流 × VLM 算數對帳」掃描件萃取流</span>
+          <span class="current-post-label" id="currentPostLabel">正在閱讀：2026-12-28（週一）｜別再讓 AI 寫出「空洞套話摘要」，也別在 8 個視窗間來回複製貼上！Chain-of-Density 密度遞增提純術 ＆「OS 級 1 鍵剪貼簿 AI 引擎」實戰流</span>
         </div>
 
         <div class="iframe-scroll-wrapper" id="iframeWrapper">
-          <iframe id="contentFrame" src="posts/2026-12-24.html" title="Daily AI Learning Content" scrolling="yes"></iframe>
+          <iframe id="contentFrame" src="posts/2026-12-28.html" title="Daily AI Learning Content" scrolling="yes"></iframe>
         </div>
 
         <!-- Mobile Bottom Navigation Bar (For iPhone 15 / 15 Pro Max Thumb Reach) -->
@@ -892,6 +892,14 @@
 
     // Daily posts manifest — updated automatically by the daily 20:00 automation
     const POSTS = [
+      {
+        date: "2026-12-28（週一）",
+        title: "別再讓 AI 寫出「空洞套話摘要」，也別在 8 個視窗間來回複製貼上！Chain-of-Density 密度遞增提純術 ＆「OS 級 1 鍵剪貼簿 AI 引擎」實戰流",
+        summary: "破解請 AI 寫摘要總換來「本文探討了……的重要性」卻把關鍵數字與但書刪光的流水帳陷阱，以及每次用 AI 都要反白複製切視窗的 8 步上下文切換耗損！深入拆解「字數緊箍咒 ＋ 套話黑名單 ➔ 3 輪去水補實融合 ➔ 關鍵實體留存稽核表」的 Chain-of-Density (CoD) 高密度提純術；並手把手示範如何透過 Apple 捷徑、Raycast 或熱鍵腳本，打造具備「原剪貼簿備份 × 本機敏感詞預檢 × HUD 預覽確認」的 OS 級 1 鍵隨身 AI 引擎。",
+        path: "posts/2026-12-28.html",
+        hasYoutube: false,
+        tags: ["Chain-of-Density", "CoD摘要術", "實體留存稽核", "Prompt工程", "Apple捷徑", "Raycast", "剪貼簿自動化", "OS熱鍵引擎"]
+      },
       {
         date: "2026-12-24（週四）",
         title: "別再寫一上場就被問倒的「自嗨提案」，也別讓掃描 PDF 與發票照片卡死自動化！Steelman 異議防彈說服術 ＆「文字密度分流 × VLM 算數對帳」掃描件萃取流",

@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>2026-12-28｜政峰AI學習站 Daily AI Learning Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script type="module">
+    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+    window.mermaid = mermaid;
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: document.documentElement.getAttribute('data-theme') === 'light' ? 'default' : 'dark',
+      securityLevel: 'loose',
+      fontFamily: '"Noto Sans TC", "Inter", sans-serif'
+    });
+  </script>
+  <style>
+    :root[data-theme="dark"] {
+      --bg-primary: #0b0f19;
+      --bg-secondary: #111827;
+      --bg-card: #161f33;
+      --bg-card-hover: #1e2942;
+      --bg-code: #090d16;
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --border-color: #1e293b;
+      --accent-primary: #38bdf8;
+      --accent-secondary: #818cf8;
+      --accent-emerald: #34d399;
+      --accent-amber: #fbbf24;
+      --accent-rose: #fb7185;
+      --badge-bg: rgba(56, 189, 248, 0.12);
+      --shadow-card: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+    }
+
+    :root[data-theme="light"] {
+      --bg-primary: #f8fafc;
+      --bg-secondary: #ffffff;
+      --bg-card: #ffffff;
+      --bg-card-hover: #f1f5f9;
+      --bg-code: #0f172a;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --border-color: #e2e8f0;
+      --accent-primary: #0284c7;
+      --accent-secondary: #4f46e5;
+      --accent-emerald: #059669;
+      --accent-amber: #d97706;
+      --accent-rose: #e11d48;
+      --badge-bg: rgba(2, 132, 199, 0.1);
+      --shadow-card: 0 8px 24px -6px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Noto Sans TC', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.75;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* Top Navigation */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--bg-secondary);
+      border-bottom: 1px solid var(--border-color);
+      padding: 0.85rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      backdrop-filter: blur(12px);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: var(--text-primary);
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      padding: 0.45rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: all 0.2s ease;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent-primary);
+      color: var(--accent-primary);
+      background: var(--badge-bg);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 2.2rem 1.5rem 4rem;
+    }
+
+    /* Hero Banner */
+    .hero {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.12), rgba(129, 140, 248, 0.12));
+      border: 1px solid var(--border-color);
+      border-radius: 18px;
+      padding: 2rem 2.2rem;
+      margin-bottom: 2.2rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .badge {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.28rem 0.75rem;
+      border-radius: 999px;
+      background: var(--badge-bg);
+      color: var(--accent-primary);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+    }
+
+    .badge.level {
+      background: rgba(52, 211, 153, 0.14);
+      color: var(--accent-emerald);
+      border-color: rgba(52, 211, 153, 0.3);
+    }
+
+    .badge.focus {
+      background: rgba(129, 140, 248, 0.14);
+      color: var(--accent-secondary);
+      border-color: rgba(129, 140, 248, 0.3);
+    }
+
+    .hero h1 {
+      font-size: 1.85rem;
+      line-height: 1.35;
+      margin-bottom: 0.75rem;
+      letter-spacing: -0.01em;
+    }
+
+    .hero p {
+      color: var(--text-secondary);
+      font-size: 1.02rem;
+    }
+
+    /* Quick Summary Cards */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .kpi-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 1.2rem 1.35rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .kpi-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.35rem;
+    }
+
+    .kpi-value {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 0.25rem;
+    }
+
+    .kpi-sub {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    /* Section Styling */
+    .section {
+      margin-bottom: 2.8rem;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .section-header h2 {
+      font-size: 1.38rem;
+      font-weight: 700;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 1.65rem 1.85rem;
+      margin-bottom: 1.35rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.65rem;
+      color: var(--accent-primary);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .card p + p {
+      margin-top: 0.8rem;
+    }
+
+    .pain-point {
+      background: rgba(251, 191, 36, 0.1);
+      border-left: 4px solid var(--accent-amber);
+      padding: 0.85rem 1.1rem;
+      border-radius: 0 10px 10px 0;
+      margin: 0.9rem 0 1.2rem;
+      font-size: 0.95rem;
+    }
+
+    .pain-point strong {
+      color: var(--accent-amber);
+    }
+
+    .tip-box {
+      background: rgba(52, 211, 153, 0.1);
+      border-left: 4px solid var(--accent-emerald);
+      padding: 0.85rem 1.1rem;
+      border-radius: 0 10px 10px 0;
+      margin: 1.1rem 0 0.4rem;
+      font-size: 0.94rem;
+    }
+
+    .tip-box strong {
+      color: var(--accent-emerald);
+    }
+
+    .step-list {
+      list-style: none;
+      display: grid;
+      gap: 0.85rem;
+      margin-top: 1rem;
+    }
+
+    .step-item {
+      display: flex;
+      gap: 0.9rem;
+      align-items: flex-start;
+      background: var(--bg-secondary);
+      padding: 0.95rem 1.15rem;
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+    }
+
+    .step-num {
+      background: var(--accent-primary);
+      color: #0b0f19;
+      font-weight: 700;
+      font-size: 0.82rem;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 0.15rem;
+    }
+
+    /* Comparison Table */
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 1.1rem;
+      margin-bottom: 1.1rem;
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+      background: var(--bg-secondary);
+    }
+
+    th, td {
+      padding: 0.85rem 1rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border-color);
+      vertical-align: top;
+    }
+
+    th {
+      background: rgba(56, 189, 248, 0.08);
+      color: var(--accent-primary);
+      font-weight: 600;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.86em;
+      background: rgba(56, 189, 248, 0.1);
+      color: var(--accent-primary);
+      padding: 0.12rem 0.4rem;
+      border-radius: 5px;
+    }
+
+    /* Diagram Container */
+    .diagram-box {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 1.5rem;
+      margin: 1.1rem 0;
+      overflow-x: auto;
+      text-align: center;
+    }
+
+    .diagram-caption {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-top: 0.65rem;
+      text-align: center;
+    }
+
+    /* Code / Prompt Box */
+    .code-wrapper {
+      position: relative;
+      margin-top: 1rem;
+    }
+
+    pre {
+      background: var(--bg-code);
+      color: #e2e8f0;
+      padding: 1.25rem 1.35rem;
+      border-radius: 12px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.88rem;
+      line-height: 1.65;
+      overflow-x: auto;
+      border: 1px solid var(--border-color);
+      white-space: pre-wrap;
+    }
+
+    .copy-btn {
+      position: absolute;
+      top: 0.75rem;
+      right: 0.75rem;
+      background: rgba(255, 255, 255, 0.1);
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 0.35rem 0.75rem;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .copy-btn:hover {
+      background: var(--accent-primary);
+      color: #0b0f19;
+      border-color: var(--accent-primary);
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+      border-top: 1px solid var(--border-color);
+      margin-top: 3rem;
+    }
+
+    @media (max-width: 640px) {
+      .hero h1 {
+        font-size: 1.45rem;
+      }
+      .card {
+        padding: 1.25rem;
+      }
+    }
+
+    /* Mobile & Device Viewport Override Support (iPhone 15: 393px, iPhone 15 Pro Max: 430px) */
+    html[data-view-mode="mobile"] body {
+      font-size: 15px;
+      line-height: 1.68;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    html[data-view-mode="mobile"] .navbar {
+      padding: 0.65rem 0.95rem;
+      padding-top: max(0.65rem, env(safe-area-inset-top));
+    }
+
+    html[data-view-mode="mobile"] .brand {
+      font-size: 0.96rem;
+      gap: 0.5rem;
+    }
+
+    html[data-view-mode="mobile"] .brand-icon {
+      width: 28px;
+      height: 28px;
+      font-size: 0.8rem;
+    }
+
+    html[data-view-mode="mobile"] .btn-outline {
+      padding: 0.35rem 0.65rem;
+      font-size: 0.78rem;
+    }
+
+    html[data-view-mode="mobile"] .container {
+      padding: 1.1rem 0.95rem 3.5rem;
+    }
+
+    html[data-view-mode="mobile"] .hero {
+      padding: 1.25rem 1.15rem;
+      border-radius: 14px;
+      margin-bottom: 1.35rem;
+    }
+
+    html[data-view-mode="mobile"] .hero h1 {
+      font-size: 1.32rem;
+      line-height: 1.4;
+    }
+
+    html[data-view-mode="mobile"] .hero p {
+      font-size: 0.92rem;
+    }
+
+    html[data-view-mode="mobile"] .kpi-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.65rem;
+      margin-bottom: 1.65rem;
+    }
+
+    html[data-view-mode="mobile"] .kpi-card {
+      padding: 0.85rem 0.9rem;
+      border-radius: 12px;
+    }
+
+    html[data-view-mode="mobile"] .kpi-value {
+      font-size: 0.96rem;
+    }
+
+    html[data-view-mode="mobile"] .kpi-sub {
+      font-size: 0.76rem;
+      line-height: 1.4;
+    }
+
+    html[data-view-mode="mobile"] .section-header h2 {
+      font-size: 1.15rem;
+      line-height: 1.38;
+    }
+
+    html[data-view-mode="mobile"] .card {
+      padding: 1.15rem 1.05rem;
+      border-radius: 14px;
+    }
+
+    html[data-view-mode="mobile"] .card h3 {
+      font-size: 1.05rem;
+    }
+
+    html[data-view-mode="mobile"] .step-item {
+      padding: 0.8rem 0.9rem;
+      gap: 0.7rem;
+      font-size: 0.9rem;
+    }
+
+    html[data-view-mode="mobile"] .diagram-box {
+      padding: 0.85rem 0.5rem;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    html[data-view-mode="mobile"] pre {
+      font-size: 0.8rem;
+      padding: 2.3rem 0.9rem 1rem;
+    }
+
+    @media (max-width: 640px) {
+      .navbar {
+        padding: 0.65rem 0.95rem;
+        padding-top: max(0.65rem, env(safe-area-inset-top));
+      }
+      .container {
+        padding: 1.1rem 0.95rem 3.5rem;
+      }
+      .hero {
+        padding: 1.25rem 1.15rem;
+      }
+      .hero h1 {
+        font-size: 1.32rem;
+      }
+      .kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.65rem;
+      }
+      .card {
+        padding: 1.15rem 1.05rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation (Automatically hidden when embedded inside index.html iframe) -->
+  <nav class="navbar" id="postNavbar">
+    <a href="../index.html" target="_top" class="brand">
+      <div class="brand-icon">AI</div>
+      <span>政峰AI學習站</span>
+    </a>
+    <div class="nav-actions">
+      <a href="../index.html" target="_top" class="btn-outline" id="backToHubBtn">📚 歷史學習入口</a>
+      <button class="btn-outline" id="themeToggle" onclick="toggleTheme()">☀️ 切換淺色</button>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- Hero Header -->
+    <header class="hero">
+      <div class="hero-meta">
+        <span class="badge">📅 2026-12-28（週一）</span>
+        <span class="badge level">🎯 入門至進階：Prompt 工程 × 桌面生產力</span>
+        <span class="badge focus">⚡ 零廢話提純 × 跨 App 熱鍵喚醒</span>
+      </div>
+      <h1>別再讓 AI 寫出「空洞套話摘要」，也別在 8 個視窗間來回複製貼上！Chain-of-Density 密度遞增提純術 ＆「OS 級 1 鍵剪貼簿 AI 引擎」實戰流</h1>
+      <p>
+        每週一面對堆積如山的長篇報告、郵件與技術文件，最常踩進兩個效率黑洞：第一是請 AI 寫摘要卻換來「本文探討了……的重要性」這種毫無營養的流水帳，真正值錢的數字與但書全被刪掉；第二是每次用 AI 都要重複「反白 ➔ 複製 ➔ 切視窗 ➔ 貼上 ➔ 打指令 ➔ 等結果 ➔ 切回來」的 8 步上下文切換。今天帶你用 <strong>Chain-of-Density (CoD)</strong> 把資訊密度壓到極限，再把它封裝成<strong>作業系統級 1 鍵熱鍵</strong>，從此任何軟體裡按一鍵就原地召喚 AI 副駕駛！
+      </p>
+    </header>
+
+    <!-- Quick KPI Overview -->
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">主題一核心心法</div>
+        <div class="kpi-value">Chain-of-Density (CoD)</div>
+        <div class="kpi-sub">固定字數上限，靠 3 輪「擠廢話、塞實體」拉高資訊濃度</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">防漏關鍵機制</div>
+        <div class="kpi-value">Entity Retention Audit</div>
+        <div class="kpi-sub">最後補上「關鍵實體留存對帳表」，確保數字與截止日零遺漏</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">主題二核心武器</div>
+        <div class="kpi-value">OS 級 1 鍵剪貼簿引擎</div>
+        <div class="kpi-sub">Apple 捷徑 / Raycast / 熱鍵 CLI 消除 8 步視窗切換</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">預估閱讀與實作</div>
+        <div class="kpi-value">10 分鐘閱讀 + 5 分鐘練習</div>
+        <div class="kpi-sub">內含 2 張架構流程圖 + 2 份比較表 + 1 組即用模板</div>
+      </div>
+    </section>
+
+    <!-- Section 1: Deep Dive 1 -->
+    <section class="section">
+      <div class="section-header">
+        <span>🧬</span>
+        <h2>今日實戰主題一：Chain-of-Density（CoD 資訊密度遞增摘要術）× 關鍵實體留存稽核</h2>
+      </div>
+
+      <div class="card">
+        <h3>為什麼請 AI「濃縮重點」時，總是留下一堆廢話卻刪光真數據？</h3>
+        <p>
+          當我們只對 AI 下達「請幫我把這份 3,000 字文件濃縮成 150 字摘要」時，大型語言模型基於流暢度偏好，會優先保留「主旨句、過渡詞與安全結論」（例如：<em>「本報告全面分析了市場趨勢與潛在風險，並提出多項可行建議……」</em>），卻把真正決定判斷的<strong>具體百分比、時間節點、責任部門與例外但書</strong>通通省略。結果摘要看起來很順，讀完卻依然得回頭翻原文！
+        </p>
+
+        <div class="pain-point">
+          <strong>💡 一句話痛點破解：</strong> 好摘要的秘密不是「寫短」，而是「單位字數裡的關鍵事實密度」。透過 <strong>Chain-of-Density（資訊密度遞增循環）</strong>，給 AI 一道<strong>「總字數不准增加，但每輪必須再塞入 2～3 個遺漏關鍵實體」</strong>的緊箍咒，逼它主動把空洞套話擠出去！
+        </div>
+
+        <p>
+          這套由 Salesforce 與 MIT 研究團隊驗證的 Prompt 技巧，核心原理非常直覺：人類總編修稿時，第一稿先抓架構，第二、三稿才不斷「刪贅字、補數據」。我們讓 AI 在單次對話裡自我迭代 3 輪，並且強制要求第 3 輪結束後附上一份<strong>「關鍵實體留存稽核（Entity Retention Audit）」</strong>，由 AI 自我檢查還有沒有漏掉重要數字或否定條件。
+        </p>
+
+        <!-- Mermaid Diagram 1 -->
+        <div class="diagram-box">
+          <pre class="mermaid">
+flowchart LR
+    Raw["📄 原始長文輸入\n會議紀錄 / 財報 / 技術公告"] --> R1["📝 Round 1：基礎初稿\n先寫 100 字通順摘要\n(常見問題：套話多、實體少)"]
+    R1 --> Check1{"🔍 掃描遺漏實體\n少了哪些數字/人名/但書？"}
+    Check1 --> R2["🗜️ Round 2：去水補實\n維持 100 字上限\n刪掉『本文指出』等空話\n硬塞進 3 個高價值實體"]
+    R2 --> Check2{"🔍 再次掃描與壓縮\n是否出現句法過度擠壓？"}
+    Check2 --> R3["💎 Round 3：高密度定稿\n字數不變、實體密度翻倍\n句式仍保持自然可讀"]
+    R3 --> Audit["✅ 關鍵實體留存稽核表\n1. 已收錄實體清單\n2. 刻意捨棄之次要細節\n3. 高風險數字/期限複核"]
+          </pre>
+          <div class="diagram-caption">圖 1：Chain-of-Density (CoD) 三輪「去水補實」密度壓縮與實體稽核工作流</div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>摘要模式</th>
+                <th>寫法特徵</th>
+                <th>資訊密度（每百字實體數）</th>
+                <th>常見盲點與風險</th>
+                <th>最佳適用場景</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>一般一句話／段落摘要</strong><br>（直接要求「幫我總結」）</td>
+                <td>高度依賴連接詞與抽象評價（如「顯著提升、值得關注」）</td>
+                <td>偏低（約 3～5 個實體）</td>
+                <td>讀起來像新聞導言，關鍵金額、版本號與條件全被平滑掉</td>
+                <td>快速判斷這篇文章「跟自己有沒有關」的初篩</td>
+              </tr>
+              <tr>
+                <td><strong>無約束條列重點</strong><br>（要求「列出 5 點重點」）</td>
+                <td>容易變成原文段落縮寫，篇幅常膨脹到 400～600 字</td>
+                <td>中等（但冗字與重複概念多）</td>
+                <td>主管或忙碌的自己根本懶得看完，重點之間缺乏密度排序</td>
+                <td>需要保留細節脈絡的內部備忘草稿</td>
+              </tr>
+              <tr>
+                <td><strong>Chain-of-Density (CoD)</strong><br>（定額字數 ＋ 3 輪實體融合）</td>
+                <td>禁用套話黑名單，每輪強迫擠入 2～3 個具名實體並重寫句型</td>
+                <td>極高（約 10～15 個實體，可達傳統 3 倍）</td>
+                <td>若迭代超過 4 輪可能變「電報體」太難讀，建議鎖定 3 輪為最佳平衡點</td>
+                <td>高管簡報、每日情報卡片、合約與技術變更快速判讀</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <ul class="step-list">
+          <li class="step-item">
+            <div class="step-num">1</div>
+            <div>
+              <strong>鎖定「字數緊箍咒」與「套話黑名單」：</strong> 明確規定摘要必須落在 <code>100～120 字</code> 之間，並明文禁止出現「本文探討了、總而言之、值得注意的是、在當今環境下」等零資訊量填充詞。
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">2</div>
+            <div>
+              <strong>定義你眼中的「高價值實體（Salient Entities）」：</strong> 告訴 AI 哪些東西才算實體——例如 <code>具體數字/百分比</code>、<code>日期與截止期限</code>、<code>工具/版本/機構名稱</code>、<code>前提條件與否定但書（除非／不得）</code>。不同領域可微調這份清單。
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">3</div>
+            <div>
+              <strong>執行 3 輪「找漏 ➔ 融合重寫」迴圈：</strong> 第 1 輪先寫初稿；第 2、3 輪要求 AI 先點名「上一輪沒寫到的 3 個關鍵實體」，再透過改寫動詞與合併子句把它們塞進原本的字數框裡。
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">4</div>
+            <div>
+              <strong>產出「最終版 ＋ 捨棄清單」雙保險：</strong> 最後請 AI 只將第 3 輪定稿放在最上方方便閱讀，並在下方附一個極簡對照：「哪些次要資訊為了控字數被移除了？」讓你 3 秒確認沒有誤刪致命例外。
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Section 2: Deep Dive 2 -->
+    <section class="section">
+      <div class="section-header">
+        <span>⚡</span>
+        <h2>今日實戰主題二：跨 App 零切換！「OS 級 1 鍵剪貼簿 AI 引擎」實戰架構</h2>
+      </div>
+
+      <div class="card">
+        <h3>別再把網頁瀏覽器當成唯一的 AI 入口！把 AI 變成作業系統的隱形肌肉</h3>
+        <p>
+          好不容易打磨出一套像 Chain-of-Density 這麼強的 Prompt，但現實工作裡為什麼還是常常懶得用？因為<strong>「切換成本太高」</strong>！當你在 Outlook / Gmail 看一封 2,000 字英文信、在 Slack 看同事長篇討論、或在 PDF 裡查資料時，每次都要「反白 ➔ 複製 ➔ 切到瀏覽器 ➔ 開新對話 ➔ 貼上 Prompt ➔ 貼上內文 ➔ 等回應 ➔ 切回原本 App」，一整天光視窗切換就消耗掉大量的專注力。
+        </p>
+
+        <div class="pain-point">
+          <strong>💡 一句話痛點破解：</strong> 不要讓人去找 AI 視窗，要讓 AI 在你游標所在處「隨叫隨到」！透過 <strong>Apple 捷徑（macOS/iOS 內建免費）</strong>、<strong>Raycast</strong> 或 <strong>單檔 CLI 熱鍵腳本</strong>，把常用的 3～5 個 Prompt 綁定成全局快捷鍵，選字按一鍵、2 秒直接彈出提純結果。
+        </div>
+
+        <p>
+          但實戰中直接讓熱鍵「自動送出文字並覆蓋剪貼簿」其實藏著兩個隱憂：一是萬一不小心選到含密碼、身分證或客戶統編的文字會誤送雲端；二是如果 AI 輸出失敗或結果不滿意，你原本複製的重要內容會被洗掉。因此一個成熟的 <strong>OS 級剪貼簿 AI 引擎</strong>，必須內建「本機敏感詞預檢」與「HUD 預覽確認（先看再決定要不要貼回）」雙護欄！
+        </p>
+
+        <!-- Mermaid Diagram 2 -->
+        <div class="diagram-box">
+          <pre class="mermaid">
+flowchart TD
+    Select["🖱️ 在任意軟體反白選取文字\nEmail / PDF / 瀏覽器 / 編輯器"] --> Hotkey["⌨️ 觸發全局熱鍵或右鍵服務\nApple 捷徑 / Raycast / 快捷指令"]
+    Hotkey --> Backup["💾 自動備份原剪貼簿內容\n避免覆蓋遺失重要資料"]
+    Backup --> Scan{"🛡️ 本機敏感詞預檢閘門\n偵測到 API Key / 身分證 / 密碼？"}
+    Scan -- "偵測到高風險特徵" --> Warn["⚠️ 彈出警告確認或阻斷送出\n建議改送本機 Ollama 離線模型"]
+    Scan -- "安全通過" --> Menu["🎛️ 挑選微指令卡片\n1. CoD 高密度摘要\n2. 台灣語氣商務回覆\n3. 抽成待辦與截止日"]
+    Menu --> API["🤖 背景呼叫 AI 端點\n雲端 API (Gemini/Claude/OpenAI)\n或本機 Ollama (100% 離線)"]
+    API --> HUD["🪟 彈出輕量 HUD 預覽結果\n支援一鍵複製 / 直接貼回游標 / 取消"]
+          </pre>
+          <div class="diagram-caption">圖 2：具備「原剪貼簿備份 × 本機敏感詞預檢 × HUD 預覽」的 OS 級 1 鍵 AI 引擎架構</div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>實作方案</th>
+                <th>支援平台</th>
+                <th>技術門檻</th>
+                <th>優點與亮點</th>
+                <th>最推薦的使用者與場景</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Apple 捷徑（Shortcuts）</strong><br>搭配「服務選單 / 共享選單」</td>
+                <td>macOS / iPhone / iPad</td>
+                <td>⭐ 零寫碼<br>（拖拉積木即可完成）</td>
+                <td>系統原生免費、支援跨 iPhone 與 Mac 同步；可接「取得剪貼簿 / 接收輸入 ➔ 取得 URL 內容呼叫 API ➔ 顯示結果」</td>
+                <td>Apple 生態系使用者；想在手機上看長文章或 Slack 時從「分享按鈕」一鍵跑 CoD 摘要</td>
+              </tr>
+              <tr>
+                <td><strong>Raycast（Quicklinks / Script / AI Commands）</strong></td>
+                <td>macOS / Windows（Beta）</td>
+                <td>⭐⭐ 極低<br>（支援單檔 Shell / JS 腳本）</td>
+                <td>按 <code>Option + Space</code> 秒開指令列，內建 <code>{selection}</code> 與 <code>{clipboard}</code> 佔位符，自帶美觀 Markdown 預覽視窗</td>
+                <td>重度鍵盤流工作者；想把 CoD 摘要、翻譯、語法檢查做成 10 個一鍵指令隨時切換</td>
+              </tr>
+              <tr>
+                <td><strong>熱鍵 CLI 管線腳本</strong><br>（<code>pbpaste</code> / AutoHotkey + <code>curl</code> / Ollama）</td>
+                <td>macOS / Windows / Linux</td>
+                <td>⭐⭐⭐ 輕量腳本<br>（約 30 行 Bash / Python）</td>
+                <td>完全掌控 Regex 敏感詞遮罩、可無縫切換本機 <code>localhost:11434</code> Ollama 離線推論，零訂閱費且無字數限制</td>
+                <td>工程師與重視資料隱私的進階玩家；需要處理公司內部機密信件與 Log 診斷</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <ul class="step-list">
+          <li class="step-item">
+            <div class="step-num">1</div>
+            <div>
+              <strong>只封裝你每週用超過 10 次的「高頻微動作 TOP 3」：</strong> 不要貪心一次建 20 個快捷鍵！優先挑選「CoD 長文高密度摘要」、「商務信件禮貌潤飾／草擬回覆」、「混亂文字轉 Markdown 表格與待辦」這 3 招，投資報酬率最高。
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">2</div>
+            <div>
+              <strong>新手 5 分鐘無痛起步（Mac/iPhone 捷徑法）：</strong> 打開內建「捷徑 App」建立新捷徑，勾選「在選單列顯示」與「在共享表單顯示」，接收「文字」輸入後接上「取得 URL 內容（POST 至 Gemini / OpenAI API 或本機 Ollama）」，最後接「顯示通知／快速查看」即可！
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">3</div>
+            <div>
+              <strong>加上「先預覽、不盲蓋」與「金鑰防呆」兩道安全閥：</strong> 永遠先在彈窗（HUD / Quick Look）檢視 AI 產出，按下「確認複製」才寫入剪貼簿；若處理含客戶個資或合約的文字，腳本前段先用簡易 Regex 檢查是否誤含 <code>sk-</code>、身分證字號或手機號碼，偵測到就自動改走本機離線模型或跳出提醒。
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">4</div>
+            <div>
+              <strong>把熱鍵設計成「肌肉記憶群組」：</strong> 在 macOS「系統設定 ➔ 鍵盤快捷鍵 ➔ 服務」或 Raycast 裡，為這 3 個動作綁定統一前綴熱鍵（例如 <code>Control + Option + 1 / 2 / 3</code>），三天後就能做到雙手不離鍵盤完成思考與編輯閉環。
+            </div>
+          </li>
+        </ul>
+
+        <div class="tip-box">
+          <strong>🚀 進階雙合璧技巧：</strong> 把主題一的 <strong>Chain-of-Density Prompt</strong> 放進你主題二的 <strong>Apple 捷徑／Raycast 指令</strong>裡當成「1 號熱鍵」！以後在手機滑到長篇產業分析，點一下「分享 ➔ CoD 高密度提純」，10 秒鐘就拿到 120 字零廢話、數字全保留的精華卡片。
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Micro-Action & Prompt -->
+    <section class="section">
+      <div class="section-header">
+        <span>💡</span>
+        <h2>今日 5 分鐘實戰練習（Micro-Action）：CoD 高密度提純 ＋ 快捷微指令封裝模板</h2>
+      </div>
+
+      <div class="card">
+        <h3>立刻複製測試！挑一篇你今天沒時間看完的長文章或工作信件跑一次</h3>
+        <p>
+          下方模板已將 <strong>Chain-of-Density 3 輪密度迭代</strong> 與 <strong>關鍵實體防漏稽核</strong> 濃縮成可直接貼給任何 AI（也適合直接放進 Raycast / Apple 捷徑系統提示詞）的實戰版本：
+        </p>
+
+        <div class="code-wrapper">
+          <button class="copy-btn" onclick="copyPrompt(this)">📋 複製 Prompt</button>
+          <pre id="dailyPrompt">你是一位極度重視資訊密度與事實精準度的「高階情報總編」。
+請對我提供的 &lt;source_text&gt; 執行「Chain-of-Density (CoD) 資訊密度遞增摘要」，使用繁體中文輸出。
+
+&lt;rules&gt;
+1. 字數緊箍咒：每一輪摘要必須嚴格控制在「100～130 個中文字」之間，絕不超過。
+2. 高價值實體定義（優先搶救保留）：
+   - 具體數字、百分比、金額、規格版本號
+   - 時間節點、生效日或截止期限
+   - 關鍵人名、機構、工具或產品專有名詞
+   - 關鍵前提條件與否定但書（例如：除非、不得、僅限）
+3. 套話黑名單（嚴禁出現）：
+   - 「本文探討了」、「總而言之」、「值得注意的是」、「在當今快速變化的環境中」、「提供了寶貴的見解」等零資訊量空話。
+4. 不可腦補：所有數據與結論必須嚴格來自原文，不得自行推測原文未提及的因果。
+&lt;/rules&gt;
+
+&lt;workflow&gt;
+請依序執行 3 輪迭代，每輪先列出「本輪新抓回的 2～3 個遺漏關鍵實體（以逗號分隔）」，再透過改寫句型、刪除贅字將它們塞進固定字數內：
+- Round 1（基礎初稿）：寫出通順但尚未高度壓縮的初版摘要。
+- Round 2（第一次去水補實）：點名上一輪遺漏的 2～3 個高價值實體，改寫並融合進同樣字數上限的摘要。
+- Round 3（最終高密度定稿）：再補入最後 2～3 個關鍵實體或例外但書，確保密度極高且語句依然自然好讀。
+&lt;/workflow&gt;
+
+【最終請嚴格按以下格式呈現（把最精華的定稿放最前面）】
+### 💎 最終高密度精華（Round 3 定稿）
+（此處放第 3 輪定稿，附註實際字數）
+
+### ✅ 關鍵實體留存稽核（Entity Retention Audit）
+- **已成功收錄核心實體**：[條列數字、日期、專有名詞與但書]
+- **為控字數而捨棄的次要細節**：[誠實列出 1～2 個沒塞進去的背景資訊，供我判斷是否需回頭細讀]
+
+&lt;details&gt;
+&lt;summary&gt;查看 Round 1 ➔ Round 2 壓縮演進過程&lt;/summary&gt;
+- Round 1：...
+- Round 2 新增實體 [...]：...
+&lt;/details&gt;
+
+&lt;source_text&gt;
+[在此貼上你想提純的長文章、會議紀錄、新聞或技術文件全文]
+&lt;/source_text&gt;</pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>政峰AI學習站 Daily AI Learning Hub • 為您量身打造的專屬知識庫</p>
+  </footer>
+
+  <script>
+    // Theme toggle with localStorage persistence
+
+    function applyPostViewMode(mode) {
+      const effective = (mode === 'auto')
+        ? (window.innerWidth <= 820 ? 'mobile' : 'desktop')
+        : mode;
+      document.documentElement.setAttribute('data-view-mode', effective);
+      const vBtn = document.getElementById('viewModeToggle');
+      if (vBtn) {
+        vBtn.innerHTML = effective === 'mobile' ? '💻 電腦版' : '📱 手機版';
+      }
+    }
+
+    function togglePostViewMode() {
+      const cur = document.documentElement.getAttribute('data-view-mode') || 'desktop';
+      const next = cur === 'mobile' ? 'desktop' : 'mobile';
+      localStorage.setItem('ai-hub-view-mode', next);
+      applyPostViewMode(next);
+    }
+
+    function applyTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      localStorage.setItem('ai-hub-theme', theme);
+      const btn = document.getElementById('themeToggle');
+      if (btn) {
+        btn.innerHTML = theme === 'dark' ? '☀️ 切換淺色' : '🌙 切換深色';
+      }
+    }
+
+    function toggleTheme() {
+      const current = document.documentElement.getAttribute('data-theme') || 'dark';
+      const next = current === 'dark' ? 'light' : 'dark';
+      applyTheme(next);
+    }
+
+    // Initialize saved theme (default dark) & detect if inside index.html iframe
+    (function () {
+      const saved = localStorage.getItem('ai-hub-theme') || 'dark';
+      applyTheme(saved);
+      applyPostViewMode('auto');
+      window.addEventListener('resize', () => applyPostViewMode('auto'));
+      if (window.self !== window.top) {
+        const nav = document.getElementById('postNavbar');
+        if (nav) nav.style.display = 'none';
+      }
+      window.addEventListener('storage', (e) => {
+        if (e.key === 'ai-hub-theme' && e.newValue) {
+          applyTheme(e.newValue);
+        }
+        if (e.key === 'ai-hub-view-mode' && e.newValue) {
+          applyPostViewMode(e.newValue);
+        }
+      });
+    })();
+
+    // Copy Prompt helper
+    function copyPrompt(btn) {
+      const text = document.getElementById('dailyPrompt').innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        const original = btn.innerHTML;
+        btn.innerHTML = '✅ 已複製！';
+        setTimeout(() => { btn.innerHTML = original; }, 2000);
+      });
+    }
+  </script>
+</body>
+</html>
