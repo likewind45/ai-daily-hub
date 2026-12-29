@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>2026-12-29｜政峰AI學習站 Daily AI Learning Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script type="module">
+    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+    window.mermaid = mermaid;
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: document.documentElement.getAttribute('data-theme') === 'light' ? 'default' : 'dark',
+      securityLevel: 'loose',
+      fontFamily: '"Noto Sans TC", "Inter", sans-serif'
+    });
+  </script>
+  <style>
+    :root[data-theme="dark"] {
+      --bg-primary: #0b0f19;
+      --bg-secondary: #111827;
+      --bg-card: #161f33;
+      --bg-card-hover: #1e2942;
+      --bg-code: #090d16;
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --border-color: #1e293b;
+      --accent-primary: #38bdf8;
+      --accent-secondary: #818cf8;
+      --accent-emerald: #34d399;
+      --accent-amber: #fbbf24;
+      --accent-rose: #fb7185;
+      --badge-bg: rgba(56, 189, 248, 0.12);
+      --shadow-card: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+    }
+
+    :root[data-theme="light"] {
+      --bg-primary: #f8fafc;
+      --bg-secondary: #ffffff;
+      --bg-card: #ffffff;
+      --bg-card-hover: #f1f5f9;
+      --bg-code: #0f172a;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --border-color: #e2e8f0;
+      --accent-primary: #0284c7;
+      --accent-secondary: #4f46e5;
+      --accent-emerald: #059669;
+      --accent-amber: #d97706;
+      --accent-rose: #e11d48;
+      --badge-bg: rgba(2, 132, 199, 0.1);
+      --shadow-card: 0 8px 24px -6px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Noto Sans TC', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.75;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* Top Navigation */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--bg-secondary);
+      border-bottom: 1px solid var(--border-color);
+      padding: 0.85rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      backdrop-filter: blur(12px);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: var(--text-primary);
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      padding: 0.45rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: all 0.2s ease;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent-primary);
+      color: var(--accent-primary);
+      background: var(--badge-bg);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 2.2rem 1.5rem 4rem;
+    }
+
+    /* Hero Banner */
+    .hero {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.12), rgba(129, 140, 248, 0.12));
+      border: 1px solid var(--border-color);
+      border-radius: 18px;
+      padding: 2rem 2.2rem;
+      margin-bottom: 2.2rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .badge {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.28rem 0.75rem;
+      border-radius: 999px;
+      background: var(--badge-bg);
+      color: var(--accent-primary);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+    }
+
+    .badge.level {
+      background: rgba(52, 211, 153, 0.14);
+      color: var(--accent-emerald);
+      border-color: rgba(52, 211, 153, 0.3);
+    }
+
+    .badge.focus {
+      background: rgba(129, 140, 248, 0.14);
+      color: var(--accent-secondary);
+      border-color: rgba(129, 140, 248, 0.3);
+    }
+
+    .hero h1 {
+      font-size: 1.85rem;
+      line-height: 1.35;
+      margin-bottom: 0.75rem;
+      letter-spacing: -0.01em;
+    }
+
+    .hero p {
+      color: var(--text-secondary);
+      font-size: 1.02rem;
+    }
+
+    /* Quick Summary Cards */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .kpi-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 1.2rem 1.35rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .kpi-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.35rem;
+    }
+
+    .kpi-value {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 0.25rem;
+    }
+
+    .kpi-sub {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    /* Section Styling */
+    .section {
+      margin-bottom: 2.8rem;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .section-header h2 {
+      font-size: 1.38rem;
+      font-weight: 700;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 1.65rem 1.85rem;
+      margin-bottom: 1.35rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.65rem;
+      color: var(--accent-primary);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .card p + p {
+      margin-top: 0.8rem;
+    }
+
+    .pain-point {
+      background: rgba(251, 191, 36, 0.1);
+      border-left: 4px solid var(--accent-amber);
+      padding: 0.85rem 1.1rem;
+      border-radius: 0 10px 10px 0;
+      margin: 0.9rem 0 1.2rem;
+      font-size: 0.95rem;
+    }
+
+    .pain-point strong {
+      color: var(--accent-amber);
+    }
+
+    .tip-box {
+      background: rgba(52, 211, 153, 0.1);
+      border-left: 4px solid var(--accent-emerald);
+      padding: 0.85rem 1.1rem;
+      border-radius: 0 10px 10px 0;
+      margin: 1.1rem 0 0.4rem;
+      font-size: 0.94rem;
+    }
+
+    .tip-box strong {
+      color: var(--accent-emerald);
+    }
+
+    .step-list {
+      list-style: none;
+      display: grid;
+      gap: 0.85rem;
+      margin-top: 1rem;
+    }
+
+    .step-item {
+      display: flex;
+      gap: 0.9rem;
+      align-items: flex-start;
+      background: var(--bg-secondary);
+      padding: 0.95rem 1.15rem;
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+    }
+
+    .step-num {
+      background: var(--accent-primary);
+      color: #0b0f19;
+      font-weight: 700;
+      font-size: 0.82rem;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 0.15rem;
+    }
+
+    /* Comparison Table */
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 1.1rem;
+      margin-bottom: 1.1rem;
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+      background: var(--bg-secondary);
+    }
+
+    th, td {
+      padding: 0.85rem 1rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border-color);
+      vertical-align: top;
+    }
+
+    th {
+      background: rgba(56, 189, 248, 0.08);
+      color: var(--accent-primary);
+      font-weight: 600;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.86em;
+      background: rgba(56, 189, 248, 0.1);
+      color: var(--accent-primary);
+      padding: 0.12rem 0.4rem;
+      border-radius: 5px;
+    }
+
+    /* Diagram Container */
+    .diagram-box {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 1.5rem;
+      margin: 1.1rem 0;
+      overflow-x: auto;
+      text-align: center;
+    }
+
+    .diagram-caption {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-top: 0.65rem;
+      text-align: center;
+    }
+
+    /* Code / Prompt Box */
+    .code-wrapper {
+      position: relative;
+      margin-top: 1rem;
+    }
+
+    pre {
+      background: var(--bg-code);
+      color: #e2e8f0;
+      padding: 1.25rem 1.35rem;
+      border-radius: 12px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.88rem;
+      line-height: 1.65;
+      overflow-x: auto;
+      border: 1px solid var(--border-color);
+      white-space: pre-wrap;
+    }
+
+    .copy-btn {
+      position: absolute;
+      top: 0.75rem;
+      right: 0.75rem;
+      background: rgba(255, 255, 255, 0.1);
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 0.35rem 0.75rem;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .copy-btn:hover {
+      background: var(--accent-primary);
+      color: #0b0f19;
+      border-color: var(--accent-primary);
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+      border-top: 1px solid var(--border-color);
+      margin-top: 3rem;
+    }
+
+    @media (max-width: 640px) {
+      .hero h1 {
+        font-size: 1.45rem;
+      }
+      .card {
+        padding: 1.25rem;
+      }
+    }
+
+    /* Mobile & Device Viewport Override Support (iPhone 15: 393px, iPhone 15 Pro Max: 430px) */
+    html[data-view-mode="mobile"] body {
+      font-size: 15px;
+      line-height: 1.68;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    html[data-view-mode="mobile"] .navbar {
+      padding: 0.65rem 0.95rem;
+      padding-top: max(0.65rem, env(safe-area-inset-top));
+    }
+
+    html[data-view-mode="mobile"] .brand {
+      font-size: 0.96rem;
+      gap: 0.5rem;
+    }
+
+    html[data-view-mode="mobile"] .brand-icon {
+      width: 28px;
+      height: 28px;
+      font-size: 0.8rem;
+    }
+
+    html[data-view-mode="mobile"] .btn-outline {
+      padding: 0.35rem 0.65rem;
+      font-size: 0.78rem;
+    }
+
+    html[data-view-mode="mobile"] .container {
+      padding: 1.1rem 0.95rem 3.5rem;
+    }
+
+    html[data-view-mode="mobile"] .hero {
+      padding: 1.25rem 1.15rem;
+      border-radius: 14px;
+      margin-bottom: 1.35rem;
+    }
+
+    html[data-view-mode="mobile"] .hero h1 {
+      font-size: 1.32rem;
+      line-height: 1.4;
+    }
+
+    html[data-view-mode="mobile"] .hero p {
+      font-size: 0.92rem;
+    }
+
+    html[data-view-mode="mobile"] .kpi-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.65rem;
+      margin-bottom: 1.65rem;
+    }
+
+    html[data-view-mode="mobile"] .kpi-card {
+      padding: 0.85rem 0.9rem;
+      border-radius: 12px;
+    }
+
+    html[data-view-mode="mobile"] .kpi-value {
+      font-size: 0.96rem;
+    }
+
+    html[data-view-mode="mobile"] .kpi-sub {
+      font-size: 0.76rem;
+      line-height: 1.4;
+    }
+
+    html[data-view-mode="mobile"] .section-header h2 {
+      font-size: 1.15rem;
+      line-height: 1.38;
+    }
+
+    html[data-view-mode="mobile"] .card {
+      padding: 1.15rem 1.05rem;
+      border-radius: 14px;
+    }
+
+    html[data-view-mode="mobile"] .card h3 {
+      font-size: 1.05rem;
+    }
+
+    html[data-view-mode="mobile"] .step-item {
+      padding: 0.8rem 0.9rem;
+      gap: 0.7rem;
+      font-size: 0.9rem;
+    }
+
+    html[data-view-mode="mobile"] .diagram-box {
+      padding: 0.85rem 0.5rem;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    html[data-view-mode="mobile"] pre {
+      font-size: 0.8rem;
+      padding: 2.3rem 0.9rem 1rem;
+    }
+
+    @media (max-width: 640px) {
+      .navbar {
+        padding: 0.65rem 0.95rem;
+        padding-top: max(0.65rem, env(safe-area-inset-top));
+      }
+      .container {
+        padding: 1.1rem 0.95rem 3.5rem;
+      }
+      .hero {
+        padding: 1.25rem 1.15rem;
+      }
+      .hero h1 {
+        font-size: 1.32rem;
+      }
+      .kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.65rem;
+      }
+      .card {
+        padding: 1.15rem 1.05rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation (Automatically hidden when embedded inside index.html iframe) -->
+  <nav class="navbar" id="postNavbar">
+    <a href="../index.html" target="_top" class="brand">
+      <div class="brand-icon">AI</div>
+      <span>政峰AI學習站</span>
+    </a>
+    <div class="nav-actions">
+      <a href="../index.html" target="_top" class="btn-outline" id="backToHubBtn">📚 歷史學習入口</a>
+      <button class="btn-outline" id="themeToggle" onclick="toggleTheme()">☀️ 切換淺色</button>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- Hero Header -->
+    <header class="hero">
+      <div class="hero-meta">
+        <span class="badge">📅 2026-12-29（週二）</span>
+        <span class="badge level">🎯 入門至進階：知識萃取 × 安全沙盒</span>
+        <span class="badge focus">🛡️ 隱性經驗轉 SOP × Agent 隔離籠</span>
+      </div>
+      <h1>別再讓 AI 寫出「沒人敢照做的教科書 SOP」，也別讓 Agent 在本機電腦裸奔！Tacit-to-SOP 隱性經驗編譯術 ＆「DevContainer / Docker 安全沙盒籠子」實戰指南</h1>
+      <p>
+        年底交接與專案收尾最常遇到兩大痛點：第一是請 AI 幫忙整理交接手冊或作業流程，結果換來「1. 保持溝通 2. 仔細核對 3. 妥善處理」這種空泛教科書，真正會出包的老手眉角全沒寫進去；第二是用 Claude Code、Codex CLI、Cursor 或 Gemini CLI 讓 AI 自動跑指令改檔案時，總擔心按了十幾次「允許」後一不小心讓它誤刪本機資料或摸到 <code>.env</code> 金鑰！今天一次解決「腦中經驗提純」與「電腦執行防護」兩道關卡。
+      </p>
+    </header>
+
+    <!-- Quick KPI Overview -->
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">主題一核心心法</div>
+        <div class="kpi-value">Tacit-to-SOP 萃取</div>
+        <div class="kpi-sub">用「關鍵事件訪談」逼出老手眉角，編譯成帶紅燈分支的 Runbook</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">盲測驗收機制</div>
+        <div class="kpi-value">Day-1 菜鳥冷測試</div>
+        <div class="kpi-sub">讓 AI 扮演零背景新人走查，抓出失蹤帳號、隱形前提與模糊動詞</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">主題二核心防護</div>
+        <div class="kpi-value">安全沙盒執行籠</div>
+        <div class="kpi-sub">用 Docker / DevContainer 只掛載專案資料夾，徹底隔離本機金鑰與系統</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">預估閱讀與實作</div>
+        <div class="kpi-value">11 分鐘閱讀 + 5 分鐘練習</div>
+        <div class="kpi-sub">內含 2 張架構圖解 + 2 份實戰對照表 + 1 組交接萃取 Prompt</div>
+      </div>
+    </section>
+
+    <!-- Section 1: Deep Dive 1 -->
+    <section class="section">
+      <div class="section-header">
+        <span>🧭</span>
+        <h2>今日實戰主題一：Tacit-to-SOP 隱性經驗訪談編譯術（告別空泛教科書手冊）</h2>
+      </div>
+
+      <div class="card">
+        <h3>為什麼請 AI「寫一份部門 SOP」，產出總是像廢話連篇的教科書？</h3>
+        <p>
+          當你輸入「幫我寫一份每月結帳對帳／客戶退款／線上部署 SOP」時，AI 只能從公開訓練資料裡拼湊「平均正確但毫無靈魂」的步驟。更糟的是，真正做過這件事的老手往往身陷<strong>「知識詛咒（Curse of Knowledge）」</strong>——那些「看到某個錯誤碼要先重啟服務」、「金額超過 5 萬必須先截圖留底」、「週五下午三點後絕對不推版」的<strong>隱性眉角（Tacit Knowledge）</strong>，在腦中已變成反射動作，根本想不起來要主動告訴 AI！
+        </p>
+
+        <div class="pain-point">
+          <strong>💡 一句話痛點破解：</strong> 不要直接叫 AI「寫 SOP」，要讓 AI 先化身<strong>「專挑翻車案例問的菜鳥記者（Critical Incident Interviewer）」</strong>！先用 5 個尖銳問題挖出你處理異常與判斷紅線的真實規則，再編譯成<strong>「快樂路徑 ＋ 紅燈分支 Runbook」</strong>。
+        </div>
+
+        <p>
+          航空與醫療界寫緊急操作手冊（Runbook）從不寫散文，而是嚴格拆成四個模組：<strong>觸發條件（Trigger）</strong>、<strong>起飛前檢查（Pre-Flight）</strong>、<strong>標準步驟配對驗證點（Action + Verify）</strong>，以及最重要的<strong>異常處置與退場（Exception &amp; Rollback）</strong>。最後再啟動一個「零背景新人模擬器」，只要有步驟寫「請登入系統確認」卻沒寫網址、權限名稱或正常數值長怎樣，立刻打回補齊！
+        </p>
+
+        <!-- Mermaid Diagram 1 -->
+        <div class="diagram-box">
+          <pre class="mermaid">
+flowchart LR
+    Raw["🧠 老手腦中隱性經驗\n散落的異常案例 / 口述語音 / 歷史聊天紀錄"] --> Ask["🎙️ Stage 1：關鍵事件反問\nAI 追問 5 題翻車情境\n(上次怎麼壞？紅線門檻？誰來簽核？)"]
+    Ask --> Compile["📐 Stage 2：Runbook 編譯\n拆解為 4 模組結構\nTrigger / Pre-Flight / Step+Verify / Rollback"]
+    Compile --> Branch{"🚨 Stage 3：補齊紅燈分支\n遇異常怎麼停損？\n何時必須升級求助？"}
+    Branch --> Cold["👶 Stage 4：Day-1 菜鳥盲測\n零腦補走查每個名詞與步驟\n揪出缺少的帳號/路徑/判斷基準"]
+    Cold -- "抓出模糊缺口" --> Compile
+    Cold -- "通過可立即上手" --> SOP["✅ 零廢話實戰 Runbook\n新人照做不踩雷的可執行手冊"]
+          </pre>
+          <div class="diagram-caption">圖 1：將「腦中反射動作」提純為「零腦補可執行手冊」的 Tacit-to-SOP 四階段閉環</div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>手冊寫法層級</th>
+                <th>常見指令與產出特徵</th>
+                <th>新人實際照做時會發生什麼事？</th>
+                <th>實戰可用度</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>❌ 教科書型 SOP</strong><br>（直接叫 AI「幫我寫 XX 流程」）</td>
+                <td>充滿「確認資料正確性」、「與相關人員妥善溝通」等抽象動詞，只有成功路線</td>
+                <td>一遇到系統報錯、客戶缺件或欄位格式不同就當場卡死，還是得回頭打擾老手</td>
+                <td>★☆☆☆☆<br>（僅供檢查應付用）</td>
+              </tr>
+              <tr>
+                <td><strong>⚠️ 流水帳筆記型</strong><br>（貼入自己隨手寫的步驟清單）</td>
+                <td>假設讀者已經知道「進後台去 A 頁」、沒寫前置權限與成功驗證訊號</td>
+                <td>做到第 3 步發現沒權限，或按了按鈕不知道有沒有成功而重複送出兩次</td>
+                <td>★★☆☆☆<br>（需邊問邊改）</td>
+              </tr>
+              <tr>
+                <td><strong>✅ Runbook 故障樹型</strong><br>（Tacit-to-SOP 訪談編譯）</td>
+                <td>每步綁定<strong>「預期驗證畫面」</strong>與<strong>「異常紅燈處置」</strong>，並明確標出硬紅線與退路</td>
+                <td>第一天報到也能獨立完成 90% 作業，遇到紅燈知道該先止血還是找誰接手</td>
+                <td>★★★★★<br>（真正可交接資產）</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <ul class="step-list">
+          <li class="step-item">
+            <div class="step-num">1</div>
+            <div>
+              <strong>投餵「真實醜陋素材」而非空白主題：</strong> 先花 2 分鐘打開語音輸入對電腦碎念這件事怎麼做、或貼入過去 2 次在 Slack/LINE 處理這件事出包的對話紀錄（記得先遮罩機密帳號），這些「踩坑痕跡」才是 SOP 最值錢的養分。
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">2</div>
+            <div>
+              <strong>強制 AI 用「關鍵事件法（Critical Incident）」反問 5 題：</strong> 禁止 AI 立刻生成手冊！先讓它追問：「1. 執行前最常漏哪個前提？ 2. 上次出錯是在哪一步？ 3. 有沒有哪個動作一旦按下去就無法復原（不可逆門）？ 4. 數值或狀態看到什麼算正常？ 5. 超過幾分鐘沒回應就該喊停？」
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">3</div>
+            <div>
+              <strong>要求輸出「動作 ⇄ 驗證 ⇄ 紅燈應變」三欄對照表：</strong> 每個步驟不能只寫動詞，必須緊跟一句 <code>成功長怎樣（Verify）</code> 與一句 <code>失敗先做什麼（Fallback）</code>，讓操作者每走一步都有確認錨點。
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">4</div>
+            <div>
+              <strong>開新視窗做「Day-1 菜鳥冷測試（Cold Audit）」：</strong> 把編譯好的 SOP 貼進一個完全沒有前情提要的新對話框，命令 AI：「假設你是今天剛報到、只看這份文件的新人，挑出 5 個你看不懂、需要問同事才知道的缺口。」補齊這 5 處，SOP 就真正畢業了！
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Section 2: Deep Dive 2 -->
+    <section class="section">
+      <div class="section-header">
+        <span>🛡️</span>
+        <h2>今日實戰主題二：別讓 AI Agent 在本機裸奔！「DevContainer / Docker 安全沙盒籠子」實戰指南</h2>
+      </div>
+
+      <div class="card">
+        <h3>為什麼「每次彈視窗按同意」防不住 AI Agent 誤刪或外洩資料？</h3>
+        <p>
+          越來越多人開始使用 <strong>Claude Code、Codex CLI、Gemini CLI</strong> 或編輯器裡的 <strong>Agent 模式</strong>，讓 AI 直接幫你建立檔案、安裝套件、跑 Python 測試腳本。但很多人都有同一個隱憂：為了圖方便，當終端機第 15 次跳出「是否允許執行此指令？」時，大腦早已進入<strong>「審批疲勞（Approval Fatigue）」</strong>，看都沒看就按下 Enter 同意——如果這時 AI 因幻覺下錯了路徑刪除指令、裝到惡意套件，或誤讀了家目錄底下的 <code>~/.ssh</code>、<code>~/.aws</code> 與瀏覽器設定檔，整個電腦就暴露在風險之中！
+        </p>
+
+        <div class="pain-point">
+          <strong>💡 一句話痛點破解：</strong> 不要指望靠「肉眼盯緊每一行指令」來防呆！把 AI Agent 放進像「民宿房間」一樣的<strong>一次性隔離沙盒（Docker / DevContainer）</strong>裡工作：它能自由裝套件、跑測試、改當前專案資料夾，但<strong>完全看不見你電腦裡的其他個人檔案、密碼與 SSH 金鑰</strong>，做壞了關掉重開只要 3 秒。
+        </div>
+
+        <p>
+          白話來說，直接在你的 macOS 或 Windows 主系統跑 AI Agent，就像請裝潢師傅來施工卻把整間房子含保險箱鑰匙一起交給他；而使用 <strong>Docker 容器或 VS Code / Cursor 官方支援的 DevContainer</strong>，則是只把「要裝修的那一間空房（專案資料夾）」隔出來給他施工。就算他不小心在裡面把環境搞亂、套件裝爆，你的主電腦依然乾乾淨淨、毫髮無傷！
+        </p>
+
+        <!-- Mermaid Diagram 2 -->
+        <div class="diagram-box">
+          <pre class="mermaid">
+flowchart TD
+    Host["💻 你的真實主機 (macOS / Windows)\n存放個人照片 / 瀏覽器 Cookie / ~/.ssh / .env"] --> Mount{"🔒 安全掛載邊界\n只開放單一專案資料夾\n/workspace"}
+    Mount --> Cage["📦 隔離執行籠 (Docker / DevContainer)\n獨立的 Linux 檔案系統與非 root 權限"]
+    Cage --> Agent["🤖 AI Agent 自由施工區\n可放心自動裝套件 / 跑測試 / 重構\n(大幅減少手動按允許次數)"]
+    Agent --> Net{"🌐 網路與資源護欄\n限制記憶體上限\n必要時開啟 --network none"}
+    Agent --> Git["🛡️ Git 版本差異驗收\n在真實主機審查 git diff\n確認無誤才保留改動"]
+          </pre>
+          <div class="diagram-caption">圖 2：以 Docker / DevContainer 打造「只露專案、不露家當」的 AI Agent 安全隔離架構</div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>隔離防護等級</th>
+                <th>具體做法 / 工具</th>
+                <th>擋得住什麼風險？</th>
+                <th>適合誰與何時使用？</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Level 1：基礎保險絲</strong><br>（Git 快照 ＋ 專用目錄）</td>
+                <td>開工前先 <code>git commit</code> 存檔，絕不在桌面或家目錄根路徑啟動 AI Agent</td>
+                <td>檔得住改壞專案原始碼（可隨時 <code>git reset</code> 復原）</td>
+                <td>只改純文字、靜態網頁或單純檔案重構時（<strong>防不住讀取個人敏感目錄</strong>）</td>
+              </tr>
+              <tr>
+                <td><strong>Level 2：IDE 一鍵沙盒</strong><br>（VS Code / Cursor DevContainer）</td>
+                <td>在專案放一份 <code>.devcontainer/devcontainer.json</code>，點右下角「Reopen in Container」</td>
+                <td>隔離作業系統、套件版本、家目錄隱私與指令執行環境；關掉容器即清乾淨</td>
+                <td><strong>最推薦多數開發者與自動化玩家！</strong>日常寫專案、跑未知腳本最穩妥</td>
+              </tr>
+              <tr>
+                <td><strong>Level 3：極限斷網籠子</strong><br>（<code>docker run --network none</code>）</td>
+                <td>用單行 Docker 指令掛載當前資料夾並強制關閉對外網路、限制 CPU 與 RAM</td>
+                <td>即使 AI 執行到有問題的腳本，也<strong>無法把任何資料傳到外網</strong></td>
+                <td>請 AI 分析下載來的未知程式庫、測試不確定安全性的第三方腳本</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <ul class="step-list">
+          <li class="step-item">
+            <div class="step-num">1</div>
+            <div>
+              <strong>安裝「盒子引擎」與「編輯器外掛」：</strong> 在電腦裝好免費的 <strong>Docker Desktop</strong>（或 macOS 上輕量免費的 <strong>OrbStack</strong>），並在 VS Code / Cursor 搜尋安裝官方外掛 <code>Dev Containers</code>。
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">2</div>
+            <div>
+              <strong>為專案放進 15 行安全籠設定檔（或直接請 AI 幫你生）：</strong> 在專案根目錄建立 <code>.devcontainer/devcontainer.json</code>，指定一個乾淨的 Python 或 Node 映像檔（例如 <code>mcr.microsoft.com/devcontainers/python:3.12</code>），並設定非 root 的 <code>remoteUser: "vscode"</code>。按下編輯器提示的「在容器中重新開啟」，AI 終端機就正式關進籠子了！
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">3</div>
+            <div>
+              <strong>若想快速試跑陌生腳本，記住這句「免設定單行籠子口訣」：</strong> 在你的資料夾下執行：
+              <br><code>docker run --rm -it --network none --memory="2g" -v "$(pwd)":/work -w /work python:3.12-slim bash</code>
+              <br>這句白話翻譯就是：「借我一間只有 2GB 空間、沒有網路、只看得到目前資料夾的臨時房間，做完退出（<code>exit</code>）就自動拆掉不留垃圾！」
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">4</div>
+            <div>
+              <strong>牢記「只傳單一工具 Key，不掛整本護照」原則：</strong> 需要讓容器內的 AI 連網呼叫 API 時，只透過環境變數傳入該專案專用的低額度測試 Key，<strong>絕對不要</strong>把整個 <code>~/.ssh</code> 或個人主 <code>~/.config</code> 資料夾整包掛載進容器。
+            </div>
+          </li>
+        </ul>
+
+        <div class="tip-box">
+          <strong>🚀 進階防呆習慣：</strong> 專案開工前先在主機執行一次 <code>git init &amp;&amp; git add -A &amp;&amp; git commit -m "checkpoint"</code>，再進 DevContainer 讓 AI Agent 放手測試與修改。即使只掛載了單一資料夾，有 Git 當最後一道時光機，任何誤改都能 1 秒回溯！
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Micro-Action & Prompt -->
+    <section class="section">
+      <div class="section-header">
+        <span>💡</span>
+        <h2>今日 5 分鐘實戰練習（Micro-Action）：Tacit-to-SOP 隱性經驗訪談編譯模板</h2>
+      </div>
+
+      <div class="card">
+        <h3>立刻複製試跑！選一件「只有你最會做、但別人接手一定會出包」的工作</h3>
+        <p>
+          把下方這段 Prompt 貼給 Claude / ChatGPT / Gemini，再隨手打 3～5 句你平常處理這件事的心得或曾遇過的烏龍狀況，讓 AI 先反問你 5 個關鍵問題，幫你編譯出真正能交接的<strong>四模組 Runbook</strong>：
+        </p>
+
+        <div class="code-wrapper">
+          <button class="copy-btn" onclick="copyPrompt(this)">📋 複製 Prompt</button>
+          <pre id="dailyPrompt">你是一位擅長「隱性知識萃取（Tacit Knowledge Extraction）」與「航空級 Runbook 設計」的資深流程架構師。
+我要把一項平常靠經驗處理的工作，交接或整理成「第一天報到的新人照做也不會出包」的實戰 SOP。
+
+&lt;raw_context&gt;
+- 任務名稱：[填入任務，例如：每月 5 號核對蝦皮/官網金流對帳並匯出會計表 / 客戶退款異常處理]
+- 預期對象：[例如：剛交接的新同事 / 三個月後已經忘光細節的我自己]
+- 我目前腦中的零碎筆記或曾翻車的經驗：
+[隨手貼上語音轉文字、幾句口述步驟，或過去 1～2 次出包的紀錄]
+&lt;/raw_context&gt;
+
+&lt;rules&gt;
+1. 嚴禁第一輪就直接寫出完整 SOP！你必須先當「專挑翻車邊界問的菜鳥記者」。
+2. 禁止使用「妥善處理、仔細核對、保持溝通、視情況調整」等無法驗證的空泛動詞。
+3. 每個關鍵動作都必須對應「可觀察的成功驗證訊號（Verify）」與「失敗紅燈處置（Fallback）」。
+&lt;/rules&gt;
+
+&lt;workflow&gt;
+【階段一：現在請先執行這一步】
+針對我的 &lt;raw_context&gt;，提出「5 個最容易導致新人翻車的關鍵事件追問（Critical Incident Questions）」，例如：
+- 做這件事前必須先具備什麼帳號／權限／檔案（Pre-Flight）？
+- 過去最常在哪一步出錯？數值或畫面出現什麼警訊就必須立刻喊停？
+- 哪一個步驟是「不可逆的動作（按錯無法撤銷）」需要二次雙重確認？
+- 遇到哪種邊界例外時，不要自己硬解、必須升級找誰處理？
+等待我回答這 5 題後，再進入【階段二】。
+
+【階段二：等我回答後再輸出正式 Runbook】
+請依序包含以下 4 個模組與 1 份盲測稽核：
+1. Trigger &amp; Pre-Flight（觸發條件 ＋ 缺一不可的前置檢查清單）
+2. Happy Path 動作表（步驟編號 ｜ 具體操作指令/按鈕 ｜ 成功驗證訊號 Verify ｜ 失敗紅燈處置 Fallback）
+3. Mermaid `flowchart TD` 決策與異常分流圖（含正常結束與升級停損路徑）
+4. Day-1 菜鳥冷測試自我檢查：誠實列出這份文件「還缺了哪 2～3 個實務細節（如具體網址、檔案命名規則、門檻數字）」，提醒我順手補齊。
+&lt;/workflow&gt;
+
+請先用繁體中文開始【階段一】，直接給我這 5 個尖銳但好回答的問題！</pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>政峰AI學習站 Daily AI Learning Hub • 為您量身打造的專屬知識庫</p>
+  </footer>
+
+  <script>
+    // Theme toggle with localStorage persistence
+
+    function applyPostViewMode(mode) {
+      const effective = (mode === 'auto')
+        ? (window.innerWidth <= 820 ? 'mobile' : 'desktop')
+        : mode;
+      document.documentElement.setAttribute('data-view-mode', effective);
+      const vBtn = document.getElementById('viewModeToggle');
+      if (vBtn) {
+        vBtn.innerHTML = effective === 'mobile' ? '💻 電腦版' : '📱 手機版';
+      }
+    }
+
+    function togglePostViewMode() {
+      const cur = document.documentElement.getAttribute('data-view-mode') || 'desktop';
+      const next = cur === 'mobile' ? 'desktop' : 'mobile';
+      localStorage.setItem('ai-hub-view-mode', next);
+      applyPostViewMode(next);
+    }
+
+    function applyTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      localStorage.setItem('ai-hub-theme', theme);
+      const btn = document.getElementById('themeToggle');
+      if (btn) {
+        btn.innerHTML = theme === 'dark' ? '☀️ 切換淺色' : '🌙 切換深色';
+      }
+    }
+
+    function toggleTheme() {
+      const current = document.documentElement.getAttribute('data-theme') || 'dark';
+      const next = current === 'dark' ? 'light' : 'dark';
+      applyTheme(next);
+    }
+
+    // Initialize saved theme (default dark) & detect if inside index.html iframe
+    (function () {
+      const saved = localStorage.getItem('ai-hub-theme') || 'dark';
+      applyTheme(saved);
+      applyPostViewMode('auto');
+      window.addEventListener('resize', () => applyPostViewMode('auto'));
+      if (window.self !== window.top) {
+        const nav = document.getElementById('postNavbar');
+        if (nav) nav.style.display = 'none';
+      }
+      window.addEventListener('storage', (e) => {
+        if (e.key === 'ai-hub-theme' && e.newValue) {
+          applyTheme(e.newValue);
+        }
+        if (e.key === 'ai-hub-view-mode' && e.newValue) {
+          applyPostViewMode(e.newValue);
+        }
+      });
+    })();
+
+    // Copy Prompt helper
+    function copyPrompt(btn) {
+      const text = document.getElementById('dailyPrompt').innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        const original = btn.innerHTML;
+        btn.innerHTML = '✅ 已複製！';
+        setTimeout(() => { btn.innerHTML = original; }, 2000);
+      });
+    }
+  </script>
+</body>
+</html>
