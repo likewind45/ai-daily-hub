@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>2026-12-30｜政峰AI學習站 Daily AI Learning Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script type="module">
+    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+    window.mermaid = mermaid;
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: document.documentElement.getAttribute('data-theme') === 'light' ? 'default' : 'dark',
+      securityLevel: 'loose',
+      fontFamily: '"Noto Sans TC", "Inter", sans-serif'
+    });
+  </script>
+  <style>
+    :root[data-theme="dark"] {
+      --bg-primary: #0b0f19;
+      --bg-secondary: #111827;
+      --bg-card: #161f33;
+      --bg-card-hover: #1e2942;
+      --bg-code: #090d16;
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --border-color: #1e293b;
+      --accent-primary: #38bdf8;
+      --accent-secondary: #818cf8;
+      --accent-emerald: #34d399;
+      --accent-amber: #fbbf24;
+      --accent-rose: #fb7185;
+      --badge-bg: rgba(56, 189, 248, 0.12);
+      --shadow-card: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+    }
+
+    :root[data-theme="light"] {
+      --bg-primary: #f8fafc;
+      --bg-secondary: #ffffff;
+      --bg-card: #ffffff;
+      --bg-card-hover: #f1f5f9;
+      --bg-code: #0f172a;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --border-color: #e2e8f0;
+      --accent-primary: #0284c7;
+      --accent-secondary: #4f46e5;
+      --accent-emerald: #059669;
+      --accent-amber: #d97706;
+      --accent-rose: #e11d48;
+      --badge-bg: rgba(2, 132, 199, 0.1);
+      --shadow-card: 0 8px 24px -6px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Noto Sans TC', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.75;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* Top Navigation */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--bg-secondary);
+      border-bottom: 1px solid var(--border-color);
+      padding: 0.85rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      backdrop-filter: blur(12px);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: var(--text-primary);
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      padding: 0.45rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: all 0.2s ease;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent-primary);
+      color: var(--accent-primary);
+      background: var(--badge-bg);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 2.2rem 1.5rem 4rem;
+    }
+
+    /* Hero Banner */
+    .hero {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.12), rgba(129, 140, 248, 0.12));
+      border: 1px solid var(--border-color);
+      border-radius: 18px;
+      padding: 2rem 2.2rem;
+      margin-bottom: 2.2rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .badge {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.28rem 0.75rem;
+      border-radius: 999px;
+      background: var(--badge-bg);
+      color: var(--accent-primary);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+    }
+
+    .badge.level {
+      background: rgba(52, 211, 153, 0.14);
+      color: var(--accent-emerald);
+      border-color: rgba(52, 211, 153, 0.3);
+    }
+
+    .badge.focus {
+      background: rgba(129, 140, 248, 0.14);
+      color: var(--accent-secondary);
+      border-color: rgba(129, 140, 248, 0.3);
+    }
+
+    .hero h1 {
+      font-size: 1.85rem;
+      line-height: 1.35;
+      margin-bottom: 0.75rem;
+      letter-spacing: -0.01em;
+    }
+
+    .hero p {
+      color: var(--text-secondary);
+      font-size: 1.02rem;
+    }
+
+    /* Quick Summary Cards */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .kpi-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 1.2rem 1.35rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .kpi-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.35rem;
+    }
+
+    .kpi-value {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 0.25rem;
+    }
+
+    .kpi-sub {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    /* Section Styling */
+    .section {
+      margin-bottom: 2.8rem;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .section-header h2 {
+      font-size: 1.38rem;
+      font-weight: 700;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 1.65rem 1.85rem;
+      margin-bottom: 1.35rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.65rem;
+      color: var(--accent-primary);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .card p + p {
+      margin-top: 0.8rem;
+    }
+
+    .pain-point {
+      background: rgba(251, 191, 36, 0.1);
+      border-left: 4px solid var(--accent-amber);
+      padding: 0.85rem 1.1rem;
+      border-radius: 0 10px 10px 0;
+      margin: 0.9rem 0 1.2rem;
+      font-size: 0.95rem;
+    }
+
+    .pain-point strong {
+      color: var(--accent-amber);
+    }
+
+    .tip-box {
+      background: rgba(52, 211, 153, 0.1);
+      border-left: 4px solid var(--accent-emerald);
+      padding: 0.85rem 1.1rem;
+      border-radius: 0 10px 10px 0;
+      margin: 1.1rem 0 0.4rem;
+      font-size: 0.94rem;
+    }
+
+    .tip-box strong {
+      color: var(--accent-emerald);
+    }
+
+    .step-list {
+      list-style: none;
+      display: grid;
+      gap: 0.85rem;
+      margin-top: 1rem;
+    }
+
+    .step-item {
+      display: flex;
+      gap: 0.9rem;
+      align-items: flex-start;
+      background: var(--bg-secondary);
+      padding: 0.95rem 1.15rem;
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+    }
+
+    .step-num {
+      background: var(--accent-primary);
+      color: #0b0f19;
+      font-weight: 700;
+      font-size: 0.82rem;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 0.15rem;
+    }
+
+    /* Comparison Table */
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 1.1rem;
+      margin-bottom: 1.1rem;
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+      background: var(--bg-secondary);
+    }
+
+    th, td {
+      padding: 0.85rem 1rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border-color);
+      vertical-align: top;
+    }
+
+    th {
+      background: rgba(56, 189, 248, 0.08);
+      color: var(--accent-primary);
+      font-weight: 600;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.86em;
+      background: rgba(56, 189, 248, 0.1);
+      color: var(--accent-primary);
+      padding: 0.12rem 0.4rem;
+      border-radius: 5px;
+    }
+
+    /* Diagram Container */
+    .diagram-box {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 1.5rem;
+      margin: 1.1rem 0;
+      overflow-x: auto;
+      text-align: center;
+    }
+
+    .diagram-caption {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-top: 0.65rem;
+      text-align: center;
+    }
+
+    /* Code / Prompt Box */
+    .code-wrapper {
+      position: relative;
+      margin-top: 1rem;
+    }
+
+    pre {
+      background: var(--bg-code);
+      color: #e2e8f0;
+      padding: 1.25rem 1.35rem;
+      border-radius: 12px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.88rem;
+      line-height: 1.65;
+      overflow-x: auto;
+      border: 1px solid var(--border-color);
+      white-space: pre-wrap;
+    }
+
+    .copy-btn {
+      position: absolute;
+      top: 0.75rem;
+      right: 0.75rem;
+      background: rgba(255, 255, 255, 0.1);
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 0.35rem 0.75rem;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .copy-btn:hover {
+      background: var(--accent-primary);
+      color: #0b0f19;
+      border-color: var(--accent-primary);
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+      border-top: 1px solid var(--border-color);
+      margin-top: 3rem;
+    }
+
+    @media (max-width: 640px) {
+      .hero h1 {
+        font-size: 1.45rem;
+      }
+      .card {
+        padding: 1.25rem;
+      }
+    }
+
+    /* Mobile & Device Viewport Override Support (iPhone 15: 393px, iPhone 15 Pro Max: 430px) */
+    html[data-view-mode="mobile"] body {
+      font-size: 15px;
+      line-height: 1.68;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    html[data-view-mode="mobile"] .navbar {
+      padding: 0.65rem 0.95rem;
+      padding-top: max(0.65rem, env(safe-area-inset-top));
+    }
+
+    html[data-view-mode="mobile"] .brand {
+      font-size: 0.96rem;
+      gap: 0.5rem;
+    }
+
+    html[data-view-mode="mobile"] .brand-icon {
+      width: 28px;
+      height: 28px;
+      font-size: 0.8rem;
+    }
+
+    html[data-view-mode="mobile"] .btn-outline {
+      padding: 0.35rem 0.65rem;
+      font-size: 0.78rem;
+    }
+
+    html[data-view-mode="mobile"] .container {
+      padding: 1.1rem 0.95rem 3.5rem;
+    }
+
+    html[data-view-mode="mobile"] .hero {
+      padding: 1.25rem 1.15rem;
+      border-radius: 14px;
+      margin-bottom: 1.35rem;
+    }
+
+    html[data-view-mode="mobile"] .hero h1 {
+      font-size: 1.32rem;
+      line-height: 1.4;
+    }
+
+    html[data-view-mode="mobile"] .hero p {
+      font-size: 0.92rem;
+    }
+
+    html[data-view-mode="mobile"] .kpi-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.65rem;
+      margin-bottom: 1.65rem;
+    }
+
+    html[data-view-mode="mobile"] .kpi-card {
+      padding: 0.85rem 0.9rem;
+      border-radius: 12px;
+    }
+
+    html[data-view-mode="mobile"] .kpi-value {
+      font-size: 0.96rem;
+    }
+
+    html[data-view-mode="mobile"] .kpi-sub {
+      font-size: 0.76rem;
+      line-height: 1.4;
+    }
+
+    html[data-view-mode="mobile"] .section-header h2 {
+      font-size: 1.15rem;
+      line-height: 1.38;
+    }
+
+    html[data-view-mode="mobile"] .card {
+      padding: 1.15rem 1.05rem;
+      border-radius: 14px;
+    }
+
+    html[data-view-mode="mobile"] .card h3 {
+      font-size: 1.05rem;
+    }
+
+    html[data-view-mode="mobile"] .step-item {
+      padding: 0.8rem 0.9rem;
+      gap: 0.7rem;
+      font-size: 0.9rem;
+    }
+
+    html[data-view-mode="mobile"] .diagram-box {
+      padding: 0.85rem 0.5rem;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    html[data-view-mode="mobile"] pre {
+      font-size: 0.8rem;
+      padding: 2.3rem 0.9rem 1rem;
+    }
+
+    @media (max-width: 640px) {
+      .navbar {
+        padding: 0.65rem 0.95rem;
+        padding-top: max(0.65rem, env(safe-area-inset-top));
+      }
+      .container {
+        padding: 1.1rem 0.95rem 3.5rem;
+      }
+      .hero {
+        padding: 1.25rem 1.15rem;
+      }
+      .hero h1 {
+        font-size: 1.32rem;
+      }
+      .kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.65rem;
+      }
+      .card {
+        padding: 1.15rem 1.05rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation (Automatically hidden when embedded inside index.html iframe) -->
+  <nav class="navbar" id="postNavbar">
+    <a href="../index.html" target="_top" class="brand">
+      <div class="brand-icon">AI</div>
+      <span>政峰AI學習站</span>
+    </a>
+    <div class="nav-actions">
+      <a href="../index.html" target="_top" class="btn-outline" id="backToHubBtn">📚 歷史學習入口</a>
+      <button class="btn-outline" id="themeToggle" onclick="toggleTheme()">☀️ 切換淺色</button>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- Hero Header -->
+    <header class="hero">
+      <div class="hero-meta">
+        <span class="badge">📅 2026-12-30（週三）</span>
+        <span class="badge level">🎯 入門至進階：專案推進 × 簡報出版</span>
+        <span class="badge focus">🍰 垂直切片推進術 × Marp 簡報工廠</span>
+      </div>
+      <h1>別再叫 AI「一次全做完」卻換來爛尾半成品，也別跟 PowerPoint 調排版吵架！Vertical Slice 垂直切片推進術 ＆「Markdown ➔ Marp 確定性簡報工廠」實戰指南</h1>
+      <p>
+        跨年前後收尾專案與準備開年簡報最常遇見兩大效率殺手：第一是一口氣丟給 AI 龐大需求「幫我做完一整套系統／完整報告」，結果 AI 吐出千行看不懂的半成品，一跑就壞還不知道錯在哪一段；第二是好不容易用 AI 產出條理分明的 Markdown 企劃，貼進 PowerPoint 或 Google 簡報卻得花兩小時對齊文字框、改一頁就跑版。今天用「垂直切蛋糕推進法」加上「純文字變簡報」雙武器，一次根治爛尾與排版地獄！
+      </p>
+    </header>
+
+    <!-- Quick KPI Overview -->
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">主題一核心心法</div>
+        <div class="kpi-value">Vertical Slice 垂直切片</div>
+        <div class="kpi-sub">先打通 1 條能跑完的「鋼鐵主線」，再一刀刀擴充功能</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">防爛尾驗證鐵律</div>
+        <div class="kpi-value">15 分鐘 Slice Gate</div>
+        <div class="kpi-sub">每片都要有「可運作、可驗收」的實際輸出，絕不累積半成品</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">主題二生產力工具</div>
+        <div class="kpi-value">Markdown ➔ Marp</div>
+        <div class="kpi-sub">用三個減號 --- 分頁，5 秒編譯版型鎖定的 PDF / PPTX 簡報</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">預估閱讀與實作</div>
+        <div class="kpi-value">11 分鐘閱讀 + 5 分鐘練習</div>
+        <div class="kpi-sub">內含 2 張架構流程圖 + 2 份對照表 + 1 組垂直切片 Prompt</div>
+      </div>
+    </section>
+
+    <!-- Section 1: Deep Dive 1 -->
+    <section class="section">
+      <div class="section-header">
+        <span>🍰</span>
+        <h2>今日實戰主題一：Vertical Slice 垂直切片推進術（Tracer Bullet 鋼鐵主線法）</h2>
+      </div>
+
+      <div class="card">
+        <h3>為什麼「一次做完」或「先把前置都做完」反而最容易爛尾？</h3>
+        <p>
+          很多人在用 AI 做報表工具、寫自動化腳本、甚至籌備跨部門簡報時，常犯一種「大工程師直覺陷阱」：先請 AI「把所有 10 份檔案欄位都整理好」，接著「把 5 種例外邏輯都寫齊」，最後才準備「印出結果或串接介面」。這種做法叫<strong>水平分層開發（Horizontal Layering）</strong>——前 80% 的時間你完全看不到東西動起來，直到最後一刻要串接時才發現格式對不上、Token 早爆掉，整包變爛尾！
+        </p>
+
+        <div class="pain-point">
+          <strong>💡 一句話痛點破解：</strong> 吃千層蛋糕要<strong>由上往下切（Vertical Slice）</strong>才能一口吃到餅皮、奶油與水果！跟 AI 協作也是：<strong>先砍出「1 筆資料 ➔ 1 個核心處理 ➔ 1 行真實結果」的極簡鋼鐵主線（Tracer Bullet）</strong>，跑通驗收之後，再一片一片疊加新功能與美化介面。
+        </div>
+
+        <p>
+          在經典軟體工程《Clean Architecture / The Pragmatic Programmer》裡，這招叫做<strong>曳光彈（Tracer Bullet）</strong>：夜晚射擊時，不急著一次把所有彈藥打光，而是先射出一發會發光的曳光彈確認「子彈真的能從槍口打到靶心」，再全速推進。套用在 AI 時代，只要你的任務超過 3 個步驟，把需求切成 3～4 個垂直切片，就能把翻車率降到接近零。
+        </p>
+
+        <!-- Mermaid Diagram 1 -->
+        <div class="diagram-box">
+          <pre class="mermaid">
+flowchart LR
+    Goal["🎯 完整目標\n做報表工具 / 寫大報告 / 建自動化"] --> Slice1["🍰 Slice 1：鋼鐵主線 (10 分鐘)\n1 筆樣本輸入 -> 核心轉換 -> 1 行可見輸出"]
+    Slice1 --> Gate1{"✅ 端到端跑通？\n(人工確認靶心命中)"}
+    Gate1 -- "發現格式/邏輯誤差" --> Slice1
+    Gate1 -- "主線綠燈通過" --> Slice2["🍰 Slice 2：批次與真實資料\n接上真實檔案 / 補齊 3 個常見邊界"]
+    Slice2 --> Slice3["🍰 Slice 3：外殼與體驗升級\n加上錯誤提示 / 圖表 / 漂亮介面"]
+    Slice3 --> Done["🚀 隨時可交付的活成品"]
+          </pre>
+          <div class="diagram-caption">圖 1：Vertical Slice 垂直切片推進閉環——永遠保持手上有一版「從頭到尾能動」的活成品</div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>協作切法比較</th>
+                <th>典型指令寫法</th>
+                <th>執行過程會發生什麼事？</th>
+                <th>翻車時的復原成本</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>❌ 一次梭哈法</strong><br>（Big Bang Prompting）</td>
+                <td>「幫我寫一個能讀 PDF、匯總金額、寄 Email 又帶網頁儀表板的完整系統！」</td>
+                <td>AI 一次吐出 400 行半假設程式碼，漏了 2 個套件、API 欄位瞎猜，複製貼上直接紅字連環爆</td>
+                <td>極高（分不清是讀檔壞、算數壞還是畫面壞）</td>
+              </tr>
+              <tr>
+                <td><strong>⚠️ 水平分層法</strong><br>（先做完所有地基）</td>
+                <td>「第一天先把所有 12 個網頁頁面畫完，下週再來接後端邏輯和資料」</td>
+                <td>介面畫得很美，最後才發現後端資料結構根本長不一樣，被迫整組打掉重練</td>
+                <td>高（前面 70% 工時都在賭最後能接上）</td>
+              </tr>
+              <tr>
+                <td><strong>✅ 垂直切片法</strong><br>（Vertical Slice）</td>
+                <td>「先做 Slice 1：只讀 1 筆寫死的測試資料，算出總和並印在畫面上，其他先假裝不存在！」</td>
+                <td>3 分鐘內就看到「輸入 ➔ 處理 ➔ 輸出」真正動起來，每加一片都能立刻驗收，越做越安心</td>
+                <td>極低（壞掉的永遠只有剛加上去的那 20 行）</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <ul class="step-list">
+          <li class="step-item">
+            <div class="step-num">1</div>
+            <div>
+              <strong>下令「先規劃切片清單，嚴禁馬上寫實作」：</strong> 面對複雜任務，先告訴 AI：「請把這個需求切成 3～4 個『垂直切片』，每個切片都必須有明確的輸入與可看見的輸出，目前先只寫清單給我確認。」
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">2</div>
+            <div>
+              <strong>刻意「寫死假資料（Hardcode）」打通 Slice 1：</strong> 要求 Slice 1 跳過登入、跳過複雜選單、跳過美化，只用 1 筆真實縮水樣本跑完核心價值。例如寫長篇報告時，Slice 1 就是「只挑 1 個重點章節寫出完整段落＋圖表」，先確認語氣與深度對味，再展開全部章節！
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">3</div>
+            <div>
+              <strong>嚴守「Slice Gate 驗收門」才進下一片：</strong> 每完成一片就實際跑一次（或讀一遍驗證效果），確認無誤立刻存檔（<code>git commit</code> 或複製備份版本），再說：「Slice 1 驗收通過，現在只擴充 Slice 2 的功能，不要改動 Slice 1 已通過的核心介面。」
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">4</div>
+            <div>
+              <strong>學會「半途就能下課」的止損自由：</strong> 垂直切片最強的好處是——就算做到 Slice 2 時間不夠了，你手上拿的依然是一份<strong>已經能解決 80% 痛點的可用工具</strong>，而不是一堆接不起來的零件！
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Section 2: Deep Dive 2 -->
+    <section class="section">
+      <div class="section-header">
+        <span>📽️</span>
+        <h2>今日實戰主題二：Markdown ➔ Marp 確定性簡報工廠（告別貼進 PPT 調排版）</h2>
+      </div>
+
+      <div class="card">
+        <h3>為什麼 AI 寫得出好內容，我們卻還是花兩小時在簡報軟體拉框對齊？</h3>
+        <p>
+          相信你一定有過這種經驗：請 Claude 或 ChatGPT 整理完一份結構超棒的週報或提案大綱，接著卻得手動開 PowerPoint，一頁一頁複製標題、貼上列點、調字體大小、把溢出頁面的表格縮到 9pt。就算改用市面上一鍵生成簡報的雲端工具，也常遇到「第 4 頁想改兩個字，結果整頁版型跳掉」、「離線或公司機密簡報不敢上傳雲端網站」的尷尬局面。
+        </p>
+
+        <div class="pain-point">
+          <strong>💡 一句話痛點破解：</strong> 試試開源免費的 <strong>Marp（Markdown Presentation Ecosystem）</strong>！你只要用三個減號 <code>---</code> 把 AI 寫好的純文字 Markdown 分段，Marp 就能在本機 <strong>5 秒內直接編譯成固定比例、企業配色一致、絕不跑版的 PDF、PowerPoint (.pptx) 或單檔網頁簡報</strong>。
+        </div>
+
+        <p>
+          Marp 的哲學叫做<strong>「版面與內容徹底分離（Slides-as-Code）」</strong>：樣式規則寫在文件最頂端的 6 行 YAML 設定區裡（背景色、頁碼、頁首頁尾 Logo、16:9 畫布比例），正文只要專心寫標題與重點。因為整份簡報就是一個純文字 <code>.md</code> 檔，你可以隨時叫 AI「只幫我把第 5 頁改成左右雙欄比較」，而不必擔心第 1～4 頁被意外弄亂！
+        </p>
+
+        <!-- Mermaid Diagram 2 -->
+        <div class="diagram-box">
+          <pre class="mermaid">
+flowchart TD
+    MD["📝 單一純文字來源 slides.md\n頂部 YAML 鎖定風格 + --- 分頁符號\n內含講者備忘錄 &lt;!-- notes --&gt;"] --> Engine["⚙️ Marp 本機確定性引擎\n(VS Code 外掛即時預覽 / marp-cli)"]
+    Engine --> OutPDF["📄 會議定稿 PDF\n字體向量不跑版、直接寄送或列印"]
+    Engine --> OutPPTX["📊 PowerPoint (.pptx)\n給需要再微調的同事接手編輯"]
+    Engine --> OutHTML["🌐 單檔互動 HTML\n免裝軟體、瀏覽器開起來就能投影報告"]
+    MD -. "純文字可做 Git 版控" .-> AI["🤖 請 AI 局部精修指定頁數\n改第 5 頁絕不弄壞其他頁"]
+          </pre>
+          <div class="diagram-caption">圖 2：單一純文字來源（Single-Source Publishing）的 Marp 簡報編譯工作流</div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>簡報產出方式</th>
+                <th>排版穩定度與可控性</th>
+                <th>資料隱私與離線可用性</th>
+                <th>最推薦的使用時機</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>傳統手拉 PPT / Keynote</strong></td>
+                <td>高度自由，但極度耗時，複製貼上長文容易對齊崩潰</td>
+                <td>✅ 完全本機離線</td>
+                <td>年度大型發表會、需要精雕動畫與極致視覺設計的關鍵場合</td>
+              </tr>
+              <tr>
+                <td><strong>雲端 AI 一鍵簡報（Gamma 等）</strong></td>
+                <td>速度快，但微調單頁有時會牽動版面，難以 Git 版本比對</td>
+                <td>⚠️ 需上傳資料至雲端平台</td>
+                <td>外部靈感發想、對外創意提案、需要 AI 自動配圖的草稿</td>
+              </tr>
+              <tr>
+                <td><strong>✅ AI + Marp（Markdown 簡報）</strong></td>
+                <td><strong>極高！</strong>版面規則寫死在 CSS，AI 改字零跑版，支援雙欄與講者備忘錄</td>
+                <td><strong>✅ 100% 本機離線可跑</strong>，機密財報與內訓簡報完全不外流</td>
+                <td><strong>週報複盤、技術分享、SOP 教育訓練、需頻繁更新內容的固定簡報</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <ul class="step-list">
+          <li class="step-item">
+            <div class="step-num">1</div>
+            <div>
+              <strong>30 秒裝好零門檻預覽環境：</strong> 打開 VS Code 或 Cursor，在左側外掛商店搜尋並安裝官方的 <strong><code>Marp for VS Code</code></strong>。從此只要開任何 <code>.md</code> 檔，右上角就會出現一個放大鏡預覽圖示，打字同時右邊畫面就即時變成一頁一頁的投影片！
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">2</div>
+            <div>
+              <strong>在文件最前面貼上 7 行「簡報啟動開關」：</strong>
+              <br><code>---</code><br><code>marp: true</code><br><code>theme: default</code><br><code>paginate: true</code><br><code>size: 16:9</code><br><code>style: | section { font-family: "Noto Sans TC", sans-serif; }</code><br><code>---</code>
+              <br>加上這段設定，你的筆記瞬間從普通文件變成標準 16:9 簡報；之後每寫一頁，只要用一行 <code>---</code> 隔開就自動換下一張投影片！
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">3</div>
+            <div>
+              <strong>善用「一頁限流規則」避免塞字爆框：</strong> 請 AI 生成 Marp 語法時，記得加上一條硬規則：<strong>「每張投影片最多 1 個主標題 ＋ 3～4 點短句（每點不超過 20 字），超過就自動拆頁；詳細口說逐字稿請放進 <code>&lt;!-- 講者備忘錄 --&gt;</code> 註解裡。」</strong> 這樣既乾淨又能自動帶出 PowerPoint 的講者備忘稿！
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">4</div>
+            <div>
+              <strong>一鍵匯出多格式交付：</strong> 在 VS Code 點擊右上角 Marp 圖示選擇 <code>Export Slide Deck...</code>，或直接在終端機執行 <code>npx @marp-team/marp-cli slides.md --pdf</code>（想轉 PowerPoint 就把 <code>--pdf</code> 換成 <code>--pptx</code>），5 秒完成整份簡報輸出！
+            </div>
+          </li>
+        </ul>
+
+        <div class="tip-box">
+          <strong>🚀 雙劍合璧組合技：</strong> 用「主題一的垂直切片」先把簡報切成 <strong>Slice 1（3 頁核心故事骨架）</strong> 用 Marp 預覽過目，確認邏輯順暢後，再讓 AI 補齊 Slice 2 的詳細案例頁與雙欄比較表——從構思到匯出精美 PDF 全程不用 10 分鐘！
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Micro-Action & Prompt -->
+    <section class="section">
+      <div class="section-header">
+        <span>💡</span>
+        <h2>今日 5 分鐘實戰練習（Micro-Action）：垂直切片規劃 × Marp 骨架一次生成模板</h2>
+      </div>
+
+      <div class="card">
+        <h3>立刻複製試跑！把一個手邊卡住的大任務切出第一片「鋼鐵主線」</h3>
+        <p>
+          挑一件你最近一直拖延、覺得工程浩大不知從何下手的任務（做一個小工具、寫一份跨部門提案，或整理年度工作複盤簡報），把下方 Prompt 貼給 Claude / ChatGPT / Gemini，逼 AI 先交出可 10 分鐘跑通的 <strong>Slice 1 最小閉環</strong>！
+        </p>
+
+        <div class="code-wrapper">
+          <button class="copy-btn" onclick="copyPrompt(this)">📋 複製 Prompt</button>
+          <pre id="dailyPrompt">你是一位精通「Vertical Slice 垂直切片開發」與「極簡高效交付」的資深技術產品架構師。
+我要把一個容易爛尾的大任務，拆解成「每一步都能獨立跑通、隨時能交付」的推進計畫，嚴禁一次寫完所有複雜細節。
+
+&lt;task_input&gt;
+- 我的最終目標：[例如：打造一個自動讀取每月信用卡帳單 CSV 並產生消費分析簡報的小工具 / 準備 15 分鐘的年終專案複盤簡報]
+- 預期使用情境：[例如：只有我自己本機跑 / 要給主管與同事看]
+- 可用工具或偏好格式：[例如：Python / 純 HTML / Marp Markdown 簡報]
+&lt;/task_input&gt;
+
+&lt;rules&gt;
+1. 禁止「水平分層規劃」（不要叫我先把全部資料清完、或先把所有畫面畫好再串接）。
+2. 每個 Slice 必須是「端到端（End-to-End）可運作」的切片：有輸入、有處理、有看得見的輸出。
+3. Slice 1 必須刻意極簡（允許先寫死 1 筆測試資料），目標是在 10～15 分鐘內完成第一次成功驗證。
+4. 現在先不要把全部程式碼或完整簡報全寫出來，只專注完成【規劃表 + Slice 1 最小實作】。
+&lt;/rules&gt;
+
+&lt;output_format&gt;
+請用繁體中文依序輸出：
+1. 【垂直切片藍圖表】：列出 Slice 1（鋼鐵主線）、Slice 2（真實資料與例外）、Slice 3（體驗美化與進階功能），每片包含「本片目標」、「最小輸入/輸出」、「驗收綠燈標準（Slice Gate）」。
+2. 【Mermaid 推進流程圖】：用 `flowchart LR` 畫出從 Slice 1 到 Slice 3 的漸進驗收閉環。
+3. 【立刻動手：Slice 1 最小可執行產出】：只給我 Slice 1 所需的最小程式碼（或 3 頁版 Marp 簡報骨架含 `marp: true` 與 `---` 分頁），並告訴我執行後應該看到什麼成功畫面。
+4. 【下一步指令】：給我一句話，讓我測完 Slice 1 成功後可以直接複製貼給你繼續做 Slice 2。
+&lt;/output_format&gt;</pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>政峰AI學習站 Daily AI Learning Hub • 為您量身打造的專屬知識庫</p>
+  </footer>
+
+  <script>
+    // Theme toggle with localStorage persistence
+
+    function applyPostViewMode(mode) {
+      const effective = (mode === 'auto')
+        ? (window.innerWidth <= 820 ? 'mobile' : 'desktop')
+        : mode;
+      document.documentElement.setAttribute('data-view-mode', effective);
+      const vBtn = document.getElementById('viewModeToggle');
+      if (vBtn) {
+        vBtn.innerHTML = effective === 'mobile' ? '💻 電腦版' : '📱 手機版';
+      }
+    }
+
+    function togglePostViewMode() {
+      const cur = document.documentElement.getAttribute('data-view-mode') || 'desktop';
+      const next = cur === 'mobile' ? 'desktop' : 'mobile';
+      localStorage.setItem('ai-hub-view-mode', next);
+      applyPostViewMode(next);
+    }
+
+    function applyTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      localStorage.setItem('ai-hub-theme', theme);
+      const btn = document.getElementById('themeToggle');
+      if (btn) {
+        btn.innerHTML = theme === 'dark' ? '☀️ 切換淺色' : '🌙 切換深色';
+      }
+    }
+
+    function toggleTheme() {
+      const current = document.documentElement.getAttribute('data-theme') || 'dark';
+      const next = current === 'dark' ? 'light' : 'dark';
+      applyTheme(next);
+    }
+
+    // Initialize saved theme (default dark) & detect if inside index.html iframe
+    (function () {
+      const saved = localStorage.getItem('ai-hub-theme') || 'dark';
+      applyTheme(saved);
+      applyPostViewMode('auto');
+      window.addEventListener('resize', () => applyPostViewMode('auto'));
+      if (window.self !== window.top) {
+        const nav = document.getElementById('postNavbar');
+        if (nav) nav.style.display = 'none';
+      }
+      window.addEventListener('storage', (e) => {
+        if (e.key === 'ai-hub-theme' && e.newValue) {
+          applyTheme(e.newValue);
+        }
+        if (e.key === 'ai-hub-view-mode' && e.newValue) {
+          applyPostViewMode(e.newValue);
+        }
+      });
+    })();
+
+    // Copy Prompt helper
+    function copyPrompt(btn) {
+      const text = document.getElementById('dailyPrompt').innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        const original = btn.innerHTML;
+        btn.innerHTML = '✅ 已複製！';
+        setTimeout(() => { btn.innerHTML = original; }, 2000);
+      });
+    }
+  </script>
+</body>
+</html>
